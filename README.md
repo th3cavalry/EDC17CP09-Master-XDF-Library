@@ -1,3 +1,7 @@
+# **FUCK THE GATEKEEPERS**
+
+---
+
 # EDC17CP09 Master XDF Library
 
 Open TunerPro XDF definition library for BMW Bosch EDC17CP09 (Infineon TC1796, DDE73 / DDE73a) diesel ECUs.
