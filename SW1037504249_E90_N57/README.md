@@ -15,7 +15,7 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Mar 2011 (SP-Daten v74, I-Stufe E89x-11-09-450)
 - **SP-Daten ZB Numbers:** 8517319
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.0` (384 tables, 1 constants)
+- **Definition Version:** `v1.0` (382 tables, 1 constants)
 
 ## Compatible Vehicles
 
@@ -23,7 +23,7 @@ This repository is a work in progress. We assume no liability for any damage to 
 
 ## Tables
 
-Complete list of all 384 defined tables, ordered by Z-data hex address in the 2 MB internal flash:
+Complete list of all 382 defined tables, ordered by Z-data hex address in the 2 MB internal flash:
 
 | Table Name | Location (Hex) | Size | Category | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -159,8 +159,6 @@ Complete list of all 384 defined tables, ordered by Z-data hex address in the 2 
 | InjCrv_stPiIRlsOpRng6_MAP (10x10) [0x1C3E08] | `0x1C3E08` (X:`0x1C3DF4`, Y:`0x1C3DE0`) | 10x10 | Injection system | Freigabekennfeld im Betriebsbereich 6 Bosch A2L symbol: InjCrv_stPiIRlsOpRng6_MAP (module InjCrv_CoPiIRls, Axes: Epm_nEng x InjCtl_qSetUnBal). |
 | Start of injection - Warm-up / Intermediate ECT (16x16) [0x1C4716] [InjCrv_phiMI1Bas1_MAP] | `0x1C4716` (X:`0x1C46F6`, Y:`0x1C46D6`) | 16x16 | Start of injection | Main-injection timing map during engine warm-up. \| Bosch A2L: InjCrv_phiMI1Bas1_MAP (1. Grundwertekennfeld, Ansteuerbeginn MI1) |
 | Start of injection - High Altitude / Active Regen (16x16) [0x1C5302] [InjCrv_phiMI1Bas2_MAP] | `0x1C5302` (X:`0x1C52E2`, Y:`0x1C52C2`) | 16x16 | Start of injection | Main-injection timing map for low barometric pressure (altitude) or DPF regen thermal management. \| Bosch A2L: InjCrv_phiMI1Bas2_MAP (2. Grundwertekennfeld, Ansteuerbeginn MI1) |
-| Start of injection - Operating Mode Variant #7 (16x16) [0x1C531E] | `0x1C531E` (X:`0x1C6742`, Y:`0x1C629E`) | 16x16 | Start of injection | Operating-mode SOI variant #7 (deg CrS). |
-| InjCrv_phiMI1Bas2_MAP (16x16) [0x1C62DE] | `0x1C62DE` (X:`0x1C62BE`, Y:`0x1C629E`) | 16x16 | Injection system | 2. Grundwertekennfeld, Ansteuerbeginn MI1 Bosch A2L symbol: InjCrv_phiMI1Bas2_MAP (module InjCrv_MI, Axes: Epm_nEng x InjCtl_qSetUnBal). |
 | Start of injection - Pilot / Pre-injection #2 (16x16) [0x1C631E] | `0x1C631E` (X:`0x1C6742`, Y:`0x1C629E`) | 16x16 | Start of injection | Pre-injection timing map #2 (deg BTDC) for warm-up / part-load. |
 | InjCrv_phiMI1MaxRgn_MAP (8x8) [0x1C7308] | `0x1C7308` (X:`0x1C72F8`, Y:`0x1C72E8`) | 8x8 | Injection system | Kennfeld zur Ermittlung des Maximalwinkels der MI1 im Regenerationsbetrieb Bosch A2L symbol: InjCrv_phiMI1MaxRgn_MAP (module InjCrv_MIRgn, Axes: Epm_nEng x InjCtl_qSetUnBal). |
 | InjCrv_facDQMI1DynCor2_CUR (6x1) [0x1C743E] | `0x1C743E` (X:`0x1C7432`) | 6x1 | Injection system | Gewichtungsfaktor der abgeleiteten Einspritzmenge for S0E Korrektur Bosch A2L symbol: InjCrv_facDQMI1DynCor2_CUR (module InjCrv_MIAddCor, Axes: InjCrv_dqSetUnBalFltLim). |

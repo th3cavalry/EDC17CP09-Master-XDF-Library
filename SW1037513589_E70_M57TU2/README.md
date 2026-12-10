@@ -15,7 +15,7 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Nov 2010 (SP-Daten v74, I-Stufe E070-11-03-500)
 - **SP-Daten ZB Numbers:** 8516210, 8516213
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.0` (511 tables, 13 constants)
+- **Definition Version:** `v1.0` (510 tables, 13 constants)
 
 ## Compatible Vehicles
 
@@ -23,7 +23,7 @@ This repository is a work in progress. We assume no liability for any damage to 
 
 ## Tables
 
-Complete list of all 511 defined tables, ordered by Z-data hex address in the 2 MB internal flash:
+Complete list of all 510 defined tables, ordered by Z-data hex address in the 2 MB internal flash:
 
 | Table Name | Location (Hex) | Size | Category | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -436,7 +436,6 @@ Complete list of all 511 defined tables, ordered by Z-data hex address in the 2 
 | Rail pressure governor gain #2 (8x1) [0x1EA0B6] | `0x1EA0B6` (X:`0x1EA0A6`) | 8x1 | Rail pressure | Rail pressure PID gain taper curve #2 (0 to 2100 bar). |
 | Rail pressure governor gain #3 (8x1) [0x1EA0D8] | `0x1EA0D8` (X:`0x1EA0C8`) | 8x1 | Rail pressure | Rail pressure PID gain curve #3 (0 to 2100 bar). |
 | Rail pressure deviation factor #1 (8x8) [0x1EA996] | `0x1EA996` (X:`0x1EA974`, Y:`0x1EA984`) | 8x8 | Rail pressure | Rail pressure control deviation scaling factor #1. [VALIDATION:SUSPECT vs int_flash.bin - z constant (8192) - X-axis is monotonic and real; flat Z is plausible by design (e.g. a torque/pressure ceiling that doesn't vary over this axis) - treat as probably correct but unverified on bench/dyno.] |
-| Rail pressure deviation factor #2 (8x8) [0x1EAA14] | `0x1EAA14` (X:`0x1EA974`, Y:`0x1EA984`) | 8x8 | Rail pressure | Rail pressure control deviation scaling factor #2. |
 | Rail pressure governor correction curve #1 (8x1) [0x1EAAE4] | `0x1EAAE4` (X:`0x1EAAD4`) | 8x1 | Rail pressure | Rail pressure governor correction factor #1. [VALIDATION:SUSPECT vs int_flash.bin - x-axis constant (1638); z constant (1638) - X-axis itself is constant across a ~128B uniformly-filled region (0x1EB780-0x1EB7FF all 0x0666/1638); this is NOT a flat-by-design curve (a curve needs a varying X to be meaningful) - LIKELY WRONG ADDRESS. Do not trust without re-locating.] |
 | Rail pressure governor correction curve #2 (8x1) [0x1EAB3A] | `0x1EAB3A` (X:`0x1EAB3A`) | 8x1 | Rail pressure | Rail pressure governor correction factor #2. [VALIDATION:SUSPECT vs int_flash.bin - x-axis constant (1638); z constant (1638) - X-axis itself is constant across a ~128B uniformly-filled region (0x1EB780-0x1EB7FF all 0x0666/1638); this is NOT a flat-by-design curve (a curve needs a varying X to be meaningful) - LIKELY WRONG ADDRESS. Do not trust without re-locating.] |
 | SCRFFC_facMolMsEG_CUR (4x1) [0x1EB0BC] | `0x1EB0BC` (X:`0x1EB0B4`) | 4x1 | SCR / AdBlue | Molmasse EG in Abhängigkeit von Lambda-Wert im Abgas Bosch A2L symbol: SCRFFC_facMolMsEG_CUR (module SCRFFC_CnvNOxUs, Axes: SCRFFC_LSUrLam_mp). |

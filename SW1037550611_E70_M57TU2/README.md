@@ -15,7 +15,7 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Nov 2014 (SP-Daten v74, I-Stufe I14-11-500)
 - **SP-Daten ZB Numbers:** 8588677
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.0` (498 tables, 7 constants)
+- **Definition Version:** `v1.0` (497 tables, 7 constants)
 
 ## Compatible Vehicles
 
@@ -23,7 +23,7 @@ This repository is a work in progress. We assume no liability for any damage to 
 
 ## Tables
 
-Complete list of all 498 defined tables, ordered by Z-data hex address in the 2 MB internal flash:
+Complete list of all 497 defined tables, ordered by Z-data hex address in the 2 MB internal flash:
 
 | Table Name | Location (Hex) | Size | Category | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -431,7 +431,6 @@ Complete list of all 498 defined tables, ordered by Z-data hex address in the 2 
 | SCRChk_ctCondUp1_CUR (8x1) [0x1E1180] | `0x1E1180` (X:`0x1E1170`) | 8x1 | SCR / AdBlue | Erhöhungswert für den Bedingungszähler im Temperaturbereich 1 Bosch A2L symbol: SCRChk_ctCondUp1_CUR (module SCRChk_NOxEff, Axes: SCRChk_dmNOxUsToS16_mp). |
 | Rail pressure deviation factor #1 (8x8) [0x1E1D98] | `0x1E1D98` (X:`0x1E1D78`, Y:`0x1E1D88`) | 8x8 | Rail pressure | Rail pressure control deviation scaling factor #1. [VALIDATION:SUSPECT vs int_flash.bin - z constant (8192) - X-axis is monotonic and real; flat Z is plausible by design (e.g. a torque/pressure ceiling that doesn't vary over this axis) - treat as probably correct but unverified on bench/dyno.] |
 | Rail pressure deviation factor #2 (8x8) [0x1E1E18] | `0x1E1E18` (X:`0x1E1D78`, Y:`0x1E1D88`) | 8x8 | Rail pressure | Rail pressure control deviation scaling factor #2. |
-| Rail pressure governor correction curve #1 (8x1) [0x1E1E1A] | `0x1E1E1A` (X:`0x1E1E1A`) | 8x1 | Rail pressure | Rail pressure governor correction factor #1. [VALIDATION:SUSPECT vs int_flash.bin - x-axis constant (1638); z constant (1638) - X-axis itself is constant across a ~128B uniformly-filled region (0x1EB780-0x1EB7FF all 0x0666/1638); this is NOT a flat-by-design curve (a curve needs a varying X to be meaningful) - LIKELY WRONG ADDRESS. Do not trust without re-locating.] |
 | SCRMod_facTempSCRAge_CUR (8x1) [0x1E35A8] | `0x1E35A8` (X:`0x1E3598`) | 8x1 | SCR / AdBlue | Aktuelle Alterungsfaktor abhängig von SCR Katalysator-mittlerer Temperatur Bosch A2L symbol: SCRMod_facTempSCRAge_CUR (module SCRMod_Age, Axes: SCRMod_tAvrg_mp). |
 | SCRMod_facTempSCRAge_CUR (8x1) [0x1E35CA] | `0x1E35CA` (X:`0x1E35BA`) | 8x1 | SCR / AdBlue | Aktuelle Alterungsfaktor abhängig von SCR Katalysator-mittlerer Temperatur Bosch A2L symbol: SCRMod_facTempSCRAge_CUR (module SCRMod_Age, Axes: SCRMod_tAvrg_mp). |
 | SCRLdG_dmNH3LdGov_CUR (12x1) [0x1E55D6] | `0x1E55D6` (X:`0x1E55BE`) | 12x1 | SCR / AdBlue | Speicherfüllstand Reglerkennlinie Bosch A2L symbol: SCRLdG_dmNH3LdGov_CUR (module SCRLdG_Main, Axes: SCRLdG_mNH3LdDvt). |
