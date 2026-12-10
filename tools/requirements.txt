@@ -1,0 +1,4 @@
+# Optional: enables TriCore A9 calibration module code-reference matching
+# (recovers additional maps, curves, and key-module scalar constants).
+# All other matching stages use Python 3.10+ standard library only.
+capstone>=5.0.0

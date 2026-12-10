@@ -16,6 +16,7 @@ The repository root contains:
 
 - `README.md` - library overview, policy, SW compatibility index, and factory A2L verification notes
 - [`Bosch_EDC17CP09_P574_Factory_Definitions_A2L_HEX.zip`](./Bosch_EDC17CP09_P574_Factory_Definitions_A2L_HEX.zip) - paired Bosch P574 factory engineering A2L and Intel HEX reference archive used as the ground-truth calibration source
+- [`tools/`](./tools/) - standalone Python generator and validator (`generate_xdf.py`, `validate_xdf.py`) to build an XDF for any unsupported EDC17CP09 SW binary directly from the factory A2L + HEX
 - One folder per supported software version, containing:
   - The TunerPro definition file (`BMW_EDC17CP09_SW<sw>_<chassis>_<engine>_v1.3.xdf`)
   - A per-version `README.md` listing compatible hardware/software IDs, covered vehicles, changelog, and the full index of every table name, hex location, and description
@@ -83,4 +84,5 @@ The paired files were forensically checked to confirm they are genuine Bosch fac
 2. Open the matching folder above and review its `README.md` to confirm HW/SW and vehicle compatibility.
 3. Load the `v1.3` `.xdf` file in TunerPro / TunerPro RT alongside your own 2 MB internal flash binary.
 4. Inspect axes and values on known stock maps (such as RPM, pedal, and rail pressure) to confirm alignment before making any changes.
+5. If your SW version is not listed above, see [`tools/README.md`](./tools/README.md) to generate and validate an XDF from your own 2 MB flash read and the included Bosch A2L + HEX archive.
 
