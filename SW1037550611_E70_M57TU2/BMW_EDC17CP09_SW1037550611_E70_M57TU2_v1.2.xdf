@@ -2,8 +2,8 @@
 <XDFFORMAT version="1.60">
   <XDFHEADER>
     <flags>0x1</flags>
-    <deftitle>BMW EDC17CP09 SW 1037550611 (E70 M57TU2) v1.1</deftitle>
-    <description>v1.1 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550611. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.</description>
+    <deftitle>BMW EDC17CP09 SW 1037550611 (E70 M57TU2) v1.2</deftitle>
+    <description>v1.2 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550611. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.</description>
     <author>th3cavalry / EDC17CP09 Open XDF Project</author>
     <baseoffset offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -23,8 +23,8 @@
     <CATEGORY index="0xC" name="Boost pressure" />
     <CATEGORY index="0xD" name="Torque to fuel quantity conversion" />
     <CATEGORY index="0xE" name="Rail pressure" />
-    <CATEGORY index="0xF" name="Exhaust gas temperature" />
-    <CATEGORY index="0x10" name="Gearbox torque limiter" />
+    <CATEGORY index="0xF" name="Gearbox torque limiter" />
+    <CATEGORY index="0x10" name="Exhaust gas temperature" />
     <CATEGORY index="0x11" name="Smoke limitation" />
     <CATEGORY index="0x12" name="Boost control diagnostic" />
     <CATEGORY index="0x13" name="A/C &amp; accessories" />
@@ -66,21 +66,20 @@
     <CATEGORY index="0x37" name="Bosch A2L (PhyMod)" />
     <CATEGORY index="0x38" name="Bosch A2L (PthSet)" />
     <CATEGORY index="0x39" name="Bosch A2L (QWC)" />
-    <CATEGORY index="0x3A" name="Bosch A2L (RngMod)" />
-    <CATEGORY index="0x3B" name="SCR / AdBlue" />
-    <CATEGORY index="0x3C" name="Bosch A2L (UDC)" />
-    <CATEGORY index="0x3D" name="Bosch A2L (StSys)" />
-    <CATEGORY index="0x3E" name="Bosch A2L (TCPrt)" />
-    <CATEGORY index="0x3F" name="Bosch A2L (TrbCh)" />
-    <CATEGORY index="0x40" name="Bosch A2L (UPmpMot)" />
-    <CATEGORY index="0x41" name="EGR system" />
-    <CATEGORY index="0x42" name="Bosch A2L (VSwCtl)" />
-    <CATEGORY index="0x43" name="Bosch A2L (VSwVlv)" />
-    <CATEGORY index="0x44" name="Bosch A2L (VehMot)" />
-    <CATEGORY index="0x45" name="Bosch A2L (ZFC)" />
-    <CATEGORY index="0x46" name="Bosch A2L (KF)" />
-    <CATEGORY index="0x47" name="Bosch A2L (KL)" />
-    <CATEGORY index="0x48" name="Bosch A2L (EpmBCr)" />
+    <CATEGORY index="0x3A" name="SCR / AdBlue" />
+    <CATEGORY index="0x3B" name="Bosch A2L (UDC)" />
+    <CATEGORY index="0x3C" name="Bosch A2L (StSys)" />
+    <CATEGORY index="0x3D" name="Bosch A2L (TCPrt)" />
+    <CATEGORY index="0x3E" name="Bosch A2L (TrbCh)" />
+    <CATEGORY index="0x3F" name="Bosch A2L (UPmpMot)" />
+    <CATEGORY index="0x40" name="EGR system" />
+    <CATEGORY index="0x41" name="Bosch A2L (VSwCtl)" />
+    <CATEGORY index="0x42" name="Bosch A2L (VSwVlv)" />
+    <CATEGORY index="0x43" name="Bosch A2L (VehMot)" />
+    <CATEGORY index="0x44" name="Bosch A2L (ZFC)" />
+    <CATEGORY index="0x45" name="Bosch A2L (KF)" />
+    <CATEGORY index="0x46" name="Bosch A2L (KL)" />
+    <CATEGORY index="0x47" name="Bosch A2L (EpmBCr)" />
   </XDFHEADER>
   <XDFTABLE uniqueid="0x1000" flags="0x0">
     <title>Torque limiter (monitoring) - Level 2 Max Torque (4x21) [0x18148A]</title>
@@ -5147,6 +5146,47 @@
     <description>Internal engine friction &amp; pumping loss torque (Nm) by coolant temp and RPM. | Bosch A2L: RngMod_trqFrc_MAP (Engine motoring drag and internal friction torque map by engine speed and temperature.)</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x107D" flags="0x0">
+    <title>Torque limiter by gear (8x21) [0x1E064C] [RngMod_trqSpd_MAP]</title>
+    <CATEGORYMEM index="0" category="16" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E063C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Gear</units>
+      <indexcount>8</indexcount>
+      <decimalpl>0</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="1.000000 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E0612" mmedelementsizebits="16" mmedcolcount="21" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>RPM</units>
+      <indexcount>21</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="0.500000 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E064C" mmedelementsizebits="16" mmedrowcount="21" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>2</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <MATH equation="0.100000 * X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>Per-gear (Reverse, Neutral, Gears 1-6) torque limiter matrix (Nm).</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x107E" flags="0x0">
     <title>Idle speed setpoint - Warm-up / Catalyst Heating (8x8) [0x1E6CD0] [StSys_nStrtCutOut_MAP]</title>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5187,7 +5227,7 @@
     </XDFAXIS>
     <description>Elevated idle RPM target during cold-start warm-up. | Bosch A2L: StSys_nStrtCutOut_MAP (Starter motor disengagement engine speed threshold map by start temperature and ambient pressure.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x107E" flags="0x0">
+  <XDFTABLE uniqueid="0x107F" flags="0x0">
     <title>Cranking torque - Cold &amp; Warm Start (10x8) [0x1E6D9C] [StSys_trqStrtBas_MAP]</title>
     <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5227,7 +5267,7 @@
     </XDFAXIS>
     <description>Starter cranking torque request (Nm) by coolant temperature and RPM. | Bosch A2L: StSys_trqStrtBas_MAP (Base requested engine torque map during cranking and engine start.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x107F" flags="0x0">
+  <XDFTABLE uniqueid="0x1080" flags="0x0">
     <title>Idle speed setpoint - Low Battery / Alternator Charge (8x8) [0x1E6E98] [StSys_nStrtTipMax_MAP]</title>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5268,9 +5308,9 @@
     </XDFAXIS>
     <description>Idle RPM boost map when battery voltage drops. | Bosch A2L: StSys_nStrtTipMax_MAP (Maximum engine speed threshold map for tip-start cranking by engine temperature and ambient pressure.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1080" flags="0x0">
+  <XDFTABLE uniqueid="0x1081" flags="0x0">
     <title>EGT sensor linearisation - Pre-Turbo / Manifold (13x1) [0x1E7506]</title>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="17" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E74EC" mmedelementsizebits="16" mmedcolcount="13" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>V</units>
@@ -5308,9 +5348,9 @@
     </XDFAXIS>
     <description>EGT sensor #1 voltage (V) to temperature (deg C) curve.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1081" flags="0x0">
+  <XDFTABLE uniqueid="0x1082" flags="0x0">
     <title>EGT sensor linearisation - Pre-DPF #1 (16x1) [0x1E75A0]</title>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="17" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7580" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>V</units>
@@ -5348,9 +5388,9 @@
     </XDFAXIS>
     <description>EGT sensor #3 voltage (V) to temperature (deg C) curve.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1082" flags="0x0">
+  <XDFTABLE uniqueid="0x1083" flags="0x0">
     <title>EGT sensor linearisation - Pre-DPF #2 (16x1) [0x1E7B36] [Exh_tTransfTOxiCatUs_CUR]</title>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="17" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7B16" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>V</units>
@@ -5388,9 +5428,9 @@
     </XDFAXIS>
     <description>EGT sensor #4 voltage (V) to temperature (deg C) curve. | Bosch A2L: Exh_tTransfTOxiCatUs_CUR (Transfer curve converting raw sensor voltage into exhaust temperature upstream of the oxidation catalyst.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1083" flags="0x0">
+  <XDFTABLE uniqueid="0x1084" flags="0x0">
     <title>Gear torque limiter - Gear 5 / Gear 6 #6 (8x1) [0x1E7F90] [Tra_trqMaxGear1_CUR]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E7F80" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -5427,9 +5467,9 @@
     </XDFAXIS>
     <description>Per-gear RPM torque curve #6 (Nm). [VALIDATION:SUSPECT vs int_flash.bin - z constant (10000) - X-axis is monotonic and real; flat Z is plausible by design (e.g. a torque/pressure ceiling that doesn't vary over this axis) - treat as probably correct but unverified on bench/dyno.] | Bosch A2L: Tra_trqMaxGear1_CUR (Maximum permissible engine torque curve as a function of engine speed in first gear.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1084" flags="0x0">
+  <XDFTABLE uniqueid="0x1085" flags="0x0">
     <title>Gear torque limiter - Gear 6 / Overdrive #7 (8x1) [0x1E8018]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E8008" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>RPM</units>
@@ -5466,9 +5506,9 @@
     </XDFAXIS>
     <description>Per-gear RPM torque curve #7 (Nm). [VALIDATION:SUSPECT vs int_flash.bin - z constant (6000) - X-axis is monotonic and real; flat Z is plausible by design (e.g. a torque/pressure ceiling that doesn't vary over this axis) - treat as probably correct but unverified on bench/dyno.]</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1085" flags="0x0">
+  <XDFTABLE uniqueid="0x1086" flags="0x0">
     <title>EGT sensor linearisation - Post-DPF (16x1) [0x1E830A] [SCR_tTransfUCatUsT_CUR]</title>
-    <CATEGORYMEM index="0" category="16" />
+    <CATEGORYMEM index="0" category="17" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E82EA" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>V</units>
@@ -5506,7 +5546,7 @@
     </XDFAXIS>
     <description>EGT sensor #5 voltage (V) to temperature (deg C) curve. | Bosch A2L: SCR_tTransfUCatUsT_CUR (Characteristic curve converting raw sensor voltage into physical temperature upstream of the SCR catalyst.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1086" flags="0x0">
+  <XDFTABLE uniqueid="0x1087" flags="0x0">
     <title>Inversed drivers wish - Cruise/Gearbox Torque Lookup (16x6) [0x1E9314] [VMD_rEng_MAP]</title>
     <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5546,7 +5586,7 @@
     </XDFAXIS>
     <description>Reverse lookup converting requested Nm back to virtual pedal % for TCU/cruise control. | Bosch A2L: VMD_rEng_MAP (Inverse accelerator pedal map converting engine speed and torque into pedal percentage in conventional mode.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1087" flags="0x0">
+  <XDFTABLE uniqueid="0x1088" flags="0x0">
     <title>Smoke limitation by Lambda - Normal / Warm Base #1 (16x16) [0x1EEC44]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5586,7 +5626,7 @@
     </XDFAXIS>
     <description>Primary minimum Lambda ceiling (AFR = Lambda * 14.5) by MAF air mass and RPM.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1088" flags="0x0">
+  <XDFTABLE uniqueid="0x1089" flags="0x0">
     <title>Smoke limitation by Lambda - Normal / Warm Base #2 (16x16) [0x1EEE88] [SmkLim_rLamSmk2EOM2_MAP]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5626,7 +5666,7 @@
     </XDFAXIS>
     <description>Secondary warm minimum Lambda smoke limiter map. | Bosch A2L: SmkLim_rLamSmk2EOM2_MAP (Secondary minimum lambda smoke limitation map for engine operating mode 2.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1089" flags="0x0">
+  <XDFTABLE uniqueid="0x108A" flags="0x0">
     <title>Smoke limitation by Lambda - Sport / Dynamic #1 (16x15) [0x1EF0CA]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5666,7 +5706,7 @@
     </XDFAXIS>
     <description>Minimum Lambda smoke limiter map for Sport / rapid acceleration.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x108A" flags="0x0">
+  <XDFTABLE uniqueid="0x108B" flags="0x0">
     <title>Smoke limitation by Lambda - Sport / Dynamic #2 (16x15) [0x1EF30E] [SmkLim_rLamSmk2UpperGbxEOM2_MAP]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5706,7 +5746,7 @@
     </XDFAXIS>
     <description>Secondary Sport / rapid acceleration minimum Lambda smoke limiter map.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x108B" flags="0x0">
+  <XDFTABLE uniqueid="0x108C" flags="0x0">
     <title>Smoke limitation by Lambda - High Altitude / Low ATM #1 (16x16) [0x1EF554]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5746,7 +5786,7 @@
     </XDFAXIS>
     <description>Minimum Lambda smoke limiter map active at reduced barometric pressure (high elevation).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x108C" flags="0x0">
+  <XDFTABLE uniqueid="0x108D" flags="0x0">
     <title>Smoke limitation by Lambda - High Altitude / Low ATM #2 (16x16) [0x1EF798]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5786,7 +5826,7 @@
     </XDFAXIS>
     <description>Secondary high-altitude minimum Lambda smoke limiter map.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x108D" flags="0x0">
+  <XDFTABLE uniqueid="0x108E" flags="0x0">
     <title>Smoke limitation by Lambda - Warm-up / Intermediate ECT #1 (16x15) [0x1EF9DA]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5826,7 +5866,7 @@
     </XDFAXIS>
     <description>Minimum Lambda smoke limiter map during engine warm-up.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x108E" flags="0x0">
+  <XDFTABLE uniqueid="0x108F" flags="0x0">
     <title>Smoke limitation by Lambda - Warm-up / Intermediate ECT #2 (16x15) [0x1EFC1E] [SmkLim_rLamSmkEOM2_MAP]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5866,7 +5906,7 @@
     </XDFAXIS>
     <description>Secondary warm-up minimum Lambda smoke limiter map. | Bosch A2L: SmkLim_rLamSmkEOM2_MAP (Minimum lambda smoke limitation map for engine operating mode 2 by engine speed and air mass.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x108F" flags="0x0">
+  <XDFTABLE uniqueid="0x1090" flags="0x0">
     <title>Smoke limitation by Lambda - Cold Engine #1 (16x15) [0x1EFE76]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5906,7 +5946,7 @@
     </XDFAXIS>
     <description>Minimum Lambda smoke limiter map at cold coolant temperatures.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1090" flags="0x0">
+  <XDFTABLE uniqueid="0x1091" flags="0x0">
     <title>Smoke limitation by Lambda - Cold Engine #2 (16x15) [0x1F00BA] [SmkLim_rLamSmkUpperGbxEOM2_MAP]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5946,7 +5986,7 @@
     </XDFAXIS>
     <description>Secondary cold-engine minimum Lambda smoke limiter map. | Bosch A2L: SmkLim_rLamSmkUpperGbxEOM2_MAP (Minimum lambda smoke limitation map for upper transmission gears in engine operating mode 2.)</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1091" flags="0x0">
+  <XDFTABLE uniqueid="0x1092" flags="0x0">
     <title>Smoke limitation by Lambda - Active DPF Regen #1 (16x16) [0x1F0300]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -5986,7 +6026,7 @@
     </XDFAXIS>
     <description>Minimum Lambda map during active DPF regeneration (inactive with DPF delete).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1092" flags="0x0">
+  <XDFTABLE uniqueid="0x1093" flags="0x0">
     <title>Smoke limitation by Lambda - Active DPF Regen #2 (16x16) [0x1F0544]</title>
     <CATEGORYMEM index="0" category="18" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6026,7 +6066,7 @@
     </XDFAXIS>
     <description>Secondary DPF regeneration minimum Lambda map.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1093" flags="0x0">
+  <XDFTABLE uniqueid="0x1094" flags="0x0">
     <title>Rail pressure governor / VCV map #1 (2x2) [0x1E1044]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x50DD">
@@ -6066,7 +6106,7 @@
     </XDFAXIS>
     <description>Metering unit / rail governor control table #1. [VALIDATION:SUSPECT vs int_flash.bin - z constant (100) - X-axis is monotonic and real; flat Z is plausible by design (e.g. a torque/pressure ceiling that doesn't vary over this axis) - treat as probably correct but unverified on bench/dyno.]</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1094" flags="0x0">
+  <XDFTABLE uniqueid="0x1095" flags="0x0">
     <title>Rail pressure governor / VCV map #2 (2x2) [0x1E1078]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x50DE">
@@ -6106,7 +6146,7 @@
     </XDFAXIS>
     <description>Metering unit / rail governor control table #2.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1095" flags="0x0">
+  <XDFTABLE uniqueid="0x1096" flags="0x0">
     <title>Rail pressure deviation factor #1 (8x8) [0x1E1D98]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x50E6">
@@ -6146,7 +6186,7 @@
     </XDFAXIS>
     <description>Rail pressure control deviation scaling factor #1. [VALIDATION:SUSPECT vs int_flash.bin - z constant (8192) - X-axis is monotonic and real; flat Z is plausible by design (e.g. a torque/pressure ceiling that doesn't vary over this axis) - treat as probably correct but unverified on bench/dyno.]</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1096" flags="0x0">
+  <XDFTABLE uniqueid="0x1097" flags="0x0">
     <title>Rail pressure deviation factor #2 (8x8) [0x1E1E18]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x50E7">
@@ -6186,7 +6226,7 @@
     </XDFAXIS>
     <description>Rail pressure control deviation scaling factor #2.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1097" flags="0x0">
+  <XDFTABLE uniqueid="0x1098" flags="0x0">
     <title>Start of injection - Pilot / Pre-injection #1 (16x16) [0x1B8F00]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6227,7 +6267,7 @@
     </XDFAXIS>
     <description>Pre-injection timing map #1 (deg BTDC) for combustion noise/NVH control.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1098" flags="0x0">
+  <XDFTABLE uniqueid="0x1099" flags="0x0">
     <title>Start of injection - Pilot / Pre-injection #2 (16x16) [0x1B8D00]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6268,7 +6308,7 @@
     </XDFAXIS>
     <description>Pre-injection timing map #2 (deg BTDC) for warm-up / part-load.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1099" flags="0x0">
+  <XDFTABLE uniqueid="0x109A" flags="0x0">
     <title>Start of injection - Pilot / Pre-injection #3 (16x16) [0x1B8B00]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6309,7 +6349,7 @@
     </XDFAXIS>
     <description>Pre-injection timing map #3 (deg BTDC) for cold/altitude compensation.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x109A" flags="0x0">
+  <XDFTABLE uniqueid="0x109B" flags="0x0">
     <title>Start of injection - Post-injection / Regen #1 (16x16) [0x1B8900]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6350,7 +6390,7 @@
     </XDFAXIS>
     <description>Post-injection timing map #1 (deg CrS) for emissions/EGT management.</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x109B" flags="0x0">
+  <XDFTABLE uniqueid="0x109C" flags="0x0">
     <title>Start of injection - Post-injection / Regen #2 (16x16) [0x1B8700]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6391,7 +6431,7 @@
     </XDFAXIS>
     <description>Post-injection timing map #2 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x109C" flags="0x0">
+  <XDFTABLE uniqueid="0x109D" flags="0x0">
     <title>Start of injection - Post-injection / Regen #3 (16x16) [0x1B8500]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6432,7 +6472,7 @@
     </XDFAXIS>
     <description>Post-injection timing map #3 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x109D" flags="0x0">
+  <XDFTABLE uniqueid="0x109E" flags="0x0">
     <title>Start of injection - Operating Mode Variant #4 (16x16) [0x1B8300]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6473,7 +6513,7 @@
     </XDFAXIS>
     <description>Operating-mode SOI variant #4 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x109E" flags="0x0">
+  <XDFTABLE uniqueid="0x109F" flags="0x0">
     <title>Start of injection - Operating Mode Variant #5 (16x16) [0x1B8100]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6514,7 +6554,7 @@
     </XDFAXIS>
     <description>Operating-mode SOI variant #5 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x109F" flags="0x0">
+  <XDFTABLE uniqueid="0x10A0" flags="0x0">
     <title>Start of injection - Operating Mode Variant #6 (16x16) [0x1B7F00]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6555,7 +6595,7 @@
     </XDFAXIS>
     <description>Operating-mode SOI variant #6 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A0" flags="0x0">
+  <XDFTABLE uniqueid="0x10A1" flags="0x0">
     <title>Start of injection - Operating Mode Variant #7 (16x16) [0x1B7D00]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6596,7 +6636,7 @@
     </XDFAXIS>
     <description>Operating-mode SOI variant #7 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A1" flags="0x0">
+  <XDFTABLE uniqueid="0x10A2" flags="0x0">
     <title>Start of injection - Operating Mode Variant #8 (16x16) [0x1B7B00]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6637,7 +6677,7 @@
     </XDFAXIS>
     <description>Operating-mode SOI variant #8 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A2" flags="0x0">
+  <XDFTABLE uniqueid="0x10A3" flags="0x0">
     <title>Start of injection - Operating Mode Variant #9 (16x16) [0x1B7900]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6678,7 +6718,7 @@
     </XDFAXIS>
     <description>Operating-mode SOI variant #9 (deg CrS).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A3" flags="0x0">
+  <XDFTABLE uniqueid="0x10A4" flags="0x0">
     <title>Rail pressure request - Sport / Dynamic Mode #4 (16x16) [0x1DE31C]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6719,7 +6759,7 @@
     </XDFAXIS>
     <description>Target rail pressure (bar) in Sport / high-demand mode (rescaled to 2000 bar).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A4" flags="0x0">
+  <XDFTABLE uniqueid="0x10A5" flags="0x0">
     <title>Rail pressure request - High Altitude / Low ATM #3 (16x16) [0x1DE11C]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6760,7 +6800,7 @@
     </XDFAXIS>
     <description>Target rail pressure (bar) under reduced ambient pressure (rescaled to 2000 bar).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A5" flags="0x0">
+  <XDFTABLE uniqueid="0x10A6" flags="0x0">
     <title>Rail pressure request - Warm-up / Intermediate ECT #2 (16x16) [0x1DDF1C]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6801,7 +6841,7 @@
     </XDFAXIS>
     <description>Target rail pressure (bar) during engine warm-up (rescaled to 2000 bar).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A6" flags="0x0">
+  <XDFTABLE uniqueid="0x10A7" flags="0x0">
     <title>Rail pressure request - Cold Start / Low ECT #1 (16x16) [0x1DDD1C]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6842,7 +6882,7 @@
     </XDFAXIS>
     <description>Target rail pressure (bar) during cold coolant temperatures (rescaled to 2000 bar).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A7" flags="0x0">
+  <XDFTABLE uniqueid="0x10A8" flags="0x0">
     <title>Torque limiter - Operating Mode / Gear Matrix #1 (4x16) [0x1B02DC]</title>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6896,7 +6936,7 @@
     </XDFAXIS>
     <description>Multi-mode torque limiter matrix #1 (Nm).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A8" flags="0x0">
+  <XDFTABLE uniqueid="0x10A9" flags="0x0">
     <title>Torque limiter - Operating Mode / Gear Matrix #2 (4x21) [0x1B03E8]</title>
     <CATEGORYMEM index="0" category="6" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6955,7 +6995,7 @@
     </XDFAXIS>
     <description>Multi-mode torque limiter matrix #2 (Nm).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10A9" flags="0x0">
+  <XDFTABLE uniqueid="0x10AA" flags="0x0">
     <title>Boost deviation tolerance - Positive Overboost #2 (4x4) [0x1D74BC]</title>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -6996,7 +7036,7 @@
     </XDFAXIS>
     <description>Secondary positive boost deviation tolerance (hPa).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10AA" flags="0x0">
+  <XDFTABLE uniqueid="0x10AB" flags="0x0">
     <title>Boost deviation tolerance - Negative Underboost #2 (4x4) [0x1D76D4]</title>
     <CATEGORYMEM index="0" category="19" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7037,7 +7077,7 @@
     </XDFAXIS>
     <description>Secondary negative boost deviation tolerance (hPa).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10AB" flags="0x0">
+  <XDFTABLE uniqueid="0x10AC" flags="0x0">
     <title>Driving map (monitoring) - Level 2 Pedal/Torque #1 (8x14) [0x181324]</title>
     <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7078,7 +7118,7 @@
     </XDFAXIS>
     <description>Level-2 safety watchdog expected torque map #1 (%).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10AC" flags="0x0">
+  <XDFTABLE uniqueid="0x10AD" flags="0x0">
     <title>Driving map (monitoring) - Level 2 Pedal/Torque #2 (8x14) [0x1813AC]</title>
     <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7119,7 +7159,7 @@
     </XDFAXIS>
     <description>Level-2 safety watchdog expected torque map #2 (%).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10AD" flags="0x0">
+  <XDFTABLE uniqueid="0x10AE" flags="0x0">
     <title>Loss torque (monitoring) - Level 2 Drag Loss (8x8) [0x1815AE]</title>
     <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7160,7 +7200,7 @@
     </XDFAXIS>
     <description>Level-2 safety watchdog engine friction loss map (%).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10AE" flags="0x0">
+  <XDFTABLE uniqueid="0x10AF" flags="0x0">
     <title>CPU Monitoring Interpolation Test Curve [MoCCPU_IpoTst_CUR] (20x1) [0x195CD2]</title>
     <CATEGORYMEM index="0" category="1" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7198,7 +7238,7 @@
     </XDFAXIS>
     <description>Test curve used to verify the CPU monitoring instruction test interpolation routine. (Bosch A2L: MoCCPU_IpoTst_CUR, module MoCCPU_Co, Axes: MoCCPU_IpoIn).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10AF" flags="0x0">
+  <XDFTABLE uniqueid="0x10B0" flags="0x0">
     <title>AC Control - Launch Full Load Margin [ACCtl_trqFullLoadOfs_CUR] (3x1) [0x195E92]</title>
     <CATEGORYMEM index="0" category="20" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7236,7 +7276,7 @@
     </XDFAXIS>
     <description>Torque margin to full load during launch limitation for air conditioning compressor cutoff. (Bosch A2L: ACCtl_trqFullLoadOfs_CUR, module ACCtl_Demand, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B0" flags="0x0">
+  <XDFTABLE uniqueid="0x10B1" flags="0x0">
     <title>AC Control - Gearbox Temperature Torque Limit [ACCtl_trqTGearbxLim_MAP] (3x5) [0x195F18]</title>
     <CATEGORYMEM index="0" category="20" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7276,7 +7316,7 @@
     </XDFAXIS>
     <description>Maximum permissible air conditioning compressor torque as a function of transmission oil temperature and vehicle speed. (Bosch A2L: ACCtl_trqTGearbxLim_MAP, module ACCtl_Demand, Axes: Tra_tOil x GlbDa_vX).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B1" flags="0x0">
+  <XDFTABLE uniqueid="0x10B2" flags="0x0">
     <title>Air Flow Sensor - Signal Conversion Curve [AFS_dmTransf_CUR] (27x1) [0x196064]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7314,7 +7354,7 @@
     </XDFAXIS>
     <description>Transfer curve converting raw air flow sensor timing or voltage input into physical air mass flow. (Bosch A2L: AFS_dmTransf_CUR, module AFS_DD, Axes: AFS_tiRaw).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B2" flags="0x0">
+  <XDFTABLE uniqueid="0x10B3" flags="0x0">
     <title>Air Flow Sensor - Substitute Air Mass [AFS_dmAirSubsVal_MAP] (16x16) [0x196114]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7354,7 +7394,7 @@
     </XDFAXIS>
     <description>Substitute air mass flow map used when an air flow system fault is detected. (Bosch A2L: AFS_dmAirSubsVal_MAP, module AFS_VD, Axes: Epm_nEng x Air_pIntkVUs).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B3" flags="0x0">
+  <XDFTABLE uniqueid="0x10B4" flags="0x0">
     <title>Air Flow Sensor - Idle Drift Extrapolation [AFS_facCorExtpIdl_CUR] (3x1) [0x196D82]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7392,7 +7432,7 @@
     </XDFAXIS>
     <description>Correction factor extrapolation curve below the air mass flow breakpoint in the idle operating range. (Bosch A2L: AFS_facCorExtpIdl_CUR, module AFS_VDDrftComp, Axes: AFS_facCorIpo_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B4" flags="0x0">
+  <XDFTABLE uniqueid="0x10B5" flags="0x0">
     <title>Air Flow Sensor - Load Drift Extrapolation [AFS_facCorExtpLd_CUR] (3x1) [0x196D90]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7430,7 +7470,7 @@
     </XDFAXIS>
     <description>Correction factor extrapolation curve above the air mass flow breakpoint in the load operating range. (Bosch A2L: AFS_facCorExtpLd_CUR, module AFS_VDDrftComp, Axes: AFS_facCorIpo_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B5" flags="0x0">
+  <XDFTABLE uniqueid="0x10B6" flags="0x0">
     <title>Accelerator Pedal - Dual Sensor Sync Threshold [APP_uSync_CUR] (2x1) [0x196F88]</title>
     <CATEGORYMEM index="0" category="21" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7468,7 +7508,7 @@
     </XDFAXIS>
     <description>Maximum permissible voltage deviation between accelerator pedal position sensor 1 and sensor 2. (Bosch A2L: APP_uSync_CUR, module APP_Plaus12, Axes: APP_uMin12half_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B6" flags="0x0">
+  <XDFTABLE uniqueid="0x10B7" flags="0x0">
     <title>Air System Model - LP EGR Actuator Linearization [ASMod_rEGRLPLin_CUR] (6x1) [0x198E7A]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7506,7 +7546,7 @@
     </XDFAXIS>
     <description>Linearization curve for the low-pressure exhaust gas recirculation valve actuator. (Bosch A2L: ASMod_rEGRLPLin_CUR, module ASMod_Co, Axes: ASMod_rEGRLPLinCrvIn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B7" flags="0x0">
+  <XDFTABLE uniqueid="0x10B8" flags="0x0">
     <title>Air System Model - LP Exhaust Flap Linearization [ASMod_rExhFlpLPLin_CUR] (6x1) [0x198EAE]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7544,7 +7584,7 @@
     </XDFAXIS>
     <description>Linearization curve for the low-pressure exhaust flap actuator. (Bosch A2L: ASMod_rExhFlpLPLin_CUR, module ASMod_Co, Axes: ASMod_rExhFlpLPLinCrvIn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B8" flags="0x0">
+  <XDFTABLE uniqueid="0x10B9" flags="0x0">
     <title>Air System Model - Throttle Valve Actuator Linearization [ASMod_rTVALin_CUR] (6x1) [0x198EC8]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7582,7 +7622,7 @@
     </XDFAXIS>
     <description>Linearization curve for the intake throttle control flap actuator. (Bosch A2L: ASMod_rTVALin_CUR, module ASMod_Co, Axes: ASMod_rTVALinCrvIn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10B9" flags="0x0">
+  <XDFTABLE uniqueid="0x10BA" flags="0x0">
     <title>Air System Model - Intake Manifold Reference Flow [ASMod_dmIntMnfDsRef_MAP] (8x8) [0x1995F0]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7622,7 +7662,7 @@
     </XDFAXIS>
     <description>Reference gas mass flow downstream of the intake manifold over engine speed and burned fuel quantity. (Bosch A2L: ASMod_dmIntMnfDsRef_MAP, module ASMod_Eng, Axes: Epm_nEng x ASMod_qBrn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10BA" flags="0x0">
+  <XDFTABLE uniqueid="0x10BB" flags="0x0">
     <title>Air System Model - Oil Consumption Lifetime Factor [ASMod_facOilConsLfTCor_CUR] (8x1) [0x19A890]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7660,7 +7700,7 @@
     </XDFAXIS>
     <description>Engine operating-time correction factor curve for engine oil consumption. (Bosch A2L: ASMod_facOilConsLfTCor_CUR, module ASMod_Eng, Axes: ASMod_tiEngOn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10BB" flags="0x0">
+  <XDFTABLE uniqueid="0x10BC" flags="0x0">
     <title>Air System Model - Combustion Temperature Rise [ASMod_tDiffEngBas_MAP] (8x8) [0x19BA5E]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7700,7 +7740,7 @@
     </XDFAXIS>
     <description>Base map of exhaust gas temperature rise from engine combustion over speed and burned fuel quantity. (Bosch A2L: ASMod_tDiffEngBas_MAP, module ASMod_Eng, Axes: Epm_nEng x ASMod_qBrn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10BC" flags="0x0">
+  <XDFTABLE uniqueid="0x10BD" flags="0x0">
     <title>Air System Model - Slow Pipe Ambient Nusselt [ASMod_nuPipeEnvSlw_CUR] (8x1) [0x19BE9A]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7738,7 +7778,7 @@
     </XDFAXIS>
     <description>Nusselt number curve for heat transfer between the exhaust pipe wall and ambient air in the slow thermal model. (Bosch A2L: ASMod_nuPipeEnvSlw_CUR, module ASMod_TempPipeSlw, Axes: ASMod_rePipeEnvSlw1_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10BD" flags="0x0">
+  <XDFTABLE uniqueid="0x10BE" flags="0x0">
     <title>Air System Model - Slow Pipe Internal Nusselt [ASMod_nuPipeSlw_CUR] (8x1) [0x19BEBC]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7776,7 +7816,7 @@
     </XDFAXIS>
     <description>Internal pipe gas Nusselt number curve for heat transfer in the slow exhaust pipe thermal model. (Bosch A2L: ASMod_nuPipeSlw_CUR, module ASMod_TempPipeSlw, Axes: ASMod_rePipeSlw1_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10BE" flags="0x0">
+  <XDFTABLE uniqueid="0x10BF" flags="0x0">
     <title>Air System Model - Exhaust Pipe Flow Exponent [ASMod_facPowEGPipe_CUR] (11x1) [0x19C002]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7814,7 +7854,7 @@
     </XDFAXIS>
     <description>Power-law exponent curve used for exhaust system pipe pressure drop calculation. (Bosch A2L: ASMod_facPowEGPipe_CUR, module ASMod_PresPipe, Axes: ASMod_dVolEGPipe1_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10BF" flags="0x0">
+  <XDFTABLE uniqueid="0x10C0" flags="0x0">
     <title>Air System Model - Exhaust Gas Density Factor [ASMod_facRhoEtaEGPipe_MAP] (2x9) [0x19C032]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7854,7 +7894,7 @@
     </XDFAXIS>
     <description>Temperature and pressure dependent gas density and viscosity factor for exhaust system pressure calculation. (Bosch A2L: ASMod_facRhoEtaEGPipe_MAP, module ASMod_PresPipe, Axes: ASMod_tEGPresPipe_mp x ASMod_pEGPresPipe_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C0" flags="0x0">
+  <XDFTABLE uniqueid="0x10C1" flags="0x0">
     <title>Air System Model - Exhaust Backpressure Map Three [ASMod_pDiffPipe3_MAP] (2x2) [0x19C066]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7894,7 +7934,7 @@
     </XDFAXIS>
     <description>Exhaust backpressure map for pipe section 3 over engine speed and exhaust flow parameter. (Bosch A2L: ASMod_pDiffPipe3_MAP, module ASMod_PresPipe, Axes: Epm_nEng x ASMod_qPresPipe_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C1" flags="0x0">
+  <XDFTABLE uniqueid="0x10C2" flags="0x0">
     <title>Air System Model - DPF Heat Transfer Delay [ASMod_tiExhGsDelPFlt_CUR] (6x1) [0x19D292]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7932,7 +7972,7 @@
     </XDFAXIS>
     <description>Exhaust gas heat transfer delay time constant upstream of the diesel particulate filter. (Bosch A2L: ASMod_tiExhGsDelPFlt_CUR, module ASMod_TempPFlt, Axes: ASMod_dmPFltUsCrvIn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C2" flags="0x0">
+  <XDFTABLE uniqueid="0x10C3" flags="0x0">
     <title>Air System Model - DPF Sensor Thermal Time Constant [ASMod_tiHtTransDT1_CUR] (8x1) [0x19D2B8]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -7970,7 +8010,7 @@
     </XDFAXIS>
     <description>First-order thermal filter time constant for the exhaust temperature sensor upstream of the particulate filter. (Bosch A2L: ASMod_tiHtTransDT1_CUR, module ASMod_TempPFlt, Axes: ASMod_dmPFltUsCrvIn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C3" flags="0x0">
+  <XDFTABLE uniqueid="0x10C4" flags="0x0">
     <title>Air System Model - Engine Cooldown Time Factor [ASMod_facTimeClg_CUR] (8x1) [0x19D44C]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8008,7 +8048,7 @@
     </XDFAXIS>
     <description>Inverse engine cooldown curve used to estimate soak time and starting temperature from coolant temperature. (Bosch A2L: ASMod_facTimeClg_CUR, module ASMod_TempStrtCalc, Axes: ASMod_rTempClnt_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C4" flags="0x0">
+  <XDFTABLE uniqueid="0x10C5" flags="0x0">
     <title>Air System Model - Turbine Efficiency Map [ASMod_etaTrbn_MAP] (8x8) [0x19D5D8]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8048,7 +8088,7 @@
     </XDFAXIS>
     <description>Turbocharger turbine efficiency map over linearized vane position and reciprocal turbine pressure ratio. (Bosch A2L: ASMod_etaTrbn_MAP, module ASMod_TempTrbCh, Axes: ASMod_rLinTrbChFlt_mp x ASMod_rPresTrbnRec_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C5" flags="0x0">
+  <XDFTABLE uniqueid="0x10C6" flags="0x0">
     <title>Air System Model - Turbine Reciprocal Pressure Ratio [ASMod_rPresTrbnRec_MAP] (16x8) [0x19D6C0]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8088,7 +8128,7 @@
     </XDFAXIS>
     <description>Reciprocal turbine pressure ratio map over linearized actuator position and reduced turbine mass flow. (Bosch A2L: ASMod_rPresTrbnRec_MAP, module ASMod_TempTrbCh, Axes: ASMod_rLinTrbChFlt_mp x ASMod_dmTrbnUsRed_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C6" flags="0x0">
+  <XDFTABLE uniqueid="0x10C7" flags="0x0">
     <title>Air System Model - Adiabatic Temperature Ratio [ASMod_rTempAdbt_CUR] (20x1) [0x19D7EA]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8126,7 +8166,7 @@
     </XDFAXIS>
     <description>Curve for adiabatic temperature ratio change as a function of compressor pressure ratio. (Bosch A2L: ASMod_rTempAdbt_CUR, module ASMod_TempTrbCh, Axes: ASMod_rPresCmpr_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C7" flags="0x0">
+  <XDFTABLE uniqueid="0x10C8" flags="0x0">
     <title>Air System Model - Turbine Dynamic Temperature Correction [ASMod_tTrbnDynCorr_MAP] (4x4) [0x19D846]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8166,7 +8206,7 @@
     </XDFAXIS>
     <description>Dynamic turbine outlet temperature correction map over actuator velocity and exhaust mass flow. (Bosch A2L: ASMod_tTrbnDynCorr_MAP, module ASMod_TempTrbCh, Axes: ASMod_aTrbChPos_mp x ASMod_dmExhMnfDs).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C8" flags="0x0">
+  <XDFTABLE uniqueid="0x10C9" flags="0x0">
     <title>Air System Model - Intake Manifold Reference Temperature [ASMod_tIntMnfDsRef_MAP] (10x10) [0x19F6A8]</title>
     <CATEGORYMEM index="0" category="22" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8206,7 +8246,7 @@
     </XDFAXIS>
     <description>Reference gas temperature map downstream of the intake manifold over engine speed and fuel quantity. (Bosch A2L: ASMod_tIntMnfDsRef_MAP, module ASMod_VolEff, Axes: Epm_nEng x ASMod_qSetUnBalCrvIn_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10C9" flags="0x0">
+  <XDFTABLE uniqueid="0x10CA" flags="0x0">
     <title>Accelerator Pedal - Fault Idle Speed [AccPed_nErr_CUR] (2x1) [0x19FC92]</title>
     <CATEGORYMEM index="0" category="4" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8244,7 +8284,7 @@
     </XDFAXIS>
     <description>Idle speed adjustment curve based on transmission gear state when an accelerator pedal plausibility fault occurs. (Bosch A2L: AccPed_nErr_CUR, module AccPed_DoCoordOut, Axes: Tra_numGear).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10CA" flags="0x0">
+  <XDFTABLE uniqueid="0x10CB" flags="0x0">
     <title>Auxiliary Water Heater Duty Conversion Curve [WaHtEl_rCnv_CUR] (8x1) [0x19FFF8]</title>
     <CATEGORYMEM index="0" category="23" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8282,7 +8322,7 @@
     </XDFAXIS>
     <description>Conversion curve mapping auxiliary electric coolant heater output request into actuator duty cycle. (Bosch A2L: WaHtEl_rCnv_CUR, module AddHtr_DD, Axes: WaHt_rHtgOut).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10CB" flags="0x0">
+  <XDFTABLE uniqueid="0x10CC" flags="0x0">
     <title>Air Control - Mode Three Air Temp Factor [AirCtl_facAirTempCorEOMQnt3_MAP] (2x2) [0x1A0EDE]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8322,7 +8362,7 @@
     </XDFAXIS>
     <description>Air temperature weighting factor for air mass setpoint correction in engine operating mode quantity 3. (Bosch A2L: AirCtl_facAirTempCorEOMQnt3_MAP, module AirCtl_DesValCalc, Axes: Epm_nEng x AirCtl_tAirDesVal_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10CC" flags="0x0">
+  <XDFTABLE uniqueid="0x10CD" flags="0x0">
     <title>Air Control - Mode One Engine Temp Factor [AirCtl_facEngTempCorEOMQnt1_MAP] (2x2) [0x1A145A]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8362,7 +8402,7 @@
     </XDFAXIS>
     <description>Engine temperature weighting factor for air mass setpoint correction in operating mode quantity 1. (Bosch A2L: AirCtl_facEngTempCorEOMQnt1_MAP, module AirCtl_DesValCalc, Axes: Epm_nEng x AirCtl_tEngDesVal_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10CD" flags="0x0">
+  <XDFTABLE uniqueid="0x10CE" flags="0x0">
     <title>Air Control - Mode Three High Altitude Air Mass [AirCtl_mDesBasHiAltdEOMQnt3_MAP] (2x2) [0x1A2CE4]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8402,7 +8442,7 @@
     </XDFAXIS>
     <description>High-altitude base desired air mass per stroke map for engine operating mode quantity 3. (Bosch A2L: AirCtl_mDesBasHiAltdEOMQnt3_MAP, module AirCtl_DesValCalc, Axes: Epm_nEng x AirCtl_qDesValInl_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10CE" flags="0x0">
+  <XDFTABLE uniqueid="0x10CF" flags="0x0">
     <title>Air Control - EGR Cooler Bypass Air Limit [AirCtl_mDesEGRClgBypLim_MAP] (2x2) [0x1A348E]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8442,7 +8482,7 @@
     </XDFAXIS>
     <description>Air mass per stroke threshold controlling EGR cooler bypass activation over speed and fuel quantity. (Bosch A2L: AirCtl_mDesEGRClgBypLim_MAP, module AirCtl_DesValCalc, Axes: Epm_nEng x InjCtl_qRaw).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10CF" flags="0x0">
+  <XDFTABLE uniqueid="0x10D0" flags="0x0">
     <title>Air Control - LP Setpoint Engine Temp Factor [AirCtl_facDesLPEngTempVCor_CUR] (8x1) [0x1A5AC6]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8480,7 +8520,7 @@
     </XDFAXIS>
     <description>Coolant-temperature-dependent correction factor for the low-pressure EGR air mass setpoint. (Bosch A2L: AirCtl_facDesLPEngTempVCor_CUR, module AirCtl_DesValCalcLP, Axes: CEngDsT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D0" flags="0x0">
+  <XDFTABLE uniqueid="0x10D1" flags="0x0">
     <title>Air Control - LP Setpoint Vehicle Speed Factor [AirCtl_facDesLPVehVCor_CUR] (4x1) [0x1A5AE0]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8518,7 +8558,7 @@
     </XDFAXIS>
     <description>Vehicle-speed-dependent correction factor for the low-pressure EGR air mass setpoint. (Bosch A2L: AirCtl_facDesLPVehVCor_CUR, module AirCtl_DesValCalcLP, Axes: VehV_v).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D1" flags="0x0">
+  <XDFTABLE uniqueid="0x10D2" flags="0x0">
     <title>Air Control - LP EGR Base Air Mass [AirCtl_mDesBasLP_MAP] (16x16) [0x1A7258]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8558,7 +8598,7 @@
     </XDFAXIS>
     <description>Base desired air mass per stroke map for low-pressure exhaust gas recirculation operation. (Bosch A2L: AirCtl_mDesBasLP_MAP, module AirCtl_DesValCalcLP, Axes: Epm_nEng x AirCtl_qDesVal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D2" flags="0x0">
+  <XDFTABLE uniqueid="0x10D3" flags="0x0">
     <title>Air Control - Operating Mode Lower Fuel Threshold [AirCtl_qLoEOM_CUR] (16x1) [0x1A92CE]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8596,7 +8636,7 @@
     </XDFAXIS>
     <description>Lower fuel quantity threshold curve for engine operating mode monitoring. (Bosch A2L: AirCtl_qLoEOM_CUR, module AirCtl_Mon, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D3" flags="0x0">
+  <XDFTABLE uniqueid="0x10D4" flags="0x0">
     <title>Battery Voltage - Signal Conversion Curve [BattU_uTransf_CUR] (2x1) [0x1AA378]</title>
     <CATEGORYMEM index="0" category="24" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8634,7 +8674,7 @@
     </XDFAXIS>
     <description>Transfer curve converting raw ADC input into physical battery supply voltage. (Bosch A2L: BattU_uTransf_CUR, module BattU_DD, Axes: BattU_uRaw).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D4" flags="0x0">
+  <XDFTABLE uniqueid="0x10D5" flags="0x0">
     <title>Setpoint Conversion - Transition Ramp Factor [CnvSet_facRmpVal_CUR] (11x1) [0x1AABB8]</title>
     <CATEGORYMEM index="0" category="25" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8672,7 +8712,7 @@
     </XDFAXIS>
     <description>Ramp factor curve used for torque-to-quantity setpoint smoothing during engine operating mode transitions. (Bosch A2L: CnvSet_facRmpVal_CUR, module CnvSet_Trq2q, Axes: CoEOM_facRmpVal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D5" flags="0x0">
+  <XDFTABLE uniqueid="0x10D6" flags="0x0">
     <title>Operating Mode Coordinator - Allowed Stage Transitions [CoEOM_stNxtStage_CA] (11x16) [0x1AAF72]</title>
     <CATEGORYMEM index="0" category="26" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8712,7 +8752,7 @@
     </XDFAXIS>
     <description>Bitmask matrix defining which transition stages can be activated directly from the current engine operating mode. (Bosch A2L: CoEOM_stNxtStage_CA, module CoEOM_Co, Axes: CoEOM_numOpModeAct_mp x CoEOM_numStageAct_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D6" flags="0x0">
+  <XDFTABLE uniqueid="0x10D7" flags="0x0">
     <title>Coolant Thermal Management - Speed Torque Target Temp [CoTemp_tEngDesBaseNTrq_MAP] (2x2) [0x1AB3AC]</title>
     <CATEGORYMEM index="0" category="27" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8752,7 +8792,7 @@
     </XDFAXIS>
     <description>Desired coolant temperature map as a function of engine speed and desired inner engine torque. (Bosch A2L: CoTemp_tEngDesBaseNTrq_MAP, module CoTemp_TEngDesVal, Axes: Epm_nEng x PthSet_trqInrSet).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D7" flags="0x0">
+  <XDFTABLE uniqueid="0x10D8" flags="0x0">
     <title>Coolant Thermal Management - Ambient Speed Target Temp [CoTemp_tEngDesBaseTempVel_MAP] (2x2) [0x1AB3C0]</title>
     <CATEGORYMEM index="0" category="27" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8792,7 +8832,7 @@
     </XDFAXIS>
     <description>Desired coolant temperature map based on ambient temperature and vehicle speed. (Bosch A2L: CoTemp_tEngDesBaseTempVel_MAP, module CoTemp_TEngDesVal, Axes: EnvT_t x VehV_v).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D8" flags="0x0">
+  <XDFTABLE uniqueid="0x10D9" flags="0x0">
     <title>Torque Converter - Gearbox Load Torque Map [Conv_trqGbx_MAP] (12x8) [0x1AB474]</title>
     <CATEGORYMEM index="0" category="28" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8832,7 +8872,7 @@
     </XDFAXIS>
     <description>Torque converter load torque transmitted to the gearbox over engine speed and turbine speed. (Bosch A2L: Conv_trqGbx_MAP, module Conv_LdCalc, Axes: Epm_nEng x Conv_nTrbn).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10D9" flags="0x0">
+  <XDFTABLE uniqueid="0x10DA" flags="0x0">
     <title>Engine Mount Damper - Bank Zero Duty Conversion [EMDmp_rCnv0_CUR] (8x1) [0x1AC960]</title>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8870,7 +8910,7 @@
     </XDFAXIS>
     <description>Curve converting desired setpoint percentage into PWM duty cycle for engine mount damper actuator 0. (Bosch A2L: EMDmp_rCnv0_CUR, module EMDmp_DD, Axes: EMDmp_r0).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10DA" flags="0x0">
+  <XDFTABLE uniqueid="0x10DB" flags="0x0">
     <title>Exhaust Temp Control - Inner Loop Post-Injection I-Gain [ETCtl_facKiQntPoI2_MAP] (8x8) [0x1AD3EC]</title>
     <CATEGORYMEM index="0" category="30" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8910,7 +8950,7 @@
     </XDFAXIS>
     <description>Base integral gain map for the inner exhaust temperature control loop acting via post-injection quantity. (Bosch A2L: ETCtl_facKiQntPoI2_MAP, module ETCtl_InrLp, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10DB" flags="0x0">
+  <XDFTABLE uniqueid="0x10DC" flags="0x0">
     <title>Exhaust Temp Control - Inner Loop Post-Injection P-Gain [ETCtl_facKpQntPoI2_MAP] (8x8) [0x1AD570]</title>
     <CATEGORYMEM index="0" category="30" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8950,7 +8990,7 @@
     </XDFAXIS>
     <description>Base proportional gain map for the inner exhaust temperature control loop acting via post-injection quantity. (Bosch A2L: ETCtl_facKpQntPoI2_MAP, module ETCtl_InrLp, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10DC" flags="0x0">
+  <XDFTABLE uniqueid="0x10DD" flags="0x0">
     <title>Exhaust Temp Control - Outer Loop Post-Injection I-Gain [ETCtl_facKiQntPoI1_MAP] (4x4) [0x1AE5CC]</title>
     <CATEGORYMEM index="0" category="30" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -8990,7 +9030,7 @@
     </XDFAXIS>
     <description>Base integral gain map for the outer exhaust temperature control loop acting via post-injection quantity. (Bosch A2L: ETCtl_facKiQntPoI1_MAP, module ETCtl_OutrLp, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10DD" flags="0x0">
+  <XDFTABLE uniqueid="0x10DE" flags="0x0">
     <title>Exhaust Temp Control - Outer Loop Temp I-Gain [ETCtl_facKiTempInrCor_MAP] (8x8) [0x1AE724]</title>
     <CATEGORYMEM index="0" category="30" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9030,7 +9070,7 @@
     </XDFAXIS>
     <description>Base integral gain map for the outer exhaust temperature control loop acting via inner loop temperature setpoint. (Bosch A2L: ETCtl_facKiTempInrCor_MAP, module ETCtl_OutrLp, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10DE" flags="0x0">
+  <XDFTABLE uniqueid="0x10DF" flags="0x0">
     <title>Exhaust Temp Control - Outer Loop Post-Injection P-Gain [ETCtl_facKpQntPoI1_MAP] (4x4) [0x1AE9FC]</title>
     <CATEGORYMEM index="0" category="30" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9070,7 +9110,7 @@
     </XDFAXIS>
     <description>Base proportional gain map for the outer exhaust temperature control loop acting via post-injection quantity. (Bosch A2L: ETCtl_facKpQntPoI1_MAP, module ETCtl_OutrLp, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10DF" flags="0x0">
+  <XDFTABLE uniqueid="0x10E0" flags="0x0">
     <title>Exhaust Temp Control - Outer Loop Temp P-Gain [ETCtl_facKpTempInrCor_MAP] (8x8) [0x1AEAB0]</title>
     <CATEGORYMEM index="0" category="30" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9110,7 +9150,7 @@
     </XDFAXIS>
     <description>Base proportional gain map for the outer exhaust temperature control loop acting via inner loop temperature setpoint. (Bosch A2L: ETCtl_facKpTempInrCor_MAP, module ETCtl_OutrLp, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E0" flags="0x0">
+  <XDFTABLE uniqueid="0x10E1" flags="0x0">
     <title>Engine Demand - Fault Torque Limit One [EngDem_trqLimErr1_CUR] (10x1) [0x1AFD28]</title>
     <CATEGORYMEM index="0" category="31" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9148,7 +9188,7 @@
     </XDFAXIS>
     <description>Curve determining fault torque limit 1 as a function of engine speed. (Bosch A2L: EngDem_trqLimErr1_CUR, module EngDem_TrqLimCoord, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E1" flags="0x0">
+  <XDFTABLE uniqueid="0x10E2" flags="0x0">
     <title>Engine Protection - Launch Torque Limit Curve [EngPrt_trqLimDA_CUR] (21x1) [0x1B0388]</title>
     <CATEGORYMEM index="0" category="32" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9186,7 +9226,7 @@
     </XDFAXIS>
     <description>Drivetrain launch torque limitation curve as a function of engine speed. (Bosch A2L: EngPrt_trqLimDA_CUR, module EngPrt_PrtLimMech, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E2" flags="0x0">
+  <XDFTABLE uniqueid="0x10E3" flags="0x0">
     <title>Engine Protection - Fault Speed Limit Torque [EngPrt_trqNLimSpr_CUR] (10x1) [0x1B04FC]</title>
     <CATEGORYMEM index="0" category="32" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9224,7 +9264,7 @@
     </XDFAXIS>
     <description>Limiting torque curve over engine speed for speed limitation during system faults. (Bosch A2L: EngPrt_trqNLimSpr_CUR, module EngPrt_PrtLimMech, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E3" flags="0x0">
+  <XDFTABLE uniqueid="0x10E4" flags="0x0">
     <title>Engine Protection - Overheat Ramp Factor [EngPrt_facOvhtPrtRmp_CUR] (8x1) [0x1B0AF6]</title>
     <CATEGORYMEM index="0" category="32" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9262,7 +9302,7 @@
     </XDFAXIS>
     <description>Transition ramp weighting factor curve for overheat protection during engine operating mode changes. (Bosch A2L: EngPrt_facOvhtPrtRmp_CUR, module EngPrt_PrtLimOvht, Axes: CoEOM_facRmpVal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E4" flags="0x0">
+  <XDFTABLE uniqueid="0x10E5" flags="0x0">
     <title>Engine Protection - Overheat Prevention Factor [EngPrt_facOvhtPrv_MAP] (7x7) [0x1B0BA8]</title>
     <CATEGORYMEM index="0" category="32" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9302,7 +9342,7 @@
     </XDFAXIS>
     <description>Coolant temperature overheat protection derating factor map over engine temperature and vehicle speed. (Bosch A2L: EngPrt_facOvhtPrv_MAP, module EngPrt_PrtLimOvht, Axes: EngPrt_tEngDaFld_mp x VehV_v).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E5" flags="0x0">
+  <XDFTABLE uniqueid="0x10E6" flags="0x0">
     <title>Engine Request - Smoke Limit Ramp Factor [EngReq_facRmpVal_CUR] (11x1) [0x1B0D16]</title>
     <CATEGORYMEM index="0" category="33" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9340,7 +9380,7 @@
     </XDFAXIS>
     <description>Transition ramp factor curve applied to smoke limitation calculations during operating mode switches. (Bosch A2L: EngReq_facRmpVal_CUR, module EngReq_SmkLimCalc, Axes: CoEOM_facRmpVal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E6" flags="0x0">
+  <XDFTABLE uniqueid="0x10E7" flags="0x0">
     <title>Engine Position - Test Injection Acceleration Factor [EpmBCa_facSegTimeAcc_CUR] (3x1) [0x1B0EBC]</title>
     <CATEGORYMEM index="0" category="34" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9378,7 +9418,7 @@
     </XDFAXIS>
     <description>Segment time factor curve used to detect cylinder acceleration after a test injection. (Bosch A2L: EpmBCa_facSegTimeAcc_CUR, module EpmBCa_TstInj, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E7" flags="0x0">
+  <XDFTABLE uniqueid="0x10E8" flags="0x0">
     <title>Camshaft Signal - Speed Angle Correction [EpmCaS_phiNCor_CUR] (6x1) [0x1B0F56]</title>
     <CATEGORYMEM index="0" category="35" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9416,7 +9456,7 @@
     </XDFAXIS>
     <description>Engine-speed-dependent angular phase correction curve for the camshaft position sensor signal. (Bosch A2L: EpmCaS_phiNCor_CUR, module EpmCaS_Seg, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E8" flags="0x0">
+  <XDFTABLE uniqueid="0x10E9" flags="0x0">
     <title>Exhaust Temp Monitor - Sensor Three Negative Limit [Exh_tDiffNgvExhTMon3_CUR] (4x1) [0x1B117E]</title>
     <CATEGORYMEM index="0" category="36" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9454,7 +9494,7 @@
     </XDFAXIS>
     <description>Negative temperature deviation threshold curve for exhaust temperature sensor 3 plausibility monitoring. (Bosch A2L: Exh_tDiffNgvExhTMon3_CUR, module ExhTMon, Axes: Exh_tSim3Fld_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10E9" flags="0x0">
+  <XDFTABLE uniqueid="0x10EA" flags="0x0">
     <title>Exhaust Temp Monitor - Sensor Three Positive Limit [Exh_tDiffPsvExhTMon3_CUR] (4x1) [0x1B1258]</title>
     <CATEGORYMEM index="0" category="36" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9492,7 +9532,7 @@
     </XDFAXIS>
     <description>Positive temperature deviation threshold curve for exhaust temperature sensor 3 plausibility monitoring. (Bosch A2L: Exh_tDiffPsvExhTMon3_CUR, module ExhTMon, Axes: Exh_tSim3Fld_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10EA" flags="0x0">
+  <XDFTABLE uniqueid="0x10EB" flags="0x0">
     <title>Fuel Balancing - Upper Governor Fuel Threshold [FBC_qGvrnThresMax_CUR] (4x1) [0x1B1478]</title>
     <CATEGORYMEM index="0" category="37" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9530,7 +9570,7 @@
     </XDFAXIS>
     <description>Upper engine-speed-dependent fuel quantity threshold enabling cylinder fuel balancing control. (Bosch A2L: FBC_qGvrnThresMax_CUR, module FBC_Equal, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10EB" flags="0x0">
+  <XDFTABLE uniqueid="0x10EC" flags="0x0">
     <title>Fan Speed to Duty Cycle Curve [FanCtl_dcyc_CUR] (4x1) [0x1B1AA8]</title>
     <CATEGORYMEM index="0" category="38" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9568,7 +9608,7 @@
     </XDFAXIS>
     <description>Conversion curve translating target fan speed into PWM duty cycle. (Bosch A2L: FanCtl_dcyc_CUR, module FanCtl_Spd, Axes: FanCtl_nSetPoint).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10EC" flags="0x0">
+  <XDFTABLE uniqueid="0x10ED" flags="0x0">
     <title>Fan Control Vehicle Speed Weighting Curve [FanCtl_facWghFctr_CUR] (4x1) [0x1B1AD0]</title>
     <CATEGORYMEM index="0" category="38" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9606,7 +9646,7 @@
     </XDFAXIS>
     <description>Weighting factor curve for fan control based on vehicle speed. (Bosch A2L: FanCtl_facWghFctr_CUR, module FanCtl_Spd, Axes: GlbDa_vX).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10ED" flags="0x0">
+  <XDFTABLE uniqueid="0x10EE" flags="0x0">
     <title>Fan 1 Duty Cycle Conversion Curve [Fan_rCnv_CUR] (10x1) [0x1B1CC6]</title>
     <CATEGORYMEM index="0" category="39" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9644,7 +9684,7 @@
     </XDFAXIS>
     <description>Conversion curve translating target request ratio into duty cycle for fan 1. (Bosch A2L: Fan_rCnv_CUR, module Fan_DD, Axes: Fan_r).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10EE" flags="0x0">
+  <XDFTABLE uniqueid="0x10EF" flags="0x0">
     <title>Fuel Filter Downstream Pressure Sensor Curve [FlFltDsP_pTransf_CUR] (2x1) [0x1B1CF4]</title>
     <CATEGORYMEM index="0" category="40" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9682,7 +9722,7 @@
     </XDFAXIS>
     <description>Linearization curve converting raw sensor voltage to fuel pressure downstream of the filter. (Bosch A2L: FlFltDsP_pTransf_CUR, module FlFltDsP_DD, Axes: FlFltDsP_uRaw).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10EF" flags="0x0">
+  <XDFTABLE uniqueid="0x10F0" flags="0x0">
     <title>Fuel Filter Upstream Pressure Sensor Curve [FlFltUsP_pTransf_CUR] (25x1) [0x1B1DBA]</title>
     <CATEGORYMEM index="0" category="41" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9720,7 +9760,7 @@
     </XDFAXIS>
     <description>Linearization curve converting raw sensor voltage to fuel pressure upstream of the filter. (Bosch A2L: FlFltUsP_pTransf_CUR, module FlFltUsP_DD, Axes: FlFltUsP_uRaw).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F0" flags="0x0">
+  <XDFTABLE uniqueid="0x10F1" flags="0x0">
     <title>Fuel Density vs Temperature Curve [FlSys_rhoFl_CUR] (2x1) [0x1B1E20]</title>
     <CATEGORYMEM index="0" category="42" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9758,7 +9798,7 @@
     </XDFAXIS>
     <description>Temperature-dependent fuel density curve for fuel system quantity conversion. (Bosch A2L: FlSys_rhoFl_CUR, module FlSys_CalcCnvFac, Axes: FuelT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F1" flags="0x0">
+  <XDFTABLE uniqueid="0x10F2" flags="0x0">
     <title>Glow Indicator Lamp Activation Time Curve [GlwCtl_tiLamptClnt_CUR] (8x1) [0x1B2110]</title>
     <CATEGORYMEM index="0" category="43" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9796,7 +9836,7 @@
     </XDFAXIS>
     <description>Glow indicator lamp illumination duration curve based on coolant temperature. (Bosch A2L: GlwCtl_tiLamptClnt_CUR, module GlwCtl_ActrCtl, Axes: GlwCtl_tClnt).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F2" flags="0x0">
+  <XDFTABLE uniqueid="0x10F3" flags="0x0">
     <title>Pre-Glow Duration vs Coolant Temperature Curve [GlwCtl_tiPre_CUR] (8x1) [0x1B2168]</title>
     <CATEGORYMEM index="0" category="43" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9834,7 +9874,7 @@
     </XDFAXIS>
     <description>Pre-glow activation time curve based on coolant temperature. (Bosch A2L: GlwCtl_tiPre_CUR, module GlwCtl_Stm, Axes: GlwCtl_tClnt).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F3" flags="0x0">
+  <XDFTABLE uniqueid="0x10F4" flags="0x0">
     <title>Engine Running Base Glow Temperature Map [GlwCtl_tGlwEngRunBase_MAP] (8x8) [0x1B2378]</title>
     <CATEGORYMEM index="0" category="43" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9874,7 +9914,7 @@
     </XDFAXIS>
     <description>Base desired glow plug temperature map during engine operation based on speed and torque. (Bosch A2L: GlwCtl_tGlwEngRunBase_MAP, module GlwCtl_tCtl, Axes: Epm_nEng x CoETS_trqInrCurr).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F4" flags="0x0">
+  <XDFTABLE uniqueid="0x10F5" flags="0x0">
     <title>High Pressure Pump Fuel Temp Efficiency [HPUn_etaPmpFlTemp_CUR] (2x1) [0x1B2ADC]</title>
     <CATEGORYMEM index="0" category="44" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9912,7 +9952,7 @@
     </XDFAXIS>
     <description>High-pressure fuel pump volumetric efficiency curve as a function of fuel temperature. (Bosch A2L: HPUn_etaPmpFlTemp_CUR, module HPUn_Co, Axes: FuelT_tFlSys).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F5" flags="0x0">
+  <XDFTABLE uniqueid="0x10F6" flags="0x0">
     <title>Aged High Pressure Pump Max Efficiency [HPUn_etaPmpMaxAged_CUR] (2x1) [0x1B2AE6]</title>
     <CATEGORYMEM index="0" category="44" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9950,7 +9990,7 @@
     </XDFAXIS>
     <description>Maximum efficiency curve for an aged high-pressure fuel pump over engine speed. (Bosch A2L: HPUn_etaPmpMaxAged_CUR, module HPUn_Co, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F6" flags="0x0">
+  <XDFTABLE uniqueid="0x10F7" flags="0x0">
     <title>Idle Speed Control Torque Filter Constant [ISC_tiPT1TrqFlt_CUR] (5x1) [0x1B2B8C]</title>
     <CATEGORYMEM index="0" category="45" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -9988,7 +10028,7 @@
     </XDFAXIS>
     <description>PT1 filter time constant curve for smoothing the idle speed controller output torque. (Bosch A2L: ISC_tiPT1TrqFlt_CUR, module ISC_SelPar, Axes: ISC_nDiffLoFlt_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F7" flags="0x0">
+  <XDFTABLE uniqueid="0x10F8" flags="0x0">
     <title>Injector Actuator Energy Temp Factor Curve [IVActr_facWActrTemp_CUR] (5x1) [0x1B2C04]</title>
     <CATEGORYMEM index="0" category="46" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10026,7 +10066,7 @@
     </XDFAXIS>
     <description>Temperature correction factor curve for expected piezo injector actuator energy consumption. (Bosch A2L: IVActr_facWActrTemp_CUR, module IVActr_Enrg, Axes: IVActr_tActr).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F8" flags="0x0">
+  <XDFTABLE uniqueid="0x10F9" flags="0x0">
     <title>Injector Actuator Nominal Energy Curve [IVActr_wActrNom_CUR] (8x1) [0x1B2C34]</title>
     <CATEGORYMEM index="0" category="46" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10064,7 +10104,7 @@
     </XDFAXIS>
     <description>Nominal piezo injector actuator energy consumption curve as a function of charging voltage. (Bosch A2L: IVActr_wActrNom_CUR, module IVActr_Enrg, Axes: IVActr_uChUpInCur_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10F9" flags="0x0">
+  <XDFTABLE uniqueid="0x10FA" flags="0x0">
     <title>Injector Actuator Voltage Linearization Curve [IVActr_uActrLin_CUR] (2x1) [0x1B2C78]</title>
     <CATEGORYMEM index="0" category="46" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10102,7 +10142,7 @@
     </XDFAXIS>
     <description>Linearization curve for measured piezo injector actuator voltage. (Bosch A2L: IVActr_uActrLin_CUR, module IVActr_GetMeas, Axes: IVActr_uActrRaw_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10FA" flags="0x0">
+  <XDFTABLE uniqueid="0x10FB" flags="0x0">
     <title>Injector Actuator Temperature Adaptation Curve [IVActr_tActr_CUR] (4x1) [0x1B2CA2]</title>
     <CATEGORYMEM index="0" category="46" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10140,7 +10180,7 @@
     </XDFAXIS>
     <description>Adaptation curve mapping coolant temperature to modeled injector actuator temperature. (Bosch A2L: IVActr_tActr_CUR, module IVActr_Temp, Axes: CEngDsT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10FB" flags="0x0">
+  <XDFTABLE uniqueid="0x10FC" flags="0x0">
     <title>Injector Actuator Discharging Current Map [IVCtl_iDisCh_MAP] (6x25) [0x1B30A2]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10180,7 +10220,7 @@
     </XDFAXIS>
     <description>Piezo injector discharging current map calculated from voltage and discharging time. (Bosch A2L: IVCtl_iDisCh_MAP, module IVCtl_TSetP, Axes: IVCtl_uUpMapIn_mp x IVCtl_tiDisCh).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10FC" flags="0x0">
+  <XDFTABLE uniqueid="0x10FD" flags="0x0">
     <title>Injector Target Charging Time Curve [IVCtl_tiChrg_CUR] (4x1) [0x1B31D8]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10218,7 +10258,7 @@
     </XDFAXIS>
     <description>Target piezo injector charging duration curve based on filtered rail pressure. (Bosch A2L: IVCtl_tiChrg_CUR, module IVCtl_TSetP, Axes: RailP_pFlt).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10FD" flags="0x0">
+  <XDFTABLE uniqueid="0x10FE" flags="0x0">
     <title>Injector Target Discharging Time Curve [IVCtl_tiDisCh_CUR] (4x1) [0x1B31EA]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10256,7 +10296,7 @@
     </XDFAXIS>
     <description>Target piezo injector discharging duration curve based on filtered rail pressure. (Bosch A2L: IVCtl_tiDisCh_CUR, module IVCtl_TSetP, Axes: RailP_pFlt).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10FE" flags="0x0">
+  <XDFTABLE uniqueid="0x10FF" flags="0x0">
     <title>Injector Charging Pulse Pause Time Curve [IVCtl_tiPseChrg_CUR] (2x1) [0x1B31F8]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10294,7 +10334,7 @@
     </XDFAXIS>
     <description>Charging pulse pause duration curve derived from target charging time. (Bosch A2L: IVCtl_tiPseChrg_CUR, module IVCtl_TSetP, Axes: IVCtl_tiChrg).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x10FF" flags="0x0">
+  <XDFTABLE uniqueid="0x1100" flags="0x0">
     <title>Injector Discharging Pulse Pause Time Curve [IVCtl_tiPseDisCh_CUR] (2x1) [0x1B3202]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10332,7 +10372,7 @@
     </XDFAXIS>
     <description>Discharging pulse pause duration curve derived from target discharging time. (Bosch A2L: IVCtl_tiPseDisCh_CUR, module IVCtl_TSetP, Axes: IVCtl_tiDisCh).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1100" flags="0x0">
+  <XDFTABLE uniqueid="0x1101" flags="0x0">
     <title>Injector Voltage Temperature Compensation Curve [IVCtl_facVltgTempCor_CUR] (10x1) [0x1B321C]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10370,7 +10410,7 @@
     </XDFAXIS>
     <description>Voltage compensation factor curve derived from injector actuator temperature. (Bosch A2L: IVCtl_facVltgTempCor_CUR, module IVCtl_VltgCo, Axes: IVActr_tActr).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1101" flags="0x0">
+  <XDFTABLE uniqueid="0x1102" flags="0x0">
     <title>Injector Actuator Charging Current Map [IVCtl_iChrg_MAP] (6x25) [0x1B327E]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10410,7 +10450,7 @@
     </XDFAXIS>
     <description>Piezo injector charging current map determined from charging voltage and charging time. (Bosch A2L: IVCtl_iChrg_MAP, module IVCtl_VltgCo, Axes: IVCtl_uChrgMapIn_mp x IVCtl_tiChrg).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1102" flags="0x0">
+  <XDFTABLE uniqueid="0x1103" flags="0x0">
     <title>Injector Voltage Feedforward Correction Curve [IVCtl_uCorPreCtl_CUR] (20x1) [0x1B33E8]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10448,7 +10488,7 @@
     </XDFAXIS>
     <description>Rail-pressure-dependent feedforward control voltage curve for piezo injector actuation. (Bosch A2L: IVCtl_uCorPreCtl_CUR, module IVCtl_VltgCo, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1103" flags="0x0">
+  <XDFTABLE uniqueid="0x1104" flags="0x0">
     <title>Injector Target Voltage ISA Class 0 [IVCtl_uSetPress0_CUR] (3x1) [0x1B34D2]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10486,7 +10526,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 0. (Bosch A2L: IVCtl_uSetPress0_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1104" flags="0x0">
+  <XDFTABLE uniqueid="0x1105" flags="0x0">
     <title>Injector Target Voltage ISA Class 3 [IVCtl_uSetPress3_CUR] (3x1) [0x1B34E0]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10524,7 +10564,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 3. (Bosch A2L: IVCtl_uSetPress3_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1105" flags="0x0">
+  <XDFTABLE uniqueid="0x1106" flags="0x0">
     <title>Injector Target Voltage ISA Class 4 [IVCtl_uSetPress4_CUR] (3x1) [0x1B34EE]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10562,7 +10602,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 4. (Bosch A2L: IVCtl_uSetPress4_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1106" flags="0x0">
+  <XDFTABLE uniqueid="0x1107" flags="0x0">
     <title>Injector Target Voltage ISA Class 5 [IVCtl_uSetPress5_CUR] (3x1) [0x1B34FC]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10600,7 +10640,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 5. (Bosch A2L: IVCtl_uSetPress5_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1107" flags="0x0">
+  <XDFTABLE uniqueid="0x1108" flags="0x0">
     <title>Injector Target Voltage ISA Class 6 [IVCtl_uSetPress6_CUR] (3x1) [0x1B350A]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10638,7 +10678,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 6. (Bosch A2L: IVCtl_uSetPress6_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1108" flags="0x0">
+  <XDFTABLE uniqueid="0x1109" flags="0x0">
     <title>Injector Target Voltage ISA Class 7 [IVCtl_uSetPress7_CUR] (3x1) [0x1B3518]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10676,7 +10716,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 7. (Bosch A2L: IVCtl_uSetPress7_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1109" flags="0x0">
+  <XDFTABLE uniqueid="0x110A" flags="0x0">
     <title>Injector Target Voltage ISA Class 8 [IVCtl_uSetPress8_CUR] (3x1) [0x1B3526]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10714,7 +10754,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 8. (Bosch A2L: IVCtl_uSetPress8_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x110A" flags="0x0">
+  <XDFTABLE uniqueid="0x110B" flags="0x0">
     <title>Injector Target Voltage ISA Class 9 [IVCtl_uSetPress9_CUR] (3x1) [0x1B3534]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10752,7 +10792,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 9. (Bosch A2L: IVCtl_uSetPress9_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x110B" flags="0x0">
+  <XDFTABLE uniqueid="0x110C" flags="0x0">
     <title>Injector Target Voltage ISA Class 10 [IVCtl_uSetPress10_CUR] (3x1) [0x1B3542]</title>
     <CATEGORYMEM index="0" category="47" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10790,7 +10830,7 @@
     </XDFAXIS>
     <description>Target actuator voltage curve over rail pressure for injector ISA class 10. (Bosch A2L: IVCtl_uSetPress10_CUR, module IVCtl_VltgSetP, Axes: IVCtl_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x110C" flags="0x0">
+  <XDFTABLE uniqueid="0x110D" flags="0x0">
     <title>Injector Power IC Integrator Voltage Curve [IVPSIC_uIntegLin_CUR] (2x1) [0x1B35DE]</title>
     <CATEGORYMEM index="0" category="48" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10828,7 +10868,7 @@
     </XDFAXIS>
     <description>Linearization curve for the integrator output voltage of the injector power supply IC. (Bosch A2L: IVPSIC_uIntegLin_CUR, module IVPSIC_IntegAdj, Axes: IVPSIC_uRawIntegLin_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x110D" flags="0x0">
+  <XDFTABLE uniqueid="0x110E" flags="0x0">
     <title>Injector Buffer Voltage Linearization Curve [IVPSply_uBufLin_CUR] (2x1) [0x1B35FA]</title>
     <CATEGORYMEM index="0" category="49" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10866,7 +10906,7 @@
     </XDFAXIS>
     <description>Linearization curve for the measured injector power supply buffer capacitor voltage. (Bosch A2L: IVPSply_uBufLin_CUR, module IVPSply_BufVltg, Axes: IVPSply_uBufRaw_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x110E" flags="0x0">
+  <XDFTABLE uniqueid="0x110F" flags="0x0">
     <title>Max Injections per Cycle Speed Limit [InjCrv_numInjRtmLim_CUR] (8x1) [0x1B367C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10904,7 +10944,7 @@
     </XDFAXIS>
     <description>Engine-speed-dependent curve limiting the maximum allowed number of injections due to runtime constraints. (Bosch A2L: InjCrv_numInjRtmLim_CUR, module InjCrv_Co, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x110F" flags="0x0">
+  <XDFTABLE uniqueid="0x1110" flags="0x0">
     <title>Main Injection SOE Intake Temp Weighting [InjCrv_facIAMIDynCor2_CUR] (6x1) [0x1B51C4]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10942,7 +10982,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature weighting factor curve for main injection dynamic start of energizing correction. (Bosch A2L: InjCrv_facIAMIDynCor2_CUR, module InjCrv_MIAddCor, Axes: InjCrv_tAirMI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1110" flags="0x0">
+  <XDFTABLE uniqueid="0x1111" flags="0x0">
     <title>Main Injection Start Pressure SOI Correction [InjCrv_phiMIAPSCorStrt_MAP] (8x8) [0x1B540A]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -10982,7 +11022,7 @@
     </XDFAXIS>
     <description>Base start of energizing angle correction map to be weighted by atmospheric pressure during start. (Bosch A2L: InjCrv_phiMIAPSCorStrt_MAP, module InjCrv_MIAddCor, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1111" flags="0x0">
+  <XDFTABLE uniqueid="0x1112" flags="0x0">
     <title>Main Injection Start Pressure Weighting [InjCrv_facMIAPSPhiCorStrt_CUR] (8x1) [0x1B60CA]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11020,7 +11060,7 @@
     </XDFAXIS>
     <description>Atmospheric-pressure weighting factor curve for main injection start of energizing correction during start. (Bosch A2L: InjCrv_facMIAPSPhiCorStrt_CUR, module InjCrv_MIAddCorSlow, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1112" flags="0x0">
+  <XDFTABLE uniqueid="0x1113" flags="0x0">
     <title>Main Injection Start Intake Temp Weighting [InjCrv_facMIATSPhiCorStrt_CUR] (8x1) [0x1B60EC]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11058,7 +11098,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature weighting factor curve for main injection start of energizing correction during start. (Bosch A2L: InjCrv_facMIATSPhiCorStrt_CUR, module InjCrv_MIAddCorSlow, Axes: InjCrv_tAirMI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1113" flags="0x0">
+  <XDFTABLE uniqueid="0x1114" flags="0x0">
     <title>Main Injection Start Engine Temp Weighting [InjCrv_facMIETSPhiCorStrt_CUR] (8x1) [0x1B6140]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11096,7 +11136,7 @@
     </XDFAXIS>
     <description>Engine-temperature weighting factor curve for main injection start of energizing correction during start. (Bosch A2L: InjCrv_facMIETSPhiCorStrt_CUR, module InjCrv_MIAddCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1114" flags="0x0">
+  <XDFTABLE uniqueid="0x1115" flags="0x0">
     <title>Main Injection 1 Max Regen SOI Map [InjCrv_phiMI1MaxRgn_MAP] (8x8) [0x1B91F0]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11136,7 +11176,7 @@
     </XDFAXIS>
     <description>Map determining the maximum start of energizing angle for main injection 1 during regeneration. (Bosch A2L: InjCrv_phiMI1MaxRgn_MAP, module InjCrv_MIRgn, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1115" flags="0x0">
+  <XDFTABLE uniqueid="0x1116" flags="0x0">
     <title>Main Injection 1 Start Base SOI Map [InjCrv_phiMI1BasStrt_MAP] (8x8) [0x1B95AA]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11176,7 +11216,7 @@
     </XDFAXIS>
     <description>Base start of energizing angle map for main injection 1 during engine starting. (Bosch A2L: InjCrv_phiMI1BasStrt_MAP, module InjCrv_MIStrt, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1116" flags="0x0">
+  <XDFTABLE uniqueid="0x1117" flags="0x0">
     <title>Pilot 1 Minimum Separation Time Map [InjCrv_tiPiI1Min_MAP] (10x10) [0x1B9D48]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11216,7 +11256,7 @@
     </XDFAXIS>
     <description>Map determining the minimum time separation of pilot injection 1 relative to the main injection. (Bosch A2L: InjCrv_tiPiI1Min_MAP, module InjCrv_PiI1, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1117" flags="0x0">
+  <XDFTABLE uniqueid="0x1118" flags="0x0">
     <title>Pilot 1 Start Engine Temp Quantity Map [InjCrv_qPiI1ETSCorStrt_MAP] (8x8) [0x1BA6DA]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11256,7 +11296,7 @@
     </XDFAXIS>
     <description>Base quantity correction map for pilot injection 1 weighted by engine temperature during start. (Bosch A2L: InjCrv_qPiI1ETSCorStrt_MAP, module InjCrv_PiI1AddCor, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1118" flags="0x0">
+  <XDFTABLE uniqueid="0x1119" flags="0x0">
     <title>Pilot 1 Start Engine Temp Time Correction [InjCrv_tiPiI1ETSCorStrt_MAP] (8x8) [0x1BB006]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11296,7 +11336,7 @@
     </XDFAXIS>
     <description>Base start of energizing time correction map for pilot injection 1 during engine start. (Bosch A2L: InjCrv_tiPiI1ETSCorStrt_MAP, module InjCrv_PiI1AddCor, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1119" flags="0x0">
+  <XDFTABLE uniqueid="0x111A" flags="0x0">
     <title>Pilot 1 Regen Timing Gradient Factor [InjCrv_facDQPiI1DynCorRgn_CUR] (6x1) [0x1BB374]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11334,7 +11374,7 @@
     </XDFAXIS>
     <description>Injection-quantity-gradient weighting factor curve for pilot injection 1 timing correction during regeneration. (Bosch A2L: InjCrv_facDQPiI1DynCorRgn_CUR, module InjCrv_PiI1AddCorRgn, Axes: InjCrv_dqSetUnBalFltLim).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x111A" flags="0x0">
+  <XDFTABLE uniqueid="0x111B" flags="0x0">
     <title>Pilot 1 Regen Intake Temp Time Correction [InjCrv_tiPiI1ATSCorRgn_MAP] (8x16) [0x1BB57A]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11374,7 +11414,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature-weighted start of energizing time correction map for pilot injection 1 during regeneration. (Bosch A2L: InjCrv_tiPiI1ATSCorRgn_MAP, module InjCrv_PiI1AddCorRgn, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x111B" flags="0x0">
+  <XDFTABLE uniqueid="0x111C" flags="0x0">
     <title>Pilot 1 Dynamic Quantity Temp Factor [InjCrv_facETPiI1DynQCor_CUR] (6x1) [0x1BB7D4]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11412,7 +11452,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent weighting factor curve for pilot injection 1 dynamic quantity correction. (Bosch A2L: InjCrv_facETPiI1DynQCor_CUR, module InjCrv_PiI1AddCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x111C" flags="0x0">
+  <XDFTABLE uniqueid="0x111D" flags="0x0">
     <title>Pilot 1 Dynamic Intake Temp Factor [InjCrv_facIAPiI1DynCor_CUR] (6x1) [0x1BB7EE]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11450,7 +11490,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature weighting factor curve for pilot injection 1 dynamic correction. (Bosch A2L: InjCrv_facIAPiI1DynCor_CUR, module InjCrv_PiI1AddCorSlow, Axes: InjCrv_tAirPiI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x111D" flags="0x0">
+  <XDFTABLE uniqueid="0x111E" flags="0x0">
     <title>Pilot 1 Start Pressure Quantity Factor [InjCrv_facPiI1APSQCorStrt_CUR] (8x1) [0x1BB80C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11488,7 +11528,7 @@
     </XDFAXIS>
     <description>Atmospheric-pressure weighting factor curve for pilot injection 1 quantity correction during start. (Bosch A2L: InjCrv_facPiI1APSQCorStrt_CUR, module InjCrv_PiI1AddCorSlow, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x111E" flags="0x0">
+  <XDFTABLE uniqueid="0x111F" flags="0x0">
     <title>Pilot 1 Start Intake Temp Quantity Factor [InjCrv_facPiI1ATSQCorStrt_CUR] (8x1) [0x1BB82E]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11526,7 +11566,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature weighting factor curve for pilot injection 1 quantity correction during start. (Bosch A2L: InjCrv_facPiI1ATSQCorStrt_CUR, module InjCrv_PiI1AddCorSlow, Axes: InjCrv_tAirPiI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x111F" flags="0x0">
+  <XDFTABLE uniqueid="0x1120" flags="0x0">
     <title>Pilot 1 Quantity Temp Factor Dual Pilot [InjCrv_facPiI1ETSQCor12_CUR] (8x1) [0x1BB87A]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11564,7 +11604,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent quantity correction curve for pilot injection 1 when pilot injection 2 is active. (Bosch A2L: InjCrv_facPiI1ETSQCor12_CUR, module InjCrv_PiI1AddCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1120" flags="0x0">
+  <XDFTABLE uniqueid="0x1121" flags="0x0">
     <title>Pilot 1 Start Engine Temp Quantity Factor [InjCrv_facPiI1ETSQCorStrt_CUR] (8x1) [0x1BB89C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11602,7 +11642,7 @@
     </XDFAXIS>
     <description>Engine-temperature weighting factor curve for pilot injection 1 quantity correction during start. (Bosch A2L: InjCrv_facPiI1ETSQCorStrt_CUR, module InjCrv_PiI1AddCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1121" flags="0x0">
+  <XDFTABLE uniqueid="0x1122" flags="0x0">
     <title>Pilot 1 SOE Temp Factor Dual Pilot [InjCrv_facPiI1ETSSOECor12_CUR] (8x1) [0x1BB8E0]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11640,7 +11680,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent start of energizing correction curve for pilot injection 1 when pilot injection 2 is active. (Bosch A2L: InjCrv_facPiI1ETSSOECor12_CUR, module InjCrv_PiI1AddCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1122" flags="0x0">
+  <XDFTABLE uniqueid="0x1123" flags="0x0">
     <title>Pilot 1 Start Engine Temp SOE Factor [InjCrv_facPiI1ETSSOECorStrt_CUR] (8x1) [0x1BB902]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11678,7 +11718,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent start of energizing correction curve for pilot injection 1 during start. (Bosch A2L: InjCrv_facPiI1ETSSOECorStrt_CUR, module InjCrv_PiI1AddCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1123" flags="0x0">
+  <XDFTABLE uniqueid="0x1124" flags="0x0">
     <title>Pilot 1 Dynamic Regen Pressure Factor [InjCrv_facAPPiI1DynCorRgn_CUR] (6x1) [0x1BB920]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11716,7 +11756,7 @@
     </XDFAXIS>
     <description>Atmospheric-pressure-dependent dynamic correction weighting factor for pilot injection 1 during regeneration. (Bosch A2L: InjCrv_facAPPiI1DynCorRgn_CUR, module InjCrv_PiI1AddCorSlowRgn, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1124" flags="0x0">
+  <XDFTABLE uniqueid="0x1125" flags="0x0">
     <title>Pilot 1 Dynamic Regen Quantity Factor [InjCrv_facAPPiI1DynQCorRgn_CUR] (2x1) [0x1BB932]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11754,7 +11794,7 @@
     </XDFAXIS>
     <description>Atmospheric-pressure-dependent weighting factor for pilot injection 1 dynamic quantity correction during regeneration. (Bosch A2L: InjCrv_facAPPiI1DynQCorRgn_CUR, module InjCrv_PiI1AddCorSlowRgn, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1125" flags="0x0">
+  <XDFTABLE uniqueid="0x1126" flags="0x0">
     <title>Pilot 1 Dynamic Regen Engine Temp Factor [InjCrv_facETPiI1DynCorRgn_CUR] (6x1) [0x1BB944]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11792,7 +11832,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent weighting factor curve for pilot injection 1 dynamic timing correction during regeneration. (Bosch A2L: InjCrv_facETPiI1DynCorRgn_CUR, module InjCrv_PiI1AddCorSlowRgn, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1126" flags="0x0">
+  <XDFTABLE uniqueid="0x1127" flags="0x0">
     <title>Pilot 1 Regen Quantity Temp Factor [InjCrv_facETPiI1DynQCorRgn_CUR] (6x1) [0x1BB95E]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11830,7 +11870,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent weighting factor curve for pilot injection 1 dynamic quantity correction during regeneration. (Bosch A2L: InjCrv_facETPiI1DynQCorRgn_CUR, module InjCrv_PiI1AddCorSlowRgn, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1127" flags="0x0">
+  <XDFTABLE uniqueid="0x1128" flags="0x0">
     <title>Pilot 1 Regen Intake Temp Factor [InjCrv_facIAPiI1DynCorRgn_CUR] (6x1) [0x1BB978]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11868,7 +11908,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature weighting factor curve for pilot injection 1 dynamic correction during regeneration. (Bosch A2L: InjCrv_facIAPiI1DynCorRgn_CUR, module InjCrv_PiI1AddCorSlowRgn, Axes: InjCrv_tAirPiI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1128" flags="0x0">
+  <XDFTABLE uniqueid="0x1129" flags="0x0">
     <title>Pilot 1 Regen Intake Temp SOE Factor [InjCrv_facPiI1ATSSOECorRgn_CUR] (6x1) [0x1BB992]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11906,7 +11946,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature weighting factor curve for pilot injection 1 start of energizing correction during regeneration. (Bosch A2L: InjCrv_facPiI1ATSSOECorRgn_CUR, module InjCrv_PiI1AddCorSlowRgn, Axes: InjCrv_tAirPiI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1129" flags="0x0">
+  <XDFTABLE uniqueid="0x112A" flags="0x0">
     <title>Pilot 1 Max Quantity Regeneration Map [InjCrv_qPiI1MaxRgn_MAP] (8x8) [0x1BF340]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11946,7 +11986,7 @@
     </XDFAXIS>
     <description>Maximum pilot injection 1 fuel quantity map during DPF regeneration. (Bosch A2L: InjCrv_qPiI1MaxRgn_MAP, module InjCrv_PiI1Rgn, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x112A" flags="0x0">
+  <XDFTABLE uniqueid="0x112B" flags="0x0">
     <title>Pilot 1 Start Base Quantity Map [InjCrv_qPiI1BasStrt_MAP] (8x8) [0x1C0618]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -11986,7 +12026,7 @@
     </XDFAXIS>
     <description>Base fuel quantity map for pilot injection 1 during engine start. (Bosch A2L: InjCrv_qPiI1BasStrt_MAP, module InjCrv_PiI1Strt, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x112B" flags="0x0">
+  <XDFTABLE uniqueid="0x112C" flags="0x0">
     <title>Pilot 1 Start SOE Time Base Map [InjCrv_tiPiI1BasStrt_MAP] (8x8) [0x1C06BC]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12026,7 +12066,7 @@
     </XDFAXIS>
     <description>Base start of energizing time calculation map for pilot injection 1 during start when pilot 3 is active. (Bosch A2L: InjCrv_tiPiI1BasStrt_MAP, module InjCrv_PiI1Strt, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x112C" flags="0x0">
+  <XDFTABLE uniqueid="0x112D" flags="0x0">
     <title>Pilot 2 Vehicle Speed Correction Factor [InjCrv_facPiI2VehCor_CUR] (4x1) [0x1C0ADE]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12064,7 +12104,7 @@
     </XDFAXIS>
     <description>Vehicle-speed-dependent correction factor curve for pilot injection 2. (Bosch A2L: InjCrv_facPiI2VehCor_CUR, module InjCrv_PiI2AddCor, Axes: VehV_v).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x112D" flags="0x0">
+  <XDFTABLE uniqueid="0x112E" flags="0x0">
     <title>Pilot 2 Coolant Temp Vehicle Correction [InjCrv_facPiI2VehTempCor_CUR] (8x1) [0x1C0AF8]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12102,7 +12142,7 @@
     </XDFAXIS>
     <description>Coolant-temperature-dependent weighting factor curve for pilot injection 2 vehicle speed correction. (Bosch A2L: InjCrv_facPiI2VehTempCor_CUR, module InjCrv_PiI2AddCor, Axes: CEngDsT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x112E" flags="0x0">
+  <XDFTABLE uniqueid="0x112F" flags="0x0">
     <title>Pilot 2 Start Pressure Timing Curve [InjCrv_facPiI2APSSOECorStrt_CUR] (2x1) [0x1C0E04]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12140,7 +12180,7 @@
     </XDFAXIS>
     <description>Atmospheric-pressure-dependent timing correction curve for pilot injection 2 during engine start. (Bosch A2L: InjCrv_facPiI2APSSOECorStrt_CUR, module InjCrv_PiI2AddCorSlow, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x112F" flags="0x0">
+  <XDFTABLE uniqueid="0x1130" flags="0x0">
     <title>Pilot 2 Atmospheric Pressure Quantity Curve [InjCrv_facPiI2APSQCor_CUR] (8x1) [0x1C269E]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12178,7 +12218,7 @@
     </XDFAXIS>
     <description>Atmospheric-pressure-dependent quantity correction curve for pilot injection 2. (Bosch A2L: InjCrv_facPiI2APSQCor_CUR, module InjCrv_PiI2EnvCorSlow, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1130" flags="0x0">
+  <XDFTABLE uniqueid="0x1131" flags="0x0">
     <title>Pilot 2 Intake Temp Quantity Curve [InjCrv_facPiI2ATSQCor_CUR] (8x1) [0x1C26E2]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12216,7 +12256,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature-dependent quantity correction curve for pilot injection 2. (Bosch A2L: InjCrv_facPiI2ATSQCor_CUR, module InjCrv_PiI2EnvCorSlow, Axes: InjCrv_tAirPiI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1131" flags="0x0">
+  <XDFTABLE uniqueid="0x1132" flags="0x0">
     <title>Pilot 2 Intake Temp SOE Weighting Curve [InjCrv_facPiI2ATSSOECor_CUR] (8x1) [0x1C2704]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12254,7 +12294,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature-dependent start of energizing weighting factor curve for pilot injection 2. (Bosch A2L: InjCrv_facPiI2ATSSOECor_CUR, module InjCrv_PiI2EnvCorSlow, Axes: InjCrv_tAirPiI).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1132" flags="0x0">
+  <XDFTABLE uniqueid="0x1133" flags="0x0">
     <title>Pilot 2 Engine Temp SOE Curve [InjCrv_facPiI2ETSSOECor_CUR] (8x1) [0x1C2748]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12292,7 +12332,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent start of energizing correction curve for pilot injection 2. (Bosch A2L: InjCrv_facPiI2ETSSOECor_CUR, module InjCrv_PiI2EnvCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1133" flags="0x0">
+  <XDFTABLE uniqueid="0x1134" flags="0x0">
     <title>Post Injection 1 Base Time Map [InjCrv_tiPoI1Bas_MAP] (2x2) [0x1C34D4]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12332,7 +12372,7 @@
     </XDFAXIS>
     <description>Base start of energizing time separation map for post injection 1. (Bosch A2L: InjCrv_tiPoI1Bas_MAP, module InjCrv_PoI1, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1134" flags="0x0">
+  <XDFTABLE uniqueid="0x1135" flags="0x0">
     <title>Post Injection 1 Regen Pressure Quantity [InjCrv_facPoI1RgnAPSQCor_CUR] (16x1) [0x1C3512]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12370,7 +12410,7 @@
     </XDFAXIS>
     <description>Atmospheric-pressure-dependent quantity correction factor curve for post injection 1 during regeneration. (Bosch A2L: InjCrv_facPoI1RgnAPSQCor_CUR, module InjCrv_PoI1AddCorRgnLib, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1135" flags="0x0">
+  <XDFTABLE uniqueid="0x1136" flags="0x0">
     <title>Post Injection 1 Engine Temp Time Map [InjCrv_tiPoI1ETSCor_MAP] (2x2) [0x1C357A]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12410,7 +12450,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent time correction map for post injection 1. (Bosch A2L: InjCrv_tiPoI1ETSCor_MAP, module InjCrv_PoI1EnvCor, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1136" flags="0x0">
+  <XDFTABLE uniqueid="0x1137" flags="0x0">
     <title>Post Injection 1 Regen Torque Efficiency [InjCrv_facPoI1EffRgn_CUR] (12x1) [0x1C625C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12448,7 +12488,7 @@
     </XDFAXIS>
     <description>Torque-forming efficiency factor curve for post injection 1 during DPF regeneration. (Bosch A2L: InjCrv_facPoI1EffRgn_CUR, module InjCrv_PoI1Rgn, Axes: InjCrv_qPoI1Des_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1137" flags="0x0">
+  <XDFTABLE uniqueid="0x1138" flags="0x0">
     <title>Post Injection 1 Switch Ramp Matrix [InjCrv_stPoI1RmpSel_CA] (3x3) [0x1C741C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12488,7 +12528,7 @@
     </XDFAXIS>
     <description>Selection matrix for the factoring curves of the post injection 1 switching ramp. (Bosch A2L: InjCrv_stPoI1RmpSel_CA, module InjCrv_PoI1Rls, Axes: InjCrv_stActValPoI1_mp x InjCrv_stDesValPoI1_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1138" flags="0x0">
+  <XDFTABLE uniqueid="0x1139" flags="0x0">
     <title>Post Injection 2 Base Quantity Map [InjCrv_qPoI2Bas_MAP] (16x16) [0x1C74CC]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12528,7 +12568,7 @@
     </XDFAXIS>
     <description>Base fuel quantity map for post injection 2. (Bosch A2L: InjCrv_qPoI2Bas_MAP, module InjCrv_PoI2, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1139" flags="0x0">
+  <XDFTABLE uniqueid="0x113A" flags="0x0">
     <title>Post Injection 2 Start Intake Quantity [InjCrv_facPoI2ATSQCorStrt_CUR] (6x1) [0x1C8C12]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12566,7 +12606,7 @@
     </XDFAXIS>
     <description>Intake-air-temperature-dependent quantity correction curve for post injection 2 during start. (Bosch A2L: InjCrv_facPoI2ATSQCorStrt_CUR, module InjCrv_PoI2EnvCorSlow, Axes: InjCrv_tAirPoI2).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x113A" flags="0x0">
+  <XDFTABLE uniqueid="0x113B" flags="0x0">
     <title>Post Injection 2 Start Release Correction [InjCrv_facPOpPoI2ETSCorStrt_CUR] (6x1) [0x1C8CF0]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12604,7 +12644,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent release correction curve for post injection 2 during engine start. (Bosch A2L: InjCrv_facPOpPoI2ETSCorStrt_CUR, module InjCrv_PoI2EnvCorSlow, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x113B" flags="0x0">
+  <XDFTABLE uniqueid="0x113C" flags="0x0">
     <title>Post Injection 2 Regen Torque Efficiency [InjCrv_facPoI2EffRgn_CUR] (12x1) [0x1C9932]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12642,7 +12682,7 @@
     </XDFAXIS>
     <description>Factor curve defining the torque-forming share of post injection 2 during regeneration. (Bosch A2L: InjCrv_facPoI2EffRgn_CUR, module InjCrv_PoI2Rgn, Axes: InjCrv_qPoI2Des_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x113C" flags="0x0">
+  <XDFTABLE uniqueid="0x113D" flags="0x0">
     <title>Post Injection 2 SOE Ramp Slope Curve [InjCrv_facPoI2SOEtiRmpVal_CUR] (2x1) [0x1CAAE4]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12680,7 +12720,7 @@
     </XDFAXIS>
     <description>Curve adapting the ramp factor slope for post injection 2 start of energizing timing. (Bosch A2L: InjCrv_facPoI2SOEtiRmpVal_CUR, module InjCrv_PoI2RgnLib, Axes: CoEOM_facRmpVal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x113D" flags="0x0">
+  <XDFTABLE uniqueid="0x113E" flags="0x0">
     <title>Post Injection 2 Regeneration Release Map [InjCrv_POpPoI2Rgn_MAP] (2x2) [0x1CAB8C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12720,7 +12760,7 @@
     </XDFAXIS>
     <description>Base release operating point map for post injection 2 during DPF regeneration. (Bosch A2L: InjCrv_POpPoI2Rgn_MAP, module InjCrv_PoI2Rls, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x113E" flags="0x0">
+  <XDFTABLE uniqueid="0x113F" flags="0x0">
     <title>Engine Temp HC Quantity Correction Factor [InjSys_facEngTempHCCor_CUR] (8x1) [0x1CAFAC]</title>
     <CATEGORYMEM index="0" category="50" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12758,7 +12798,7 @@
     </XDFAXIS>
     <description>Coolant-temperature-dependent hydrocarbon emission correction factor curve for injection quantity. (Bosch A2L: InjSys_facEngTempHCCor_CUR, module InjSys_CtlQnt, Axes: CEngDsT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x113F" flags="0x0">
+  <XDFTABLE uniqueid="0x1140" flags="0x0">
     <title>Injector Balancing Quantity Release Map [InjVlv_facAddBalRls_MAP] (2x3) [0x1CC93E]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12798,7 +12838,7 @@
     </XDFAXIS>
     <description>Release factor map for applying additive cylinder balancing quantity corrections. (Bosch A2L: InjVlv_facAddBalRls_MAP, module InjVlv_AddBal, Axes: RailP_pFlt x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1140" flags="0x0">
+  <XDFTABLE uniqueid="0x1141" flags="0x0">
     <title>Charge Balance Max Injections Curve [InjVlv_numInjChrgBal_CUR] (10x1) [0x1CC97E]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12836,7 +12876,7 @@
     </XDFAXIS>
     <description>Curve limiting the maximum number of injections based on buffer capacitor charge balance. (Bosch A2L: InjVlv_numInjChrgBal_CUR, module InjVlv_ChrgBalInjLim, Axes: InjVlv_numInjChrgBalRaw_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1141" flags="0x0">
+  <XDFTABLE uniqueid="0x1142" flags="0x0">
     <title>DC-DC Converter Max Overload Power Curve [InjVlv_pwrDCDCOvrLdMax_CUR] (10x1) [0x1CC9AA]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12874,7 +12914,7 @@
     </XDFAXIS>
     <description>Battery-voltage-dependent curve specifying the maximum permissible DC-DC converter output power during overload. (Bosch A2L: InjVlv_pwrDCDCOvrLdMax_CUR, module InjVlv_ChrgBalInjLim, Axes: BattU_u).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1142" flags="0x0">
+  <XDFTABLE uniqueid="0x1143" flags="0x0">
     <title>Piezo Injector Actuation Energy Curve [InjVlv_wInj_CUR] (2x1) [0x1CC9F6]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12912,7 +12952,7 @@
     </XDFAXIS>
     <description>Energy consumption curve for a single piezo injector actuation based on average target supply voltage. (Bosch A2L: InjVlv_wInj_CUR, module InjVlv_ChrgBalInjLim, Axes: InjVlv_uSetUpAvrg_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1143" flags="0x0">
+  <XDFTABLE uniqueid="0x1144" flags="0x0">
     <title>Injector Preparation Energizing Time Curve [InjVlv_tiETPrep_CUR] (4x1) [0x1CD06C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12950,7 +12990,7 @@
     </XDFAXIS>
     <description>Temperature-dependent energizing duration curve for injector preparation. (Bosch A2L: InjVlv_tiETPrep_CUR, module InjVlv_Prep, Axes: IVActr_tActr).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1144" flags="0x0">
+  <XDFTABLE uniqueid="0x1145" flags="0x0">
     <title>Injector Preparation Target Voltage Curve [InjVlv_uUpPrep_CUR] (4x1) [0x1CD080]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -12988,7 +13028,7 @@
     </XDFAXIS>
     <description>Temperature-dependent target supply voltage curve for injector preparation. (Bosch A2L: InjVlv_uUpPrep_CUR, module InjVlv_Prep, Axes: IVActr_tActr).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1145" flags="0x0">
+  <XDFTABLE uniqueid="0x1146" flags="0x0">
     <title>Minimum Rail Pressure Injection Release [InjVlv_pMin_CUR] (8x1) [0x1CD09C]</title>
     <CATEGORYMEM index="0" category="11" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13026,7 +13066,7 @@
     </XDFAXIS>
     <description>Engine-temperature-dependent minimum rail pressure threshold curve to enable fuel injections. (Bosch A2L: InjVlv_pMin_CUR, module InjVlv_PresMin, Axes: EngDa_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1146" flags="0x0">
+  <XDFTABLE uniqueid="0x1147" flags="0x0">
     <title>Wideband Oxygen Sensor Voltage Conversion Curve [LSU_rO2Transf_CUR] (15x1) [0x1CD6E4]</title>
     <CATEGORYMEM index="0" category="51" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13064,7 +13104,7 @@
     </XDFAXIS>
     <description>Converts the offset corrected wideband oxygen sensor cell voltage into an oxygen concentration value. (Bosch A2L: LSU_rO2Transf_CUR, module LSU_DDO2Raw, Axes: LSU_uO2RawOfsCorLast_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1147" flags="0x0">
+  <XDFTABLE uniqueid="0x1148" flags="0x0">
     <title>Wideband Sensor Resistance to Temperature Curve [LSU_tRi_CUR] (16x1) [0x1CD77E]</title>
     <CATEGORYMEM index="0" category="51" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13102,7 +13142,7 @@
     </XDFAXIS>
     <description>Converts the measured internal resistance of the wideband oxygen sensor into ceramic element temperature. (Bosch A2L: LSU_tRi_CUR, module LSU_DDRiRaw, Axes: LSU_resRi_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1148" flags="0x0">
+  <XDFTABLE uniqueid="0x1149" flags="0x0">
     <title>Wideband Lambda Reciprocal Conversion Curve [LSU_rLamRec_CUR] (12x1) [0x1CD814]</title>
     <CATEGORYMEM index="0" category="51" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13140,7 +13180,7 @@
     </XDFAXIS>
     <description>Conversion curve determining the reciprocal lambda value from the adapted wideband oxygen sensor signal. (Bosch A2L: LSU_rLamRec_CUR, module LSU_VDAdap, Axes: LSU_rO2AdptLastLSU_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1149" flags="0x0">
+  <XDFTABLE uniqueid="0x114A" flags="0x0">
     <title>Fuel Metering Unit Integrator Init Curve [MeUn_facCrntCtlInit_CUR] (2x1) [0x1CDF8E]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13178,7 +13218,7 @@
     </XDFAXIS>
     <description>Initialization factor for the fuel metering unit current controller integrator as a function of fuel system temperature. (Bosch A2L: MeUn_facCrntCtlInit_CUR, module MeUn_VDCo, Axes: FuelT_tFlSys).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x114A" flags="0x0">
+  <XDFTABLE uniqueid="0x114B" flags="0x0">
     <title>Fuel Metering Unit Flow to Current Curve [MeUn_iCnvFlowRate_CUR] (10x1) [0x1CDFAC]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13216,7 +13256,7 @@
     </XDFAXIS>
     <description>Converts desired fuel metering unit volume flow rate into target actuator current. (Bosch A2L: MeUn_iCnvFlowRate_CUR, module MeUn_VDCo, Axes: MeUn_dvolSet).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x114B" flags="0x0">
+  <XDFTABLE uniqueid="0x114C" flags="0x0">
     <title>Sump Oil Pressure Sensor Transfer Curve [Oil_stTransfPSwmp_CUR] (2x1) [0x1CE9C0]</title>
     <CATEGORYMEM index="0" category="52" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13254,7 +13294,7 @@
     </XDFAXIS>
     <description>Transfer curve converting raw sump oil pressure sensor voltage into calibrated oil pressure state. (Bosch A2L: Oil_stTransfPSwmp_CUR, module OilP_DD, Axes: Oil_uRawPSwmp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x114C" flags="0x0">
+  <XDFTABLE uniqueid="0x114D" flags="0x0">
     <title>DPF CBS Remaining Distance Curve [PCBS_lCalcDistance_CUR] (5x1) [0x1CEA96]</title>
     <CATEGORYMEM index="0" category="53" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13292,7 +13332,7 @@
     </XDFAXIS>
     <description>Calculates remaining condition based service distance for the diesel particulate filter from accumulated oil ash mass. (Bosch A2L: PCBS_lCalcDistance_CUR, module PCBS_CalcCBS, Axes: PFltLd_mAshOilEG).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x114D" flags="0x0">
+  <XDFTABLE uniqueid="0x114E" flags="0x0">
     <title>DPF CBS Prognosis Distance Curve [PCBS_lCalcProgWay_CUR] (5x1) [0x1CEAB8]</title>
     <CATEGORYMEM index="0" category="53" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13330,7 +13370,7 @@
     </XDFAXIS>
     <description>Calculates the condition based service prognosis distance for the diesel particulate filter from cumulative mileage. (Bosch A2L: PCBS_lCalcProgWay_CUR, module PCBS_CalcCBS, Axes: PCBS_lSum1000_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x114E" flags="0x0">
+  <XDFTABLE uniqueid="0x114F" flags="0x0">
     <title>DPF CBS Minimum Remaining Distance Curve [PCBS_lDistMin_CUR] (6x1) [0x1CEAE4]</title>
     <CATEGORYMEM index="0" category="53" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13368,7 +13408,7 @@
     </XDFAXIS>
     <description>Determines the minimum condition based service distance for the diesel particulate filter from distance difference. (Bosch A2L: PCBS_lDistMin_CUR, module PCBS_CalcCBS, Axes: PCBS_lDistDiff_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x114F" flags="0x0">
+  <XDFTABLE uniqueid="0x1150" flags="0x0">
     <title>DPF CBS Total Fuel Calculation Curve [PCBS_qCalcFlTot_CUR] (3x1) [0x1CEB4C]</title>
     <CATEGORYMEM index="0" category="53" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13406,7 +13446,7 @@
     </XDFAXIS>
     <description>Calculates total fuel consumption volume for diesel particulate filter condition based service tracking. (Bosch A2L: PCBS_qCalcFlTot_CUR, module PCBS_CalcCBS, Axes: PCBS_dAvaiDMEChg_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1150" flags="0x0">
+  <XDFTABLE uniqueid="0x1151" flags="0x0">
     <title>Boost Control Air Temperature Correction Curve [PCR_facAirTempCtlCor_CUR] (6x1) [0x1CEBF4]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13444,7 +13484,7 @@
     </XDFAXIS>
     <description>Air temperature dependent correction factor for the boost pressure feedforward control value. (Bosch A2L: PCR_facAirTempCtlCor_CUR, module PCR_CtlValCalc, Axes: PCR_tAirCtlVal_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1151" flags="0x0">
+  <XDFTABLE uniqueid="0x1152" flags="0x0">
     <title>Boost Control Ambient Pressure Factor Qnt1 Curve [PCR_facEnvPresCtlCorEOMQnt1_CUR] (8x1) [0x1CECB6]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13482,7 +13522,7 @@
     </XDFAXIS>
     <description>Ambient pressure correction factor for boost pressure feedforward control in the first injection quantity based operating mode. (Bosch A2L: PCR_facEnvPresCtlCorEOMQnt1_CUR, module PCR_CtlValCalc, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1152" flags="0x0">
+  <XDFTABLE uniqueid="0x1153" flags="0x0">
     <title>Boost Control Ambient Pressure Air Control Curve [PCR_facEnvPresCtlAirCtlCor_CUR] (8x1) [0x1CECD8]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13520,7 +13560,7 @@
     </XDFAXIS>
     <description>Ambient pressure correction factor for the boost pressure feedforward control value during air control operation. (Bosch A2L: PCR_facEnvPresCtlAirCtlCor_CUR, module PCR_CtlValCalc, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1153" flags="0x0">
+  <XDFTABLE uniqueid="0x1154" flags="0x0">
     <title>Boost Control Ramp Slope Factor Qnt1 Curve [PCR_facRmpValCtlCorQnt1_CUR] (8x1) [0x1CEDF4]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13558,7 +13598,7 @@
     </XDFAXIS>
     <description>Ramp slope curve for the boost feedforward control value in the first injection quantity based operating mode. (Bosch A2L: PCR_facRmpValCtlCorQnt1_CUR, module PCR_CtlValCalc, Axes: PCR_facRmpCtlCor_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1154" flags="0x0">
+  <XDFTABLE uniqueid="0x1155" flags="0x0">
     <title>Boost Control Ramp Slope Factor Qnt2 Curve [PCR_facRmpValCtlCorQnt2_CUR] (13x1) [0x1CEE5E]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13596,7 +13636,7 @@
     </XDFAXIS>
     <description>Ramp slope curve for the boost feedforward control value in the second injection quantity based operating mode. (Bosch A2L: PCR_facRmpValCtlCorQnt2_CUR, module PCR_CtlValCalc, Axes: PCR_facRmpCtlCor_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1155" flags="0x0">
+  <XDFTABLE uniqueid="0x1156" flags="0x0">
     <title>Boost Control EOM Ramp Selection Map [PCR_numEOMStgCtlCalc_MAP] (2x2) [0x1CEE94]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13636,7 +13676,7 @@
     </XDFAXIS>
     <description>Selects the boost feedforward control ramp factor map based on active and desired engine operating modes. (Bosch A2L: PCR_numEOMStgCtlCalc_MAP, module PCR_CtlValCalc, Axes: PCR_ActModeCtlCalc_mp x PCR_DesModeCtlCalc_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1156" flags="0x0">
+  <XDFTABLE uniqueid="0x1157" flags="0x0">
     <title>Low Pressure Boost Control Auto Air Temp Curve [PCR_facAirTempCtlAutLPCor_CUR] (8x1) [0x1D1640]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13674,7 +13714,7 @@
     </XDFAXIS>
     <description>Air temperature correction factor for the low pressure boost feedforward control value in automatic mode. (Bosch A2L: PCR_facAirTempCtlAutLPCor_CUR, module PCR_CtlValCalcLP, Axes: PCR_tAirDesValLP).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1157" flags="0x0">
+  <XDFTABLE uniqueid="0x1158" flags="0x0">
     <title>Low Pressure Boost Control Engine Temp Factor Curve [PCR_facEngTempCtlCorLP_CUR] (6x1) [0x1D165E]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13712,7 +13752,7 @@
     </XDFAXIS>
     <description>Engine temperature dependent correction factor for the low pressure boost pressure feedforward control value. (Bosch A2L: PCR_facEngTempCtlCorLP_CUR, module PCR_CtlValCalcLP, Axes: PCR_tEngDesValLP).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1158" flags="0x0">
+  <XDFTABLE uniqueid="0x1159" flags="0x0">
     <title>Boost Setpoint Ambient Pressure Factor Qnt2 Curve [PCR_facEnvPresDesCorEOMQnt2_CUR] (12x1) [0x1D28A6]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13750,7 +13790,7 @@
     </XDFAXIS>
     <description>Ambient pressure correction factor for the boost pressure setpoint in the second injection quantity based operating mode. (Bosch A2L: PCR_facEnvPresDesCorEOMQnt2_CUR, module PCR_DesValCalc, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1159" flags="0x0">
+  <XDFTABLE uniqueid="0x115A" flags="0x0">
     <title>Boost Setpoint Ramp Slope Factor Qnt2 Curve [PCR_facRmpValDesCorQnt2_CUR] (13x1) [0x1D29D2]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13788,7 +13828,7 @@
     </XDFAXIS>
     <description>Ramp slope curve for the boost pressure setpoint in the second injection quantity based operating mode. (Bosch A2L: PCR_facRmpValDesCorQnt2_CUR, module PCR_DesValCalc, Axes: PCR_facRmpDesCor_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x115A" flags="0x0">
+  <XDFTABLE uniqueid="0x115B" flags="0x0">
     <title>Boost Setpoint Central EOM Ramp Curve [PCR_facRmpValDesCor_CUR] (5x1) [0x1D2A6E]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13826,7 +13866,7 @@
     </XDFAXIS>
     <description>Correction curve for the central engine operating mode transition ramp value used in boost setpoint calculation. (Bosch A2L: PCR_facRmpValDesCor_CUR, module PCR_DesValCalc, Axes: CoEOM_facRmpVal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x115B" flags="0x0">
+  <XDFTABLE uniqueid="0x115C" flags="0x0">
     <title>Boost Setpoint EOM Ramp Selection Map [PCR_numEOMStgDesCalc_MAP] (2x2) [0x1D2C24]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13866,7 +13906,7 @@
     </XDFAXIS>
     <description>Selects the boost setpoint ramp factor map based on active and desired engine operating modes. (Bosch A2L: PCR_numEOMStgDesCalc_MAP, module PCR_DesValCalc, Axes: PCR_ActModeDesCalc_mp x PCR_DesModeDesCalc_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x115C" flags="0x0">
+  <XDFTABLE uniqueid="0x115D" flags="0x0">
     <title>Boost Governor Deactivation Threshold EOM Curve [PCR_GovOffEOM_CUR] (16x1) [0x1D4C58]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13904,7 +13944,7 @@
     </XDFAXIS>
     <description>Lower threshold of injection quantity or inner torque to deactivate boost pressure closed loop control in alternative operating mode. (Bosch A2L: PCR_GovOffEOM_CUR, module PCR_Gov, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x115D" flags="0x0">
+  <XDFTABLE uniqueid="0x115E" flags="0x0">
     <title>High Pressure Pump Maximum Flow Curve [PCV_dvolUpLim_CUR] (10x1) [0x1D5194]</title>
     <CATEGORYMEM index="0" category="54" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13942,7 +13982,7 @@
     </XDFAXIS>
     <description>Maximum fuel delivery flow rate of the high pressure pump as a function of engine speed. (Bosch A2L: PCV_dvolUpLim_CUR, module PCV_Adapt, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x115E" flags="0x0">
+  <XDFTABLE uniqueid="0x115F" flags="0x0">
     <title>Low Pressure Boost Setpoint Ambient Factor Curve [PCR_facEnvPresDesCorLP_CUR] (4x1) [0x1D53FA]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -13980,7 +14020,7 @@
     </XDFAXIS>
     <description>Ambient pressure dependent correction factor for the low pressure boost pressure setpoint. (Bosch A2L: PCR_facEnvPresDesCorLP_CUR, module PCR_DesValCalcLP, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x115F" flags="0x0">
+  <XDFTABLE uniqueid="0x1160" flags="0x0">
     <title>Low Pressure Boost Setpoint Temp Qnt2 Curve [PCR_facAirTempDesCorLPEOMQnt2_CUR] (4x1) [0x1D54C8]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14018,7 +14058,7 @@
     </XDFAXIS>
     <description>Air temperature correction factor for the low pressure boost setpoint in the second quantity based operating mode. (Bosch A2L: PCR_facAirTempDesCorLPEOMQnt2_CUR, module PCR_DesValCalcLP, Axes: PCR_tAirDesValLP).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1160" flags="0x0">
+  <XDFTABLE uniqueid="0x1161" flags="0x0">
     <title>Boost Controller Derivative Gain Factor Map [PCR_facD_MAP] (4x10) [0x1D690A]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14058,7 +14098,7 @@
     </XDFAXIS>
     <description>Adaptation factor for the derivative gain of the boost pressure controller by engine speed and fuel quantity. (Bosch A2L: PCR_facD_MAP, module PCR_Gov, Axes: Epm_nEng x PCR_qGov_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1161" flags="0x0">
+  <XDFTABLE uniqueid="0x1162" flags="0x0">
     <title>Boost Controller Minimum DPF Pressure Factor Curve [PCR_facPresPFltMin_CUR] (2x1) [0x1D6A10]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14096,7 +14136,7 @@
     </XDFAXIS>
     <description>Correction factor for the lower boost controller output limit as a function of adapted pressure upstream of the particulate filter. (Bosch A2L: PCR_facPresPFltMin_CUR, module PCR_Gov, Axes: Exh_pAdapPPFltUs).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1162" flags="0x0">
+  <XDFTABLE uniqueid="0x1163" flags="0x0">
     <title>Boost Governor Minimum Output Limit Map [PCR_rGovMin_MAP] (2x2) [0x1D6FD0]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14136,7 +14176,7 @@
     </XDFAXIS>
     <description>Lower limit for the boost pressure closed loop controller output as a function of engine speed and fuel quantity. (Bosch A2L: PCR_rGovMin_MAP, module PCR_Gov, Axes: Epm_nEng x PCR_qGov_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1163" flags="0x0">
+  <XDFTABLE uniqueid="0x1164" flags="0x0">
     <title>Boost Controller Integrator Maximum Output Map [PCR_rOutIMax_MAP] (8x8) [0x1D6FFE]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14176,7 +14216,7 @@
     </XDFAXIS>
     <description>Upper limit for the boost pressure controller integrator output as a function of intake filter pressure drop and fuel quantity. (Bosch A2L: PCR_rOutIMax_MAP, module PCR_Gov, Axes: Air_dpFltIntkVUs x PCR_qGov).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1164" flags="0x0">
+  <XDFTABLE uniqueid="0x1165" flags="0x0">
     <title>Boost Controller Integrator Minimum Output Map [PCR_rOutIMin_MAP] (8x8) [0x1D70A4]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14216,7 +14256,7 @@
     </XDFAXIS>
     <description>Lower limit for the boost pressure controller integrator output as a function of intake filter pressure drop and fuel quantity. (Bosch A2L: PCR_rOutIMin_MAP, module PCR_Gov, Axes: Air_dpFltIntkVUs x PCR_qGov).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1165" flags="0x0">
+  <XDFTABLE uniqueid="0x1166" flags="0x0">
     <title>Compressor Bypass Opening Ramp Rate Curve [PCR_drRmpCBOpn_CUR] (6x1) [0x1D73F0]</title>
     <CATEGORYMEM index="0" category="12" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14254,7 +14294,7 @@
     </XDFAXIS>
     <description>Ramp rate for opening the compressor bypass valve during boost pressure monitoring as a function of engine speed. (Bosch A2L: PCR_drRmpCBOpn_CUR, module PCR_Mon, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1166" flags="0x0">
+  <XDFTABLE uniqueid="0x1167" flags="0x0">
     <title>Pressure Control Valve Current Linearization Curve [PCV_iLin_CUR] (2x1) [0x1D79D2]</title>
     <CATEGORYMEM index="0" category="54" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14292,7 +14332,7 @@
     </XDFAXIS>
     <description>Linearization curve converting raw analog feedback voltage into measured rail pressure control valve current. (Bosch A2L: PCV_iLin_CUR, module PCV_DDCo, Axes: PCV_uRaw_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1167" flags="0x0">
+  <XDFTABLE uniqueid="0x1168" flags="0x0">
     <title>Pressure Control Valve Integrator Init Curve [PCV_facCrntCtlInit_CUR] (2x1) [0x1D7A28]</title>
     <CATEGORYMEM index="0" category="54" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14330,7 +14370,7 @@
     </XDFAXIS>
     <description>Target current initialization factor for the rail pressure control valve as a function of fuel system temperature. (Bosch A2L: PCV_facCrntCtlInit_CUR, module PCV_VDCo, Axes: FuelT_tFlSys).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1168" flags="0x0">
+  <XDFTABLE uniqueid="0x1169" flags="0x0">
     <title>Pressure Control Valve Pressure to Current Curve [PCV_iCnvPres_CUR] (10x1) [0x1D7A46]</title>
     <CATEGORYMEM index="0" category="54" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14368,7 +14408,7 @@
     </XDFAXIS>
     <description>Converts desired rail pressure into target solenoid current for the rail pressure control valve. (Bosch A2L: PCV_iCnvPres_CUR, module PCV_VDCo, Axes: PCV_pSet).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1169" flags="0x0">
+  <XDFTABLE uniqueid="0x116A" flags="0x0">
     <title>Rail Pressure Control Valve Leakage Curve [PCV_dvolLeak_CUR] (6x1) [0x1D7AA6]</title>
     <CATEGORYMEM index="0" category="54" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14406,7 +14446,7 @@
     </XDFAXIS>
     <description>Fuel leakage volume flow through the rail pressure control valve as a function of rail pressure setpoint. (Bosch A2L: PCV_dvolLeak_CUR, module PCV_VDLeak, Axes: Rail_pSetPoint).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x116A" flags="0x0">
+  <XDFTABLE uniqueid="0x116B" flags="0x0">
     <title>DPF Ash Mass Correction Map [PFltLd_mAshCor_MAP] (8x8) [0x1D7AE4]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14446,7 +14486,7 @@
     </XDFAXIS>
     <description>Ash mass correction value for the diesel particulate filter based on filtered volume flow and flow resistance. (Bosch A2L: PFltLd_mAshCor_MAP, module PFltLd_Ashcor, Axes: PFltLd_dVolFltAshCor_mp x PFltLd_resFlowFltAshCor_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x116B" flags="0x0">
+  <XDFTABLE uniqueid="0x116C" flags="0x0">
     <title>DPF Ash Loading Correction Factor Curve [PFltLd_facMltCor_CUR] (8x1) [0x1D7C1A]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14484,7 +14524,7 @@
     </XDFAXIS>
     <description>Multiplicative correction factor accounting for accumulated ash volume in the diesel particulate filter. (Bosch A2L: PFltLd_facMltCor_CUR, module PFltLd_SotAsh, Axes: PFltLd_volAsh_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x116C" flags="0x0">
+  <XDFTABLE uniqueid="0x116D" flags="0x0">
     <title>DPF Exhaust Dynamic Viscosity Factor Curve [PFltLd_facDynVsc_CUR] (8x1) [0x1D7C78]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14522,7 +14562,7 @@
     </XDFAXIS>
     <description>Correction factor accounting for exhaust gas dynamic viscosity as a function of simulated particulate filter surface temperature. (Bosch A2L: PFltLd_facDynVsc_CUR, module PFltLd_SotFlwRstn, Axes: ASMod_tPFltSurfSim).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x116D" flags="0x0">
+  <XDFTABLE uniqueid="0x116E" flags="0x0">
     <title>Inverse DPF Flow Resistance Map [PFltLd_resFlwMeasInv_MAP] (4x7) [0x1D7DEC]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14562,7 +14602,7 @@
     </XDFAXIS>
     <description>Inverse particulate filter flow resistance map based on soot mass and exhaust volume flow. (Bosch A2L: PFltLd_resFlwMeasInv_MAP, module PFltLd_SotFlwRstn, Axes: PFltLd_mSotCrv_mp x PFltLd_dvolPFltEGFlt_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x116E" flags="0x0">
+  <XDFTABLE uniqueid="0x116F" flags="0x0">
     <title>DPF Simulated Dynamic Soot Emission Curve [PFltLd_dmSotSimDyn_CUR] (8x1) [0x1D7F9C]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14600,7 +14640,7 @@
     </XDFAXIS>
     <description>Dynamic component of simulated particulate soot emission as a function of injection quantity rate of change. (Bosch A2L: PFltLd_dmSotSimDyn_CUR, module PFltLd_SotSim, Axes: PFltLd_dqDT1Flt_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x116F" flags="0x0">
+  <XDFTABLE uniqueid="0x1170" flags="0x0">
     <title>Oxidation Catalyst NO2 Conversion Factor Map [PFltLd_facNO2CnvCat_MAP] (8x8) [0x1D803A]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14640,7 +14680,7 @@
     </XDFAXIS>
     <description>Temperature and exhaust flow dependent conversion factor from NO to NO2 across the diesel oxidation catalyst. (Bosch A2L: PFltLd_facNO2CnvCat_MAP, module PFltLd_SotSim, Axes: Exh_tAdapTOxiCatUs x ASMod_dvolPFltEG).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1170" flags="0x0">
+  <XDFTABLE uniqueid="0x1171" flags="0x0">
     <title>DPF NO2 Regeneration Temperature Factor Curve [PFltLd_facTempNO2_CUR] (8x1) [0x1D80F0]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14678,7 +14718,7 @@
     </XDFAXIS>
     <description>Temperature dependency factor for passive NO2 soot oxidation inside the diesel particulate filter. (Bosch A2L: PFltLd_facTempNO2_CUR, module PFltLd_SotSim, Axes: ASMod_tPFltSurfSim).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1171" flags="0x0">
+  <XDFTABLE uniqueid="0x1172" flags="0x0">
     <title>DPF Simulated NO2 Soot Regeneration Curve [PFltLd_mSotSimRgnNO2_CUR] (8x1) [0x1D8234]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14716,7 +14756,7 @@
     </XDFAXIS>
     <description>Simulated soot mass oxidized by passive NO2 regeneration as a function of current particulate filter soot load. (Bosch A2L: PFltLd_mSotSimRgnNO2_CUR, module PFltLd_SotSim, Axes: PFltLd_mSot).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1172" flags="0x0">
+  <XDFTABLE uniqueid="0x1173" flags="0x0">
     <title>Base Engine NOx Emissions Map [PFltLd_rNOxEngBas_MAP] (8x8) [0x1D82EA]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14756,7 +14796,7 @@
     </XDFAXIS>
     <description>Baseline engine-out NOx concentration map in ppm by engine speed and injection quantity. (Bosch A2L: PFltLd_rNOxEngBas_MAP, module PFltLd_SotSim, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1173" flags="0x0">
+  <XDFTABLE uniqueid="0x1174" flags="0x0">
     <title>NOx Raw Emissions EGR Off Map [PFltLd_rNOxEngEGROff_MAP] (8x8) [0x1D838E]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14796,7 +14836,7 @@
     </XDFAXIS>
     <description>Engine-out raw NOx emissions map with the EGR valve closed. (Bosch A2L: PFltLd_rNOxEngEGROff_MAP, module PFltLd_SotSim, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1174" flags="0x0">
+  <XDFTABLE uniqueid="0x1175" flags="0x0">
     <title>NOx Raw Emissions Fault Map [PFltLd_rNOxEngErr_MAP] (8x8) [0x1D8432]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14836,7 +14876,7 @@
     </XDFAXIS>
     <description>Fallback engine-out raw NOx emissions map used during fault conditions. (Bosch A2L: PFltLd_rNOxEngErr_MAP, module PFltLd_SotSim, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1175" flags="0x0">
+  <XDFTABLE uniqueid="0x1176" flags="0x0">
     <title>NO2 Regeneration Delay Time Map [PFltLd_tiNO2RgnDel_MAP] (2x2) [0x1D857C]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14876,7 +14916,7 @@
     </XDFAXIS>
     <description>Delay time map for passive NO2-based particulate filter regeneration. (Bosch A2L: PFltLd_tiNO2RgnDel_MAP, module PFltLd_SotSim, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1176" flags="0x0">
+  <XDFTABLE uniqueid="0x1177" flags="0x0">
     <title>Torque to Virtual Injection Quantity Curve [PFltPOp_qTrq2Qnt_CUR] (2x1) [0x1D8C28]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14914,7 +14954,7 @@
     </XDFAXIS>
     <description>Characteristic curve converting inner setpoint torque into a virtual fuel injection quantity. (Bosch A2L: PFltPOp_qTrq2Qnt_CUR, module PFltPOp_SigCond, Axes: PthSet_trqInrSet).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1177" flags="0x0">
+  <XDFTABLE uniqueid="0x1178" flags="0x0">
     <title>Regeneration Mode Change Delay Time Map [PFltRgn_tiChngRgnDelBas_MAP] (8x8) [0x1D9200]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14954,7 +14994,7 @@
     </XDFAXIS>
     <description>Maximum delay time map after a regeneration operating mode change request based on engine operating state. (Bosch A2L: PFltRgn_tiChngRgnDelBas_MAP, module PFltRgn_Co, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1178" flags="0x0">
+  <XDFTABLE uniqueid="0x1179" flags="0x0">
     <title>NO2 Factor for Engine Protection Regeneration [PFltRgn_facNO2RgnPrtMax_CUR] (10x1) [0x1D9310]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -14992,7 +15032,7 @@
     </XDFAXIS>
     <description>NO2 weighting factor curve for engine protection particulate filter regeneration thresholds. (Bosch A2L: PFltRgn_facNO2RgnPrtMax_CUR, module PFltRgn_Dem, Axes: PFltLd_facNO2Rgn).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1179" flags="0x0">
+  <XDFTABLE uniqueid="0x117A" flags="0x0">
     <title>NO2 Time Factor for Protection Regeneration [PFltRgn_facTiNO2RgnPrtMax_CUR] (10x1) [0x1D9388]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15030,7 +15070,7 @@
     </XDFAXIS>
     <description>Time-based NO2 weighting factor curve for engine protection regeneration thresholds. (Bosch A2L: PFltRgn_facTiNO2RgnPrtMax_CUR, module PFltRgn_Dem, Axes: PFltLd_tiNO2Rgn).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x117A" flags="0x0">
+  <XDFTABLE uniqueid="0x117B" flags="0x0">
     <title>Ash Correction for Protection Regeneration Map [PFltRgn_pEngPrtAshCor_MAP] (2x2) [0x1D9548]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15070,7 +15110,7 @@
     </XDFAXIS>
     <description>Ash-load differential pressure correction map for engine protection regeneration thresholds. (Bosch A2L: PFltRgn_pEngPrtAshCor_MAP, module PFltRgn_Dem, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x117B" flags="0x0">
+  <XDFTABLE uniqueid="0x117C" flags="0x0">
     <title>Inner Temperature Setpoint Ambient Pressure Factor [PFlt_facInrDesAPSTCor_CUR] (16x1) [0x1D9CC6]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15108,7 +15148,7 @@
     </XDFAXIS>
     <description>Ambient pressure correction factor curve for the particulate filter inner temperature loop setpoint. (Bosch A2L: PFlt_facInrDesAPSTCor_CUR, module PFlt_TempDesVal, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x117C" flags="0x0">
+  <XDFTABLE uniqueid="0x117D" flags="0x0">
     <title>Exhaust Temperature Inner Loop Setpoint Map [PFlt_tInrDes_MAP] (16x12) [0x1D9D5E]</title>
     <CATEGORYMEM index="0" category="55" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15148,7 +15188,7 @@
     </XDFAXIS>
     <description>Target temperature map for the inner control loop of the particulate filter exhaust temperature controller. (Bosch A2L: PFlt_tInrDes_MAP, module PFlt_TempDesVal, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x117D" flags="0x0">
+  <XDFTABLE uniqueid="0x117E" flags="0x0">
     <title>Exhaust Sensor - DPF Upstream Pressure Conversion [Exh_pTransfPPFltUs_CUR] (2x1) [0x1DA41A]</title>
     <CATEGORYMEM index="0" category="36" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15186,7 +15226,7 @@
     </XDFAXIS>
     <description>Transfer curve converting raw voltage into exhaust gas pressure upstream of the particulate filter. (Bosch A2L: Exh_pTransfPPFltUs_CUR, module PPFltUs_DD, Axes: Exh_uRawPPFltUs).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x117E" flags="0x0">
+  <XDFTABLE uniqueid="0x117F" flags="0x0">
     <title>Physical Model Boost Correction Factor Curve [PhyMod_facPCRCorr0_CUR] (2x1) [0x1DA7D4]</title>
     <CATEGORYMEM index="0" category="56" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15224,7 +15264,7 @@
     </XDFAXIS>
     <description>Physical model boost control correction factor curve as a function of inner torque setpoint. (Bosch A2L: PhyMod_facPCRCorr0_CUR, module PhyMod_CalcCor, Axes: PthSet_trqInrSet).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x117F" flags="0x0">
+  <XDFTABLE uniqueid="0x1180" flags="0x0">
     <title>Exhaust and Ambient Power Loss Map [PhyMod_pwrEGLos_MAP] (8x8) [0x1DBE00]</title>
     <CATEGORYMEM index="0" category="56" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15264,7 +15304,7 @@
     </XDFAXIS>
     <description>Map for determining thermal power losses to the exhaust system and engine surroundings. (Bosch A2L: PhyMod_pwrEGLos_MAP, module PhyMod_PwrEntryCalc, Axes: InjCtl_qSetUnBal x Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1180" flags="0x0">
+  <XDFTABLE uniqueid="0x1181" flags="0x0">
     <title>Overrun Fuel Cut-Off Torque Ramp Curve [PthSet_dtrqRmpDwn_CUR] (6x1) [0x1DBE96]</title>
     <CATEGORYMEM index="0" category="57" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15302,7 +15342,7 @@
     </XDFAXIS>
     <description>Torque ramp-down slope curve during overrun fuel cut-off with engaged driveline. (Bosch A2L: PthSet_dtrqRmpDwn_CUR, module PthSet_TrqCalc, Axes: PT_rTrq).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1181" flags="0x0">
+  <XDFTABLE uniqueid="0x1182" flags="0x0">
     <title>Overrun Torque Ramp Start Delay Curve [PthSet_tiRmpStrt_CUR] (6x1) [0x1DBEB2]</title>
     <CATEGORYMEM index="0" category="57" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15340,7 +15380,7 @@
     </XDFAXIS>
     <description>Delay time curve after overrun detection with engaged driveline before starting the torque ramp. (Bosch A2L: PthSet_tiRmpStrt_CUR, module PthSet_TrqCalc, Axes: PT_rTrq).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1182" flags="0x0">
+  <XDFTABLE uniqueid="0x1183" flags="0x0">
     <title>Overrun Hard Cut-Off Delay Time Curve [PthSet_tiSwtOff_CUR] (6x1) [0x1DBECE]</title>
     <CATEGORYMEM index="0" category="57" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15378,7 +15418,7 @@
     </XDFAXIS>
     <description>Delay time curve after overrun detection with engaged driveline until hard fuel cut-off occurs. (Bosch A2L: PthSet_tiSwtOff_CUR, module PthSet_TrqCalc, Axes: PT_rTrq).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1183" flags="0x0">
+  <XDFTABLE uniqueid="0x1184" flags="0x0">
     <title>Pressure Wave Fuel Temperature Factor Map [QWC_facFTS_MAP] (8x16) [0x1DBF14]</title>
     <CATEGORYMEM index="0" category="58" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15418,7 +15458,7 @@
     </XDFAXIS>
     <description>Map for calculating the fuel-temperature-dependent pressure wave correction factor. (Bosch A2L: QWC_facFTS_MAP, module QWC_Co, Axes: RailP_pFlt x QWC_tCor).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1184" flags="0x0">
+  <XDFTABLE uniqueid="0x1185" flags="0x0">
     <title>Pressure Wave Normalized Quantity Curve [QWC_qNorm_CUR] (14x1) [0x1DC032]</title>
     <CATEGORYMEM index="0" category="58" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15456,7 +15496,7 @@
     </XDFAXIS>
     <description>Characteristic curve for rail-pressure-dependent injection quantity normalization. (Bosch A2L: QWC_qNorm_CUR, module QWC_Co, Axes: RailP_pFlt).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1185" flags="0x0">
+  <XDFTABLE uniqueid="0x1186" flags="0x0">
     <title>Pressure Wave Correction Input Temperature Map [QWC_tCor_MAP] (16x16) [0x1DC094]</title>
     <CATEGORYMEM index="0" category="58" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15496,7 +15536,7 @@
     </XDFAXIS>
     <description>Map for determining the effective input temperature used in pressure wave quantity correction. (Bosch A2L: QWC_tCor_MAP, module QWC_Co, Axes: QWC_FuelT_mp x QWC_CEngDsT_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1186" flags="0x0">
+  <XDFTABLE uniqueid="0x1187" flags="0x0">
     <title>Metering Unit Rail Control Derivative Gain [Rail_MeUnCtlDKd_CUR] (3x1) [0x1DD39A]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15534,7 +15574,7 @@
     </XDFAXIS>
     <description>Derivative gain curve for rail pressure closed-loop control via the fuel metering unit. (Bosch A2L: Rail_MeUnCtlDKd_CUR, module Rail_CtlLoopParaMeUn, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1187" flags="0x0">
+  <XDFTABLE uniqueid="0x1188" flags="0x0">
     <title>Metering Unit Control PT1 Time Constant [Rail_tiMeUnCtlPT1_CUR] (8x1) [0x1DD578]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15572,7 +15612,7 @@
     </XDFAXIS>
     <description>Time constant curve of the PT1 low-pass filter for metering unit rail pressure control. (Bosch A2L: Rail_tiMeUnCtlPT1_CUR, module Rail_CtlLoopParaMeUn, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1188" flags="0x0">
+  <XDFTABLE uniqueid="0x1189" flags="0x0">
     <title>Metering Unit Max Rail Deviation Limit [Rail_pMeUnDvtMax_CUR] (4x1) [0x1DD8A8]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15610,7 +15650,7 @@
     </XDFAXIS>
     <description>Maximum permissible control deviation curve for rail pressure monitoring by engine speed. (Bosch A2L: Rail_pMeUnDvtMax_CUR, module Rail_MonMeUn, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1189" flags="0x0">
+  <XDFTABLE uniqueid="0x118A" flags="0x0">
     <title>Metering Unit Min Rail Deviation Limit [Rail_pMeUnDvtMin_CUR] (4x1) [0x1DD8C4]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15648,7 +15688,7 @@
     </XDFAXIS>
     <description>Minimum permissible control deviation curve for rail pressure monitoring by engine speed. (Bosch A2L: Rail_pMeUnDvtMin_CUR, module Rail_MonMeUn, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x118A" flags="0x0">
+  <XDFTABLE uniqueid="0x118B" flags="0x0">
     <title>Metering Unit Minimum Rail Pressure Limit [Rail_pMeUnFltMin_CUR] (5x1) [0x1DD8D8]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15686,7 +15726,7 @@
     </XDFAXIS>
     <description>Minimum permissible rail pressure curve as a function of engine speed for metering unit monitoring. (Bosch A2L: Rail_pMeUnFltMin_CUR, module Rail_MonMeUn, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x118B" flags="0x0">
+  <XDFTABLE uniqueid="0x118C" flags="0x0">
     <title>PCV Max Rail Pressure Deviation Limit [Rail_pPCVDvtMax_CUR] (4x1) [0x1DD8FA]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15724,7 +15764,7 @@
     </XDFAXIS>
     <description>Maximum permissible control deviation curve by engine speed for pressure control valve monitoring. (Bosch A2L: Rail_pPCVDvtMax_CUR, module Rail_MonPCV, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x118C" flags="0x0">
+  <XDFTABLE uniqueid="0x118D" flags="0x0">
     <title>Metering Unit Base Feedforward Flow Map [Rail_dvolPreCtlBas_MAP] (16x16) [0x1DD984]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15764,7 +15804,7 @@
     </XDFAXIS>
     <description>Base feedforward volume flow map for rail pressure control via the fuel metering unit. (Bosch A2L: Rail_dvolPreCtlBas_MAP, module Rail_PreCtlMeUn, Axes: Epm_nEng x Rail_qPreCtlBas_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x118D" flags="0x0">
+  <XDFTABLE uniqueid="0x118E" flags="0x0">
     <title>Metering Unit Post-Injection 1 Feedforward Map [Rail_dvolPreCtlPoI1_MAP] (4x2) [0x1DDC10]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15804,7 +15844,7 @@
     </XDFAXIS>
     <description>Feedforward volume flow map based on post-injection 1 quantity for metering unit rail pressure control. (Bosch A2L: Rail_dvolPreCtlPoI1_MAP, module Rail_PreCtlMeUn, Axes: Epm_nEng x InjCrv_qPoI1Des_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x118E" flags="0x0">
+  <XDFTABLE uniqueid="0x118F" flags="0x0">
     <title>PCV Feedforward Pressure Reduction Offset [Rail_pPCVRedOfs_CUR] (4x1) [0x1DDC50]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15842,7 +15882,7 @@
     </XDFAXIS>
     <description>Feedforward reduction curve for faster rail pressure decay via the pressure control valve. (Bosch A2L: Rail_pPCVRedOfs_CUR, module Rail_PreCtlPCV, Axes: Rail_pSetPoint).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x118F" flags="0x0">
+  <XDFTABLE uniqueid="0x1190" flags="0x0">
     <title>Rail Setpoint Ramp Selection Matrix [Rail_stSetPointRmpSel_CA] (3x3) [0x1DE5CC]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15882,7 +15922,7 @@
     </XDFAXIS>
     <description>Selection matrix for rail pressure switchover ramp weighting curves between actual and target states. (Bosch A2L: Rail_stSetPointRmpSel_CA, module Rail_RgnRls, Axes: Rail_stActVal_mp x Rail_stDesVal_mp).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1190" flags="0x0">
+  <XDFTABLE uniqueid="0x1191" flags="0x0">
     <title>Maximum Rail Pressure Setpoint Increase Rate [Rail_dpSetPointInc_MAP] (8x12) [0x1DE62A]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15922,7 +15962,7 @@
     </XDFAXIS>
     <description>Maximum allowable rail pressure setpoint increase rate per second by engine speed and injection quantity. (Bosch A2L: Rail_dpSetPointInc_MAP, module Rail_SetPoint, Axes: Epm_nEng x InjCtl_qSetUnBal).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1191" flags="0x0">
+  <XDFTABLE uniqueid="0x1192" flags="0x0">
     <title>Start Base Rail Pressure Setpoint Map [Rail_pSetPointBaseStrt_MAP] (8x8) [0x1DE952]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -15962,7 +16002,7 @@
     </XDFAXIS>
     <description>Base setpoint map for common-rail fuel pressure during engine starting. (Bosch A2L: Rail_pSetPointBaseStrt_MAP, module Rail_SetPoint, Axes: Epm_nEng x InjCtl_qCurr).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1192" flags="0x0">
+  <XDFTABLE uniqueid="0x1193" flags="0x0">
     <title>Rail Pressure Dynamic Correction Ambient Factor [Rail_facAPSetPDynCor_CUR] (6x1) [0x1DEDF0]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16000,7 +16040,7 @@
     </XDFAXIS>
     <description>Weighting factor curve for dynamic rail pressure setpoint correction based on ambient pressure. (Bosch A2L: Rail_facAPSetPDynCor_CUR, module Rail_SetPointAddCor, Axes: EnvP_p).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1193" flags="0x0">
+  <XDFTABLE uniqueid="0x1194" flags="0x0">
     <title>Rail Pressure Correction Fuel Delta Factor [Rail_facDQSetPDynCor_CUR] (6x1) [0x1DEE1E]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16038,7 +16078,7 @@
     </XDFAXIS>
     <description>Weighting factor curve for rail pressure setpoint correction based on injection quantity rate of change. (Bosch A2L: Rail_facDQSetPDynCor_CUR, module Rail_SetPointAddCor, Axes: InjCrv_dqSetUnBalFltLim).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1194" flags="0x0">
+  <XDFTABLE uniqueid="0x1195" flags="0x0">
     <title>Rail Pressure Dynamic Correction Engine Temp Factor [Rail_facETSetPDynCor_CUR] (6x1) [0x1DEF2C]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16076,7 +16116,7 @@
     </XDFAXIS>
     <description>Weighting factor curve for dynamic rail pressure setpoint correction based on engine temperature. (Bosch A2L: Rail_facETSetPDynCor_CUR, module Rail_SetPointAddCor, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1195" flags="0x0">
+  <XDFTABLE uniqueid="0x1196" flags="0x0">
     <title>Rail Pressure Dynamic Correction Intake Temp Factor [Rail_facIASetPDynCor_CUR] (6x1) [0x1DEF46]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16114,7 +16154,7 @@
     </XDFAXIS>
     <description>Weighting factor curve for dynamic rail pressure setpoint correction based on intake air temperature. (Bosch A2L: Rail_facIASetPDynCor_CUR, module Rail_SetPointAddCor, Axes: Rail_tAir).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1196" flags="0x0">
+  <XDFTABLE uniqueid="0x1197" flags="0x0">
     <title>Rail Pressure Setpoint Coolant Temp Factor [Rail_facpSetPointVehTempCor_CUR] (8x1) [0x1DEF76]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16152,7 +16192,7 @@
     </XDFAXIS>
     <description>Weighting factor curve based on coolant temperature for vehicle-speed rail pressure setpoint correction. (Bosch A2L: Rail_facpSetPointVehTempCor_CUR, module Rail_SetPointAddCor, Axes: CEngDsT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1197" flags="0x0">
+  <XDFTABLE uniqueid="0x1198" flags="0x0">
     <title>Rail Pressure Setpoint Engine Temp Factor 1 [Rail_facSetPointETSCor1_CUR] (8x1) [0x1DEFDC]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16190,7 +16230,7 @@
     </XDFAXIS>
     <description>Weighting factor curve for rail pressure setpoint correction based on engine temperature. (Bosch A2L: Rail_facSetPointETSCor1_CUR, module Rail_SetPointAddCor, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1198" flags="0x0">
+  <XDFTABLE uniqueid="0x1199" flags="0x0">
     <title>Start Rail Setpoint Engine Temp Factor [Rail_facSetPointETSCStrt_CUR] (8x1) [0x1DEFFE]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16228,7 +16268,7 @@
     </XDFAXIS>
     <description>Weighting factor curve for rail pressure setpoint correction during engine start based on temperature. (Bosch A2L: Rail_facSetPointETSCStrt_CUR, module Rail_SetPointAddCor, Axes: InjSys_tEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x1199" flags="0x0">
+  <XDFTABLE uniqueid="0x119A" flags="0x0">
     <title>Rail Pressure Setpoint Fuel Temp Factor [Rail_facSetPointFTSCor_CUR] (2x1) [0x1DF028]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16266,7 +16306,7 @@
     </XDFAXIS>
     <description>Weighting factor curve based on fuel temperature for rail pressure setpoint correction. (Bosch A2L: Rail_facSetPointFTSCor_CUR, module Rail_SetPointAddCor, Axes: FuelT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x119A" flags="0x0">
+  <XDFTABLE uniqueid="0x119B" flags="0x0">
     <title>Start Temperature Rail Pressure Correction Map [Rail_pSetPointETSCStrt_MAP] (8x8) [0x1DF490]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16306,7 +16346,7 @@
     </XDFAXIS>
     <description>Base temperature correction map for rail pressure setpoint during start by engine speed and injection quantity. (Bosch A2L: Rail_pSetPointETSCStrt_MAP, module Rail_SetPointAddCor, Axes: Epm_nEng x InjCtl_qCurr).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x119B" flags="0x0">
+  <XDFTABLE uniqueid="0x119C" flags="0x0">
     <title>Fuel Temp Minimum Rail Pressure Correction Map [Rail_pSetPointLimNFlTemp_MAP] (2x2) [0x1DF546]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16346,7 +16386,7 @@
     </XDFAXIS>
     <description>Minimum limit correction map for rail pressure setpoint based on engine speed and fuel temperature. (Bosch A2L: Rail_pSetPointLimNFlTemp_MAP, module Rail_SetPointAddCor, Axes: Epm_nEng x FuelT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x119C" flags="0x0">
+  <XDFTABLE uniqueid="0x119D" flags="0x0">
     <title>Fault Maximum Rail Pressure Setpoint Curve [Rail_pSetPointMaxDef_CUR] (5x1) [0x1DF55C]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16384,7 +16424,7 @@
     </XDFAXIS>
     <description>Maximum permissible rail pressure setpoint curve during fault conditions. (Bosch A2L: Rail_pSetPointMaxDef_CUR, module Rail_SetPointAddCor, Axes: Epm_nEng).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x119D" flags="0x0">
+  <XDFTABLE uniqueid="0x119E" flags="0x0">
     <title>Minimum Rail Pressure Setpoint Map [Rail_pSetPointMin_MAP] (2x2) [0x1DF598]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16424,7 +16464,7 @@
     </XDFAXIS>
     <description>Minimum rail pressure setpoint map as a function of engine speed and total injection quantity. (Bosch A2L: Rail_pSetPointMin_MAP, module Rail_SetPointAddCor, Axes: Epm_nEng x InjSys_qTot).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x119E" flags="0x0">
+  <XDFTABLE uniqueid="0x119F" flags="0x0">
     <title>Rail Pressure Setpoint Intake Temp Factor [Rail_facSetPointATSCor_CUR] (8x1) [0x1DFF8A]</title>
     <CATEGORYMEM index="0" category="15" />
     <XDFAXIS id="x" uniqueid="0x0">
@@ -16462,49 +16502,9 @@
     </XDFAXIS>
     <description>Weighting factor curve based on intake air temperature for rail pressure setpoint correction. (Bosch A2L: Rail_facSetPointATSCor_CUR, module Rail_SetPointEnvCorSlow, Axes: CACDsT_t).</description>
   </XDFTABLE>
-  <XDFTABLE uniqueid="0x119F" flags="0x0">
-    <title>Speed-Dependent Torque Curve Map [RngMod_trqSpd_MAP] (8x21) [0x1E064C]</title>
-    <CATEGORYMEM index="0" category="59" />
-    <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E063C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>-</units>
-      <indexcount>8</indexcount>
-      <decimalpl>0</decimalpl>
-      <embedinfo type="1" />
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <MATH equation="X">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E0612" mmedelementsizebits="16" mmedcolcount="21" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>rpm</units>
-      <indexcount>21</indexcount>
-      <decimalpl>1</decimalpl>
-      <embedinfo type="1" />
-      <datatype>0</datatype>
-      <unittype>0</unittype>
-      <DALINK index="0" />
-      <MATH equation="X*0.5">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E064C" mmedelementsizebits="16" mmedrowcount="21" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>Nm</units>
-      <decimalpl>1</decimalpl>
-      <outputtype>1</outputtype>
-      <MATH equation="X*0.1">
-        <VAR id="X" />
-      </MATH>
-    </XDFAXIS>
-    <description>Engine torque curve map by engine speed and clutch torque coding variant. (Bosch A2L: RngMod_trqSpd_MAP, module RngMod_TrqSpdCrv, Axes: Epm_nEng x CodVar_stTrqClth).</description>
-  </XDFTABLE>
   <XDFTABLE uniqueid="0x11A0" flags="0x0">
     <title>SCR Condition Counter Increment Curve 1 [SCRChk_ctCondUp1_CUR] (8x1) [0x1E1180]</title>
-    <CATEGORYMEM index="0" category="60" />
+    <CATEGORYMEM index="0" category="59" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E1170" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>mg/s</units>
@@ -16542,7 +16542,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A1" flags="0x0">
     <title>SCR Catalyst Temperature Aging Factor Curve [SCRMod_facTempSCRAge_CUR] (8x1) [0x1E35A8]</title>
-    <CATEGORYMEM index="0" category="60" />
+    <CATEGORYMEM index="0" category="59" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E3598" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>deg C</units>
@@ -16580,7 +16580,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A2" flags="0x0">
     <title>Urea Dosing Duty to Mass Flow Curve [UDC_dmRatio2Mass_CUR] (10x1) [0x1E589C]</title>
-    <CATEGORYMEM index="0" category="61" />
+    <CATEGORYMEM index="0" category="60" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E5888" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
@@ -16618,7 +16618,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A3" flags="0x0">
     <title>Urea Pump Motor Speed to Flow Curve [SCRMon_rUPmpMot_CUR] (12x1) [0x1E6430]</title>
-    <CATEGORYMEM index="0" category="60" />
+    <CATEGORYMEM index="0" category="59" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E6418" mmedelementsizebits="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
@@ -16694,7 +16694,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A5" flags="0x0">
     <title>Start System Ambient Pressure Factor Curve [StSys_facAPSCor_CUR] (8x1) [0x1E6BE2]</title>
-    <CATEGORYMEM index="0" category="62" />
+    <CATEGORYMEM index="0" category="61" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E6BD2" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>hPa</units>
@@ -16732,7 +16732,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A6" flags="0x0">
     <title>Starting Torque Ambient Correction Map [StSys_trqStrtAPSCor_MAP] (8x8) [0x1E6C18]</title>
-    <CATEGORYMEM index="0" category="62" />
+    <CATEGORYMEM index="0" category="61" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E6C08" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>deg C</units>
@@ -16772,7 +16772,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A7" flags="0x0">
     <title>Anti-Surge Pressure Ratio Upper Threshold Map [TCPrt_rChrgPmpCtlValHigh_MAP] (3x6) [0x1E71C4]</title>
-    <CATEGORYMEM index="0" category="63" />
+    <CATEGORYMEM index="0" category="62" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E71BE" mmedelementsizebits="16" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>hPa</units>
@@ -16812,7 +16812,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A8" flags="0x0">
     <title>Anti-Surge Target Boost Pressure Curve [TCPrt_pDesChrgPmp_CUR] (2x1) [0x1E7388]</title>
-    <CATEGORYMEM index="0" category="63" />
+    <CATEGORYMEM index="0" category="62" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7384" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>hPa</units>
@@ -16850,7 +16850,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11A9" flags="0x0">
     <title>Anti-Surge Governor Deactivation Threshold Curve [TCPrt_rChrgPmpGovOff_CUR] (5x1) [0x1E739A]</title>
-    <CATEGORYMEM index="0" category="63" />
+    <CATEGORYMEM index="0" category="62" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7390" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>rpm</units>
@@ -17040,7 +17040,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11AE" flags="0x0">
     <title>Transmission Protection Upper Limit Factor Curve [Tra_facLimUp_CUR] (8x1) [0x1E7EFA]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7EEA" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>km/h</units>
@@ -17078,7 +17078,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11AF" flags="0x0">
     <title>First Gear Maximum Torque Limit Curve [Tra_trqMaxGear1_CUR] (8x1) [0x1E7FF6]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7FE6" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>rpm</units>
@@ -17116,7 +17116,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B0" flags="0x0">
     <title>Minimum Transmission Turbine Speed Map [Tra_nMin_MAP] (8x4) [0x1E8160]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8150" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -17156,7 +17156,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B1" flags="0x0">
     <title>Transmission Launch Torque Intervention Curve [Tra_trqDesMaxTrq_CUR] (10x1) [0x1E8264]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8250" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>rpm</units>
@@ -17194,7 +17194,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B2" flags="0x0">
     <title>Turbocharger Position Sensor Transfer Curve [TrbCh_rTransf_CUR] (2x1) [0x1E8292]</title>
-    <CATEGORYMEM index="0" category="64" />
+    <CATEGORYMEM index="0" category="63" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E828E" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
@@ -17232,7 +17232,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B3" flags="0x0">
     <title>Urea Dosing Pressure Compensation Factor [UDC_facPresCorr_CUR] (10x1) [0x1E8936]</title>
-    <CATEGORYMEM index="0" category="61" />
+    <CATEGORYMEM index="0" category="60" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8922" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>hPa</units>
@@ -17270,7 +17270,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B4" flags="0x0">
     <title>Turbocharger Actuator Duty Conversion Curve [TrbCh_rCnv_CUR] (6x1) [0x1E899C]</title>
-    <CATEGORYMEM index="0" category="64" />
+    <CATEGORYMEM index="0" category="63" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8990" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
@@ -17308,7 +17308,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B5" flags="0x0">
     <title>Urea Pump Motor Duty Conversion Curve [UPmpMot_rCnv_CUR] (10x1) [0x1E90B6]</title>
-    <CATEGORYMEM index="0" category="65" />
+    <CATEGORYMEM index="0" category="64" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E90A2" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
@@ -17346,7 +17346,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B6" flags="0x0">
     <title>LP EGR Valve - Position Conversion Curve [EGRVlvLP_rTransf_CUR] (8x1) [0x1E918E]</title>
-    <CATEGORYMEM index="0" category="66" />
+    <CATEGORYMEM index="0" category="65" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E917E" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>mV</units>
@@ -17422,7 +17422,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B8" flags="0x0">
     <title>Swirl Control Operating Mode Ramp Correction [VSwCtl_facRmpValCtlCor_CUR] (13x1) [0x1E960E]</title>
-    <CATEGORYMEM index="0" category="67" />
+    <CATEGORYMEM index="0" category="66" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E95F4" mmedelementsizebits="16" mmedcolcount="13" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -17460,7 +17460,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11B9" flags="0x0">
     <title>High-Altitude Swirl Base Map Fuel Mode 1 [VSwCtl_rCtlBasHiAltdEOMQnt1_MAP] (11x11) [0x1E9B4E]</title>
-    <CATEGORYMEM index="0" category="67" />
+    <CATEGORYMEM index="0" category="66" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E9B38" mmedelementsizebits="16" mmedcolcount="11" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>mg/hub</units>
@@ -17500,7 +17500,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11BA" flags="0x0">
     <title>LP EGR Valve - Effective Current Curve [EGRVlvLP_iEff_CUR] (8x1) [0x1EA0EE]</title>
-    <CATEGORYMEM index="0" category="66" />
+    <CATEGORYMEM index="0" category="65" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA0DE" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
@@ -17538,7 +17538,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11BB" flags="0x0">
     <title>Swirl Valve Current Limiting Curve [VSwVlv_rGovMax_CUR] (3x1) [0x1EA148]</title>
-    <CATEGORYMEM index="0" category="68" />
+    <CATEGORYMEM index="0" category="67" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA142" mmedelementsizebits="16" mmedcolcount="3" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>A</units>
@@ -17576,7 +17576,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11BC" flags="0x0">
     <title>Vehicle Drag Torque Time Constant Curve [VehMot_tiTrqDragVx_CUR] (2x1) [0x1EA210]</title>
-    <CATEGORYMEM index="0" category="69" />
+    <CATEGORYMEM index="0" category="68" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA20C" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>km/h</units>
@@ -17614,7 +17614,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11BD" flags="0x0">
     <title>Zero-Fuel Calibration Chamber Cooling Time [ZFC_tiCldCham_CUR] (12x1) [0x1EA2A8]</title>
-    <CATEGORYMEM index="0" category="70" />
+    <CATEGORYMEM index="0" category="69" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA290" mmedelementsizebits="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>deg C</units>
@@ -17652,7 +17652,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11BE" flags="0x0">
     <title>Combustion Wall Delta Temp Speed Fuel Map [KF_DTW_QN] (5x5) [0x1EA59C]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA592" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>mg/cyc</units>
@@ -17692,7 +17692,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11BF" flags="0x0">
     <title>Combustion Wall Delta Temp Intake Map [KF_DTW_TWA] (5x5) [0x1EA5E4]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA5DA" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -17732,7 +17732,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C0" flags="0x0">
     <title>Intake Air Wall Temperature Delta Overrun Map [KF_TAIRMHFMS] (5x5) [0x1EA62C]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA622" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>mg/Hub</units>
@@ -17772,7 +17772,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C1" flags="0x0">
     <title>Intake Air Wall Temperature Delta Map [KF_TAIR_MHFM] (5x5) [0x1EA674]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA66A" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>mg/Hub</units>
@@ -17812,7 +17812,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C2" flags="0x0">
     <title>Alternator Maximum Torque Gradient Offset Curve [KL_DMD_MAX2] (6x1) [0x1EBC1B]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EBC0F" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>Upm</units>
@@ -17850,7 +17850,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C3" flags="0x0">
     <title>Alternator Target Torque Reserve Curve [KL_MDZIEL] (6x1) [0x1EBC35]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EBC29" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>Upm</units>
@@ -17888,7 +17888,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C4" flags="0x0">
     <title>Alternator Reserve Limit Torque Offset Curve [KL_MDZIELIERR] (6x1) [0x1EBC49]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1EBC43" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>A</units>
@@ -17926,7 +17926,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C5" flags="0x0">
     <title>Engine Load Response Filter Map [KF_LORESP] (6x6) [0x1EBCE6]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EBCDA" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>%</units>
@@ -17966,7 +17966,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C6" flags="0x0">
     <title>Intelligent Alternator Control Load Response Curve [KL_LRIGR] (8x1) [0x1EBE4B]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EBE3B" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>Upm</units>
@@ -18004,7 +18004,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C7" flags="0x0">
     <title>Load Shedding Mode Switching Curve [KL_U_ENTL] (8x1) [0x1EBEC7]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1EBEBF" mmedelementsizebits="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18042,7 +18042,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C8" flags="0x0">
     <title>Alternator Utilization Factor Curve [KL_GENLDST] (6x1) [0x1EBF53]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EBF47" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>°C</units>
@@ -18080,7 +18080,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11C9" flags="0x0">
     <title>Low Pressure Fuel Control Integrator Curve [KL_NDRINT] (6x1) [0x1EC2EB]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EC2DF" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>Bar</units>
@@ -18118,7 +18118,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11CA" flags="0x0">
     <title>Low Pressure Fuel Lateral Acceleration Curve [KL_NDR_A_ABS] (8x1) [0x1EC383]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EC373" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>m/s²</units>
@@ -18156,7 +18156,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11CB" flags="0x0">
     <title>Oil Sensor Permittivity Scaling Curve [KL_OZPERMKL] (2x1) [0x1EC5F9]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1EC5F5" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18194,7 +18194,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11CC" flags="0x0">
     <title>Oil Level Inclination Correction Curve [KL_OZSTNIV] (8x1) [0x1EC869]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EC859" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18310,7 +18310,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11CF" flags="0x0">
     <title>Alternator Load Limit Idle Stabilization Curve [KL_GELIKMIE] (6x1) [0x1ECD6B]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ECD65" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>A</units>
@@ -18348,7 +18348,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D0" flags="0x0">
     <title>Alternator Electric Fan Request Curve [KL_NELUEFTGE] (6x1) [0x1ECE29]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ECE23" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18386,7 +18386,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D1" flags="0x0">
     <title>Alternator Diode Temperature Coefficient Curve [KL_RTHJADIOD] (6x1) [0x1ECE37]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ECE31" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18424,7 +18424,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D2" flags="0x0">
     <title>Alternator Chip Temperature Offset Curve [KL_TCHIPOFFS] (8x1) [0x1ECE4D]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ECE45" mmedelementsizebits="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18462,7 +18462,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D3" flags="0x0">
     <title>Alternator Diode Maximum Temperature Curve [KL_TMAXDIODE] (6x1) [0x1ECE65]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ECE5F" mmedelementsizebits="8" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18500,7 +18500,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D4" flags="0x0">
     <title>Battery Internal Resistance Map 1 [KF_PMRIBAT1] (6x4) [0x1ED44A]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED43E" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -18540,7 +18540,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D5" flags="0x0">
     <title>Battery Internal Resistance Map 2 [KF_PMRIBAT2] (6x4) [0x1ED478]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED46C" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -18580,7 +18580,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D6" flags="0x0">
     <title>Battery Internal Resistance Map 3 [KF_PMRIBAT3] (6x4) [0x1ED4A6]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED49A" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -18620,7 +18620,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D7" flags="0x0">
     <title>Battery Internal Resistance Map 5 [KF_PMRIBAT5] (6x4) [0x1ED4D4]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED4C8" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -18660,7 +18660,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D8" flags="0x0">
     <title>Battery Internal Resistance Map 8 [KF_PMRIBAT8] (6x4) [0x1ED502]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED4F6" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -18700,7 +18700,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11D9" flags="0x0">
     <title>Battery Internal Resistance Map 6 [KF_PMRIBAT6] (6x4) [0x1ED530]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED524" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -18740,7 +18740,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11DA" flags="0x0">
     <title>Battery Internal Resistance Map 7 [KF_PMRIBAT7] (6x4) [0x1ED55E]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED552" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units />
@@ -18780,7 +18780,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11DB" flags="0x0">
     <title>Auto Start Stop Starter Voltage Curve [KL_ITNSTRMSA] (4x1) [0x1ED61B]</title>
-    <CATEGORYMEM index="0" category="72" />
+    <CATEGORYMEM index="0" category="71" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED617" mmedelementsizebits="8" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>A</units>
@@ -18818,7 +18818,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11DC" flags="0x0">
     <title>Active Front Steering Minimum Voltage Map [KF_WDAFS] (8x8) [0x1ED7B8]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ED7A8" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18858,7 +18858,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11DD" flags="0x0">
     <title>Battery Water Loss History Factor Map [KF_QVH2O_XH] (2x12) [0x1ED8FE]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED8FC" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18898,7 +18898,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11DE" flags="0x0">
     <title>Battery Water Loss Charging Current Map [KF_QVH2O_XI] (2x12) [0x1ED94A]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED948" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18938,7 +18938,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11DF" flags="0x0">
     <title>Battery Water Loss Temperature Factor Map [KF_QVH2O_FT] (2x12) [0x1ED996]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED994" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -18978,7 +18978,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11E0" flags="0x0">
     <title>Battery Water Loss Voltage Factor Map [KF_QVH2O_XU] (2x12) [0x1ED9E2]</title>
-    <CATEGORYMEM index="0" category="71" />
+    <CATEGORYMEM index="0" category="70" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1ED9E0" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
@@ -19600,7 +19600,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11F0" flags="0x0">
     <title>SCR Catalyst Temperature Aging Factor Curve [SCRMod_facTempSCRAge_CUR] (8x1) [0x1E35CA]</title>
-    <CATEGORYMEM index="0" category="60" />
+    <CATEGORYMEM index="0" category="59" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E35BA" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>deg C</units>
@@ -19638,7 +19638,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11F1" flags="0x0">
     <title>SCR Ammonia Storage Governor Curve [SCRLdG_dmNH3LdGov_CUR] (12x1) [0x1E55D6]</title>
-    <CATEGORYMEM index="0" category="60" />
+    <CATEGORYMEM index="0" category="59" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E55BE" mmedelementsizebits="16" mmedcolcount="12" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>g</units>
@@ -19714,7 +19714,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11F3" flags="0x0">
     <title>Crankshaft Segment-to-Segment Ratio Max Curve [EpmBCr_rSeg2SegMax_GCUR] (5x1) [0x1B0EE2]</title>
-    <CATEGORYMEM index="0" category="73" />
+    <CATEGORYMEM index="0" category="72" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0ED6" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>rpm</units>
@@ -19752,7 +19752,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11F4" flags="0x0">
     <title>Crankshaft Segment-to-Segment Ratio Min Curve [EpmBCr_rSeg2SegMin_GCUR] (5x1) [0x1B0EEC]</title>
-    <CATEGORYMEM index="0" category="73" />
+    <CATEGORYMEM index="0" category="72" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0ED6" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>rpm</units>
@@ -19790,7 +19790,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11F5" flags="0x0">
     <title>Crankshaft Segment-to-Sync Ratio Max Curve [EpmBCr_rSeg2SyncMax_GCUR] (5x1) [0x1B0EF6]</title>
-    <CATEGORYMEM index="0" category="73" />
+    <CATEGORYMEM index="0" category="72" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0ED6" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>rpm</units>
@@ -19828,7 +19828,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x11F6" flags="0x0">
     <title>Crankshaft Segment-to-Sync Ratio Min Curve [EpmBCr_rSeg2SyncMin_GCUR] (5x1) [0x1B0F00]</title>
-    <CATEGORYMEM index="0" category="73" />
+    <CATEGORYMEM index="0" category="72" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0ED6" mmedelementsizebits="16" mmedcolcount="5" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>rpm</units>
@@ -22404,7 +22404,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x127C">
     <title>Transmission CAN Info Available Condition [Tra_bCanInfoCan_C] [0x1E7E58]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E7E58" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>-</units>
     <decimalpl>0</decimalpl>
@@ -22416,7 +22416,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x127D">
     <title>Transmission Selector Lever CAN Condition [Tra_bCanLevPos_C] [0x1E7E59]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E7E59" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>-</units>
     <decimalpl>0</decimalpl>
@@ -22428,7 +22428,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x127E">
     <title>Transmission Low Range CAN Condition [Tra_bCanLoRng_C] [0x1E7E5A]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E7E5A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>-</units>
     <decimalpl>0</decimalpl>
@@ -22440,7 +22440,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x127F">
     <title>Transmission Reverse Gear CAN Condition [Tra_bCanRevGear_C] [0x1E7E5B]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E7E5B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>-</units>
     <decimalpl>0</decimalpl>
@@ -22452,7 +22452,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1280">
     <title>Transmission Gear Ratio CAN Condition [Tra_bCanRTra_C] [0x1E7E5C]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E7E5C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>-</units>
     <decimalpl>0</decimalpl>
@@ -22464,7 +22464,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1281">
     <title>Transmission Protection Negative Torque Ramp [Tra_dtrqPrtRmp.Neg_C] [0x1E7EDC]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7EDC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>Nm/s</units>
     <decimalpl>4</decimalpl>
@@ -22476,7 +22476,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1282">
     <title>Transmission Protection Protected Positive Ramp [Tra_dtrqPrtRmpP.Pos_C] [0x1E7EE0]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7EE0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>Nm/s</units>
     <decimalpl>4</decimalpl>
@@ -22488,7 +22488,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1283">
     <title>Transmission Protection Protected Negative Ramp [Tra_dtrqPrtRmpP.Neg_C] [0x1E7EE4]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7EE4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>Nm/s</units>
     <decimalpl>4</decimalpl>
@@ -22500,7 +22500,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1284">
     <title>Transmission Reduction Protected Positive Ramp [Tra_dtrqRmpIncP.Pos_C] [0x1E8244]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8244" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>Nm/s</units>
     <decimalpl>4</decimalpl>
@@ -22512,7 +22512,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1285">
     <title>Transmission Reduction Protected Negative Ramp [Tra_dtrqRmpIncP.Neg_C] [0x1E8248]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8248" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>Nm/s</units>
     <decimalpl>4</decimalpl>
@@ -22524,7 +22524,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1286">
     <title>Transmission Torque Protected Ramp Switch [Tra_swtRmpPtd_C] [0x1E824C]</title>
-    <CATEGORYMEM index="0" category="17" />
+    <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E824C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>-</units>
     <decimalpl>0</decimalpl>

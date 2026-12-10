@@ -1,6 +1,6 @@
-# BMW EDC17CP09 SW 1037550611 (v1.1)
+# BMW EDC17CP09 SW 1037550611 (v1.2)
 
-**XDF File:** `BMW_EDC17CP09_SW1037550611_E70_M57TU2_v1.1.xdf`
+**XDF File:** `BMW_EDC17CP09_SW1037550611_E70_M57TU2_v1.2.xdf`
 
 ## Notice and Disclaimer
 
@@ -15,13 +15,17 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Nov 2014 (SP-Daten v74, I-Stufe I14-11-500)
 - **SP-Daten ZB Numbers:** 8588677
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.1` (538 tables, 123 constants)
+- **Definition Version:** `v1.2` (538 tables, 123 constants)
 
 ## Compatible Vehicles
 
 - BMW X5 xDrive35d (E70, North America / US, MY2013, AT)
 
 ## Changelog
+
+### v1.2 (2026-12-10)
+- Fixed `Torque limiter by gear` map geometry from 8x19 to its true 8x21 layout (restoring the 600 RPM / 800 RPM rows and 5000 / 5050 RPM cut rows) and ported the corrected 8x21 definition across compatible software versions.
+- Verified zero inline header mismatches, zero byte overlaps, and zero validation failures across all 14 software definitions.
 
 ### v1.1 (2026-12-10)
 - Expanded coverage from 497 tables / 7 constants to 538 tables / 123 constants.
@@ -477,7 +481,7 @@ Complete list of all 538 defined tables, ordered by Z-data hex address in the 2 
 | Torque limiter by fuel temperature #1 (8x10) [0x1E010A] | `0x1E010A` (X:`0x1E00FA`, Y:`0x1E00E6`) | 10x8 | Engine torque limiters | Torque derate map (Nm) when fuel temperature rises. |
 | Torque limiter by fuel temperature #2 (8x10) [0x1E01D2] | `0x1E01D2` (X:`0x1E01C2`, Y:`0x1E01AE`) | 10x8 | Engine torque limiters | Secondary fuel-temperature torque derate map (Nm). |
 | Friction torque - Engine Drag Loss (16x16) [0x1E040C] [RngMod_trqFrc_MAP] | `0x1E040C` (X:`0x1E03EC`, Y:`0x1E03CC`) | 16x16 | Engine torque limiters | Internal engine friction & pumping loss torque (Nm) by coolant temp and RPM. \| Bosch A2L: RngMod_trqFrc_MAP (Engine motoring drag and internal friction torque map by engine speed and temperature.) |
-| Speed-Dependent Torque Curve Map [RngMod_trqSpd_MAP] (8x21) [0x1E064C] | `0x1E064C` (X:`0x1E063C`, Y:`0x1E0612`) | 21x8 | Bosch A2L (RngMod) | Engine torque curve map by engine speed and clutch torque coding variant. (Bosch A2L: RngMod_trqSpd_MAP, module RngMod_TrqSpdCrv, Axes: Epm_nEng x CodVar_stTrqClth). |
+| Torque limiter by gear (8x21) [0x1E064C] [RngMod_trqSpd_MAP] | `0x1E064C` (X:`0x1E063C`, Y:`0x1E0612`) | 21x8 | Gearbox torque limiter | Per-gear (Reverse, Neutral, Gears 1-6) torque limiter matrix (Nm). |
 | Rail pressure governor / VCV map #1 (2x2) [0x1E1044] | `0x1E1044` (X:`0x1E103C`, Y:`0x1E1040`) | 2x2 | Rail pressure | Metering unit / rail governor control table #1. [VALIDATION:SUSPECT vs int_flash.bin - z constant (100) - X-axis is monotonic and real; flat Z is plausible by design (e.g. a torque/pressure ceiling that doesn't vary over this axis) - treat as probably correct but unverified on bench/dyno.] |
 | Rail pressure governor / VCV map #2 (2x2) [0x1E1078] | `0x1E1078` (X:`0x1E1070`, Y:`0x1E1074`) | 2x2 | Rail pressure | Metering unit / rail governor control table #2. |
 | SCR Condition Counter Increment Curve 1 [SCRChk_ctCondUp1_CUR] (8x1) [0x1E1180] | `0x1E1180` (X:`0x1E1170`) | 8x1 | SCR / AdBlue | Increment value curve for the SCR monitoring condition counter in temperature range 1. (Bosch A2L: SCRChk_ctCondUp1_CUR, module SCRChk_NOxEff, Axes: SCRChk_dmNOxUsToS16_mp). |

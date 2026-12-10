@@ -1,6 +1,6 @@
-# BMW EDC17CP09 SW 1037397572 (v1.1)
+# BMW EDC17CP09 SW 1037397572 (v1.2)
 
-**XDF File:** `BMW_EDC17CP09_SW1037397572_F01_N57_v1.1.xdf`
+**XDF File:** `BMW_EDC17CP09_SW1037397572_F01_N57_v1.2.xdf`
 
 ## Notice and Disclaimer
 
@@ -15,13 +15,17 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Original bench read (DDE73a / N57D30O0-F01_ECE_OL)
 - **SP-Daten ZB Numbers:** N/A (bench read)
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.1` (429 tables, 138 constants)
+- **Definition Version:** `v1.2` (429 tables, 138 constants)
 
 ## Compatible Vehicles
 
 - BMW 730d / 730Ld (F01/F02, ECE, DDE73a, 2008-2010, AT)
 
 ## Changelog
+
+### v1.2 (2026-12-10)
+- Fixed `Torque limiter by gear` map geometry from 8x19 to its true 8x21 layout (restoring the 600 RPM / 800 RPM rows and 5000 / 5050 RPM cut rows) and ported the corrected 8x21 definition across compatible software versions.
+- Verified zero inline header mismatches, zero byte overlaps, and zero validation failures across all 14 software definitions.
 
 ### v1.1 (2026-12-10)
 - Expanded coverage from 402 tables / 1 constants to 429 tables / 138 constants.

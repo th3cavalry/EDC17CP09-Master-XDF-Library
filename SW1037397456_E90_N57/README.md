@@ -1,6 +1,6 @@
-# BMW EDC17CP09 SW 1037397456 (v1.1)
+# BMW EDC17CP09 SW 1037397456 (v1.2)
 
-**XDF File:** `BMW_EDC17CP09_SW1037397456_E90_N57_v1.1.xdf`
+**XDF File:** `BMW_EDC17CP09_SW1037397456_E90_N57_v1.2.xdf`
 
 ## Notice and Disclaimer
 
@@ -15,7 +15,7 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Jul 2008 (SP-Daten v74, I-Stufe E89x-08-09-510)
 - **SP-Daten ZB Numbers:** 4731491, 4731492, 4731493, 4731494
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.1` (448 tables, 174 constants)
+- **Definition Version:** `v1.2` (448 tables, 174 constants)
 
 ## Compatible Vehicles
 
@@ -23,6 +23,10 @@ This repository is a work in progress. We assume no liability for any damage to 
 - BMW 330xd (E90/E91/E92, ECE, EU5, 2008-2009, 4WD, AT/MT)
 
 ## Changelog
+
+### v1.2 (2026-12-10)
+- Fixed `Torque limiter by gear` map geometry from 8x19 to its true 8x21 layout (restoring the 600 RPM / 800 RPM rows and 5000 / 5050 RPM cut rows) and ported the corrected 8x21 definition across compatible software versions.
+- Verified zero inline header mismatches, zero byte overlaps, and zero validation failures across all 14 software definitions.
 
 ### v1.1 (2026-12-10)
 - Expanded coverage from 420 tables / 1 constants to 448 tables / 174 constants.
