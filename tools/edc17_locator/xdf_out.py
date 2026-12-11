@@ -226,6 +226,10 @@ def build(loc, res, out_path, base_xdf=None, tr=None, sw='?', epk='?', author='t
         desc = (en.get('desc', '') + ' ' if en.get('desc') else '') + f'(Bosch A2L: {n}, function {d.get("fn") or "?"}; A2L text: "{d["desc"]}"). ' + \
                (f'Values: {vt}. ' if vt else '') + f'[edc17_locator: {TIERTXT[r["tier"]]}' + \
                ('; an identical copy exists nearby, order within the series is not confirmed' if amb else '') + '. Verify before editing.]'
+        if L and d['kind'] in ('MAP', 'CURVE') and not d['shared'] and (L['nx'] > (d['nx'] or 0) or L['ny'] > (d['ny'] or 1)):
+            # structure matched but the table is larger than the A2L allows: the symbol is probably a same-shaped neighbour
+            desc = desc.replace('. Verify before editing.]', f'. Size check: SUSPECT - found {L["nx"]}x{L["ny"]} but the A2L allows at most {d["nx"]}x{d["ny"] or 1}; the symbol may belong to a different map. Verify before editing.]')
+            notes.setdefault('size_suspect', []).append((n, f'0x{a:X}'))
         cid = cat(category(n) if d['kind'] != 'AXIS_PTS' else 'Shared axes (AXIS_PTS)')
         if d['kind'] == 'VALUE':
             c = ET.Element('XDFCONSTANT', uniqueid=f'0x{uid:X}'); uid += 1
