@@ -8,7 +8,7 @@ Open TunerPro XDF definition library and standalone generator tooling for BMW Bo
 
 ## Disclaimer and Policy
 
-- **Work in progress:** Definitions are currently at `v2.2` and under active refinement. Every A2L entry includes its confidence tier (`verified`, `bracketed`, `gap-aligned`, or `sibling-matched`); non-A2L legacy tables are separated into their own category.
+- **Work in progress:** Definitions are currently at `v2.3` and under active refinement. Every A2L entry includes its confidence tier (`verified`, `bracketed`, `gap-aligned`, or `sibling-matched`); non-A2L legacy tables are separated into their own category.
 - **No liability / use at your own risk:** We assume no liability for any damage to your ECU, engine, drivetrain, or vehicle. Use these files strictly at your own risk.
 - **Verify before flashing:** Always verify table addresses, axis values, units, and data against your own stock flash read before making any edits, and ensure valid Bosch checksums before flashing.
 - **No tuning or emissions removal support:** We will not help with any tuning or emissions removal. Requests for tunes, file editing, DPF/EGR/SCR/AdBlue deletes, or emissions bypasses will not be answered.
@@ -25,9 +25,9 @@ The repository root contains:
   - The TunerPro definition file (`BMW_EDC17CP09_SW<sw>_<chassis>_<engine>_v2.1.xdf`)
   - A per-version `README.md` listing compatible hardware/software IDs, covered vehicles, changelog, and the complete index of every table and constant
 
-All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`) inside the calibration region (`0x180000`–`0x1FE900`), covering **23,459 tables + 84,809 constants = 108,268 structurally validated definitions** across 20 definitions (14 E/F-series SWs + 6 unified F-series `V8T8` layouts covering all 25 PSdZData variants) (`0` validator errors; see the per-tier accuracy note below).
+All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`) inside the calibration region (`0x180000`–`0x1FE900`), covering **24,535 tables + 88,925 constants = 113,460 structurally validated definitions** across 21 definitions (15 E/F-series SWs + 6 unified F-series `V8T8` layouts covering all 25 PSdZData variants) (`0` validator errors; see the per-tier accuracy note below).
 
-## Available Definitions (`v2.2`)
+## Available Definitions (`v2.3`)
 
 | Software ID (SW) | Bosch HW | Engine | Vehicles | Tables | Constants | Version | Folder |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
@@ -44,11 +44,12 @@ All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`
 | `1037504251` | `0281016844` | N57D30O0 / N57DoL | BMW 330d (E90/E91/E92/E93, ECE, EU6 BluePerformance NL, 2011, 2WD, MT) | 1,076 | 4,217 | v2.1 | [SW1037504251_E90_N57](./SW1037504251_E90_N57/) |
 | `1037504257` | `0281016842` | N57D30O0 / N57D30U0 | BMW 330d / 330xd (E90/E91/E92/E93, ECE, EU3/EU5 NL, 2011, 2WD/4WD, AT/MT); BMW 325d (E90/E91/E92/E93, ECE, EU5 NL, 2011, 2WD, AT/MT) | 1,099 | 4,280 | v2.1 | [SW1037504257_E90_N57](./SW1037504257_E90_N57/) |
 | `1037397572` | `0281014727` | N57D30O0 | BMW 730d / 730Ld (F01/F02, ECE, DDE73a, 2008-2010, AT) | 1,086 | 4,096 | v2.1 | [SW1037397572_F01_N57](./SW1037397572_F01_N57/) |
+| `1037504982` | `DDE73a` | N57D30O0 | BMW 530d Gran Turismo (F07, ECE, EU5, `V8SS` / `O_78SS-00000C40-052`, 2009-2011, AT) | 1,076 | 4,116 | v1.0 | [SW1037504982_F07_N57](./SW1037504982_F07_N57/) |
 | `1037514074` | `DDE73a (unlisted)` | N57D30O0 | BMW 530d Gran Turismo (F07, ECE, DDE73a, 2009-2011, AT) | 1,074 | 4,135 | v2.1 | [SW1037514074_F07_N57](./SW1037514074_F07_N57/) |
 | `O_78T8-0000063E-062` | `DDE73a` | N57D30O0 (EU5) | BMW 730d / 730Ld (F01/F02, ECE, EU5, 2008-2012, RWD, AT — LHD, RHD, Kaltland/SA842/S843, Belgium, AGDneu) (9 SWFL variants) | 1,059 | 4,120 | v1.0 | [V8T8_SWFL0000063E_F01_N57OL_EU5](./V8T8_SWFL0000063E_F01_N57OL_EU5/) |
 | `O_78T8-00000640-064` | `DDE73a` | N57D30O0 (EU3) | BMW 730d / 730Ld (F01/F02, EU3 / Thailand CKD 160 kW, 2008-2012, RWD, AT) (4 SWFL variants) | 1,060 | 4,109 | v1.0 | [V8T8_SWFL00000640_F01_N57OL_EU3](./V8T8_SWFL00000640_F01_N57OL_EU3/) |
 | `O_78T8-00000736-022` | `DDE73a` | N57D30O0 (EU5) | BMW 530d Gran Turismo / 530d xDrive GT (F07, ECE, EU5, 2009-2012, RWD/AWD, AT — LHD, RHD, Kaltland) (5 SWFL variants) | 1,061 | 4,137 | v1.0 | [V8T8_SWFL00000736_F07_N57OL_EU5](./V8T8_SWFL00000736_F07_N57OL_EU5/) |
-| `O_78T8-00000BA7-026` | `DDE73a` | N57D30O0 (EU3) | BMW 530d Gran Turismo (F07, EU3 Export, 2009-2012, RWD, AT) (1 SWFL variants) | 1,059 | 4,126 | v1.0 | [V8T8_SWFL00000BA7_F07_N57OL_EU3](./V8T8_SWFL00000BA7_F07_N57OL_EU3/) |
+| `O_78T8-00000BA7-026` | `DDE73a` | N57D30O0 (EU3) | BMW 530d Gran Turismo (F07, EU3 Export, 2009-2012, RWD, AT) (1 SWFL variant) | 1,059 | 4,126 | v1.0 | [V8T8_SWFL00000BA7_F07_N57OL_EU3](./V8T8_SWFL00000BA7_F07_N57OL_EU3/) |
 | `O_78T8-00000642-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 740d / 740d xDrive (F01/F02, ECE, EU5, 2009-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,065 | 4,062 | v1.0 | [V8T8_SWFL00000642_F01_N57TL](./V8T8_SWFL00000642_F01_N57TL/) |
 | `O_78T8-00000738-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 535d Gran Turismo / 535d xDrive GT (F07, ECE, EU5, 2010-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,068 | 4,048 | v1.0 | [V8T8_SWFL00000738_F07_N57TL](./V8T8_SWFL00000738_F07_N57TL/) |
 
@@ -80,3 +81,14 @@ This repository uses a **dual copyleft** license (see [`LICENSE`](./LICENSE)):
 - **XDF definitions, English translations, and documentation (`SW*/`, `README.md`, `tools/a2l_translations_en.json`):** Licensed under **Creative Commons Attribution-ShareAlike 4.0 International** ([`LICENSE-DATA`](./LICENSE-DATA)).
 
 **Third-party ownership:** `Bosch`, `EDC17`, `EDC17CP09`, Bosch ASAP2/A2L parameter identifiers, and quoted Bosch A2L descriptions remain the copyright and/or trademarks of **Robert Bosch GmbH** and are **not** covered by the licenses above. `BMW`, `DDE73`/`DDE73a`, and vehicle/engine/chassis designations are trademarks of **BMW AG**. This project is independent and not affiliated with Robert Bosch GmbH or BMW AG.
+
+## Contributors
+
+Thank you to everyone who has shared factory flash references, reverse-engineering findings, and cross-validation feedback to keep BMW EDC17CP09 calibration open to the community:
+
+| Contributor | Contributions |
+| :--- | :--- |
+| **th3cavalry** | Project creator & maintainer — EDC17CP09 Master XDF Library (`SW*` & F-series `V8T8` coverage), TriCore reverse engineering, and `edc17_locator` integration/validation |
+| **Bogdan Ionut** | Contributed the `SW 1037504982` (`F07 530d GT`, `V8SS` / `O_78SS-00000C40-052`) factory reference for [`SW1037504982_F07_N57`](./SW1037504982_F07_N57/), plus M57/N57 EPM (`CKP`/`CMP`), `RailP`, `MeUn`/`PCV`, and `SW 1037550612` cross-check findings |
+
+Want to contribute an unlisted SW version, verify a parameter, or report an issue? Open a GitHub Issue or Pull Request (please do **not** upload proprietary Bosch A2L/DAMOS archives or binary dumps to the repo).
