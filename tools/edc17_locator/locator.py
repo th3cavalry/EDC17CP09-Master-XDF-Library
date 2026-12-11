@@ -9,7 +9,7 @@ from structmatch import match_items, z_similarity
 DTC_PREFIX = ('DFES', 'DFC', 'DINH', 'DDRC', 'DSCHED')
 WIDTH = {'ld.b': (1, True), 'ld.bu': (1, False), 'ld.h': (2, True), 'ld.hu': (2, False), 'ld.w': (4, None),
          'ld.q': (2, None), 'st.b': (1, None), 'st.h': (2, None), 'st.w': (4, None)}
-TIERS = ('verified', 'bracketed', 'gap-aligned')
+TIERS = ('verified', 'bracketed', 'gap-aligned', 'sibling-matched')
 
 
 def mono(v):
@@ -138,6 +138,14 @@ class Locator:
                 sc += 1.0 + min(3, 0.5 * n); ver = n >= 2
             else:
                 sc += 0.3
+        if k == 'VALUE':
+            exact_lds = [WIDTH[m][0] for m in refs if m in WIDTH and m.startswith('ld')]
+            if exact_lds and all(w != s for w in exact_lds):
+                return (-20, False, 0, None)
+            if not exact_lds:
+                for back in (1, 2, 3):
+                    if any(WIDTH[m][0] > back for m in self.TRA.get(a - back, ()) if m in WIDTH and m.startswith('ld')):
+                        return (-20, False, 0, None)
         for mn in refs:
             if mn == 'lea':
                 sc += 1.5 if k != 'VALUE' else 0.3

@@ -10,6 +10,7 @@ Standalone, generic Python 3.10+ tools for generating and validating TunerPro `.
 | Path | Purpose |
 | :--- | :--- |
 | [`edc17_locator/`](./edc17_locator/) | Stdlib seed-and-extend A2L parameter locator (`locate.py`) with built-in TriCore TC1.3 decoder, DP struct matcher, findings workbook generator, and `--evaluate` accuracy self-checks |
+| [`edc17_locator/batch.py`](./edc17_locator/batch.py) | Two-stage batch over several SW reads: stage 1 locator on every read, then stage 2 sibling matching (a parameter placed in one SW is copied into another when its bytes + context occur exactly once there, 3+ siblings agree, and structure/alignment/load width check out); extends each SW's XDF, refreshes its README, and writes a cross-SW `A2L_vs_XDF_by_SW.xlsx` (missing parameters per SW + reverse-engineering targets) |
 | [`validate_xdf.py`](./validate_xdf.py) | Strict XDF-vs-binary validator (AST-safe equation checker, calibration bounds, zero Z-data overlaps, zero real axis-vs-Z collisions, natural 16/32-bit alignment, Bosch header & monotonic-axis checks, duplicate symbol & unused category checks) |
 | `a2l_translations_en.json` | Verified English titles and descriptions for Bosch A2L symbols |
 | `requirements.txt` | Optional dependencies (`openpyxl` for `.xlsx` reports; core tools require Python 3.10+ stdlib only) |
@@ -26,7 +27,15 @@ python3 tools/edc17_locator/locate.py /path/to/my_2mb_flash.bin \
 
 *(You can also pass `--a2l /path/to/ref.a2l --hex /path/to/ref.hex`, or `--xdf path/to/existing.xdf` to extend an existing XDF for the same SW. See [`edc17_locator/README.md`](./edc17_locator/README.md) for all options.)*
 
-### 2. Validate any XDF against its 2 MB flash binary
+### 2. Rebuild several SWs at once (adds sibling-matched entries)
+
+```bash
+python3 tools/edc17_locator/batch.py --bins /path/to/bins/ \
+    --a2l-zip /path/to/bosch_reference_a2l_hex.zip \
+    --repo . --out-version 2.1 -o out/ --evaluate
+```
+
+### 3. Validate any XDF against its 2 MB flash binary
 
 ```bash
 python3 tools/validate_xdf.py out/SW1037XXXXXX_located.xdf /path/to/my_2mb_flash.bin

@@ -1,6 +1,6 @@
-# BMW EDC17CP09 — SW `1037513589` (`v2.0`)
+# BMW EDC17CP09 — SW `1037513589` (`v2.1`)
 
-**Definition File:** [`BMW_EDC17CP09_SW1037513589_E70_M57TU2_v2.0.xdf`](./BMW_EDC17CP09_SW1037513589_E70_M57TU2_v2.0.xdf)
+**Definition File:** [`BMW_EDC17CP09_SW1037513589_E70_M57TU2_v2.1.xdf`](./BMW_EDC17CP09_SW1037513589_E70_M57TU2_v2.1.xdf)
 
 > **Disclaimer:** This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.
 
@@ -14,21 +14,24 @@
 - **Release / Source:** Nov 2010 (SP-Daten v74, I-Stufe E070-11-03-500)
 - **SP-Daten ZB Numbers:** `8516210`, `8516213`
 
+- **Verification Scope:** Structurally verified against one factory calibration dataset for this SW (map layouts match across multi-dataset SP-Daten variants).
+
 ### Covered Vehicles
 
 - BMW X5 xDrive35d (E70, North America / US, 2010-2011, AT)
 
-## Definition Summary (`v2.0`)
+## Definition Summary (`v2.1`)
 
-- **Tables (Maps, Curves, Arrays, Shared Axes, Legacy):** 1320 (`SharedAxisRefs=167`)
-- **Scalar Constants:** 4285
-- **Total Definitions:** 5605
-- **Bosch A2L Placement Breakdown:** `4997` verified, `650` bracketed, `128` gap-aligned (TriCore A9 modules: `900`, traced code loads: `10658`)
-- **Non-overlapping Non-A2L Legacy / DFES Tables Preserved:** 68 tables, 8 constants
+- **Tables (Maps, Curves, Arrays, Shared Axes, Legacy):** 1331
+- **Scalar Constants:** 4363
+- **Total Definitions:** 5694
+- **Bosch A2L Placement Breakdown:** `4818` verified, `588` bracketed, `121` gap-aligned, `91` sibling-matched (TriCore A9 modules: `900`, traced code loads: `10658`)
+- **Non-overlapping Non-A2L Legacy / DFES Tables Preserved:** 67 tables, 8 constants
 - **Validator Status (`tools/validate_xdf.py`):** **PASS (0 errors)**
 
 ## Changelog
 
+- **v2.1 (2026-12-10):** Added 91 sibling-matched Bosch A2L definitions (stage 2 of `edc17_locator`: unique byte-context match from sibling SW placements, verified for structure, alignment and firmware load width). Removed tuning-change notes from 5 legacy descriptions (factory values are unchanged). TriCore RE audit: removed 4 constant(s) contradicted by TriCore firmware load widths; confirmed copy order on 24 identical-copy tables via TriCore code analysis; recovered 1 missing Bosch A2L table(s) via TriCore code matching.
 - **v2.0 (2026-12-10):** Rebuilt with the patched `edc17_locator` engine (verified 0-mismatch TC1.3 TriCore decoder + A9 struct-chain DP alignment + gap alignment), expanding coverage ~4x-5x per SW with confidence tiers (`verified`, `bracketed`, `gap-aligned`). Resolved legacy symbol conflicts and mislabels (including `Rail_MeUnCtlPKp*` and `Tra_trqMaxGear*`), enforced full record+axis non-overlap and duplicate-symbol guards, and cleanly separated non-overlapping non-A2L/DFES tables. Validated with hardened `tools/validate_xdf.py` (`0` errors).
 - **v1.6 (2026-12-10):** Final `v1.x` audit cleanup — removed emissions/DTC-disable text, fixed DFES descriptions, standardized signedness/scaling on mismatched maps, and validated with AST-safe validator.
 - **v1.5 (2026-12-10):** Fixed `CurTKL_*` 1-byte alignment bug, resolved duplicate Bosch symbols and axis-vs-Z overlaps, enforced natural 16/32-bit alignment, pruned unused categories.
@@ -38,7 +41,7 @@
 - **v1.1 (2026-12-10):** Added English translations to Bosch A2L tables and deep binary validation.
 - **v1.0 (2026-12-10):** Initial release.
 
-## Complete Table List (1320 Tables)
+## Complete Table List (1331 Tables)
 
 | Table Name | Category | Location (Z / Axes) | Size | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -94,6 +97,7 @@
 | Air System Model - Throttle Valve Actuator Linearization [ASMod_rTVALin_CUR] (6x1) [0x194894] | Air / Exhaust model | `0x194894` X:`0x194888` | 6x1 | Linearization curve for the intake throttle control flap actuator. (Bosch A2L: ASMod_rTVALin_CUR, function ASMod_Co; A2L text: "Linearisierungskennlinie für den Regelklappensteller"). [verified] |
 | Air System Model - Swirl Flap Actuator Linearization [ASMod_rVSALin_CUR] (6x1) [0x1948AE] | Air / Exhaust model | `0x1948AE` X:`0x1948A2` | 6x1 | Linearization curve for the intake manifold swirl flap actuator. (Bosch A2L: ASMod_rVSALin_CUR, function ASMod_Co; A2L text: "Linearisierungskennlinie für den Drallklappensteller"). [verified] |
 | Air System Model - Compressor Ambient Temperature Factor [ASMod_facTempCmprEnv_CUR] (6x1) [0x194AC8] | Air / Exhaust model | `0x194AC8` X:`0x194ABC` | 6x1 | Ambient-temperature-dependent correction factor for turbocharger compressor thermal modeling. (Bosch A2L: ASMod_facTempCmprEnv_CUR, function ASMod_Cmpr; A2L text: ""). [verified] |
+| ASMod_phiSOIRefRgn_MAP (2x2) [0x194F28] {copy order unconfirmed} | Air / Exhaust model | `0x194F28` X:`0x194F24` Y:`0x194F20` | 2x2 | (Bosch A2L: ASMod_phiSOIRefRgn_MAP, function ASMod_Eng; A2L text: ""). [sibling-matched] |
 | Air System Model - Reference Main Injection Timing [ASMod_phiSOIRef_MAP] (8x8) [0x194F7C] | Air / Exhaust model | `0x194F7C` X:`0x194F6C` Y:`0x194F5C` | 8x8 | Reference start-of-injection map for main injection 1 over engine speed and burned fuel quantity. (Bosch A2L: ASMod_phiSOIRef_MAP, function ASMod_Eng; A2L text: "Referenzkennfeld für Spritzbeginn der MI1"). [verified] |
 | ASMod_qPoI1Ref_MAP (14x12) [0x195034] | Air / Exhaust model | `0x195034` X:`0x195018` Y:`0x195000` | 14x12 | (Bosch A2L: ASMod_qPoI1Ref_MAP, function ASMod_Eng; A2L text: ""). [verified] |
 | ASMod_dmAshEG_CUR (12x1) [0x195312] | Air / Exhaust model | `0x195312` X:`0x1952FA` | 12x1 | (Bosch A2L: ASMod_dmAshEG_CUR, function ASMod_Eng; A2L text: "Kennlinie für Rußmassentrom nach Verbrennung (aus Ölverbrauch)"). [verified] |
@@ -150,9 +154,11 @@
 | Desired air quantity - Active DPF Regen #2 (13x14) [0x1A0E4A] | Legacy Maps (Non-A2L, Verify) | `0x1A0E4A` X:`0x1A0E30` Y:`0x1A0E14` | 13x14 | Secondary active DPF regeneration MAF setpoint map. [Non-A2L legacy entry; verify against stock read before editing.] |
 | AirCtl_mDesStrgCorrEOM_MAP (4x4) [0x1A12E0] | Air control | `0x1A12E0` X:`0x1A12D8` Y:`0x1A12D0` | 4x4 | (Bosch A2L: AirCtl_mDesStrgCorrEOM_MAP, function AirCtl_DesValCalc; A2L text: ""). [verified] |
 | Air Control - EGR Cooler Bypass Air Limit [AirCtl_mDesEGRClgBypLim_MAP] (2x2) [0x1A1C58] | Air control | `0x1A1C58` X:`0x1A1C54` Y:`0x1A1C50` | 2x2 | Air mass per stroke threshold controlling EGR cooler bypass activation over speed and fuel quantity. (Bosch A2L: AirCtl_mDesEGRClgBypLim_MAP, function AirCtl_DesValCalc; A2L text: ""). [verified] |
+| AirCtl_DKdNegPGovOff_MAP (5x5) [0x1A3ADC] {copy order unconfirmed} | Air control | `0x1A3ADC` X:`0x1A3AD2` Y:`0x1A3AC8` | 5x5 | (Bosch A2L: AirCtl_DKdNegPGovOff_MAP, function AirCtl_Gov; A2L text: ""). [sibling-matched] |
 | AirCtl_DKdPosGovEOM_MAP (6x6) [0x1A3CA8] | Air control | `0x1A3CA8` X:`0x1A3C9C` Y:`0x1A3C90` | 6x6 | (Bosch A2L: AirCtl_DKdPosGovEOM_MAP, function AirCtl_Gov; A2L text: ""). [verified] |
 | EGR hysteresis #5 (10x1) [0x1A3E58] | Legacy Maps (Non-A2L, Verify) | `0x1A3E58` X:`0x1A3E44` | 10x1 | [Non-A2L legacy entry; verify against stock read before editing.] |
 | EGR hysteresis #10 (10x1) [0x1A4018] | Legacy Maps (Non-A2L, Verify) | `0x1A4018` X:`0x1A4004` | 10x1 | [Non-A2L legacy entry; verify against stock read before editing.] |
+| AirCtl_facPParBas_MAP (2x2) [0x1A40E0] | Air control | `0x1A40E0` X:`0x1A40DC` Y:`0x1A40D8` | 2x2 | (Bosch A2L: AirCtl_facPParBas_MAP, function AirCtl_Gov; A2L text: ""). [sibling-matched] |
 | AirCtl_facPCRCorPos_MAP (16x16) [0x1A4130] | Air control | `0x1A4130` X:`0x1A4110` Y:`0x1A40F0` | 16x16 | (Bosch A2L: AirCtl_facPCRCorPos_MAP, function AirCtl_Gov; A2L text: ""). [verified] |
 | AirCtl_rDiffDynMin_CUR (4x1) [0x1A43D6] | Air control | `0x1A43D6` X:`0x1A43CE` | 4x1 | (Bosch A2L: AirCtl_rDiffDynMin_CUR, function AirCtl_Gov; A2L text: ""). [verified] |
 | AirCtl_rTVACtlCTCor_MAP (8x8) [0x1A4914] | Air control | `0x1A4914` X:`0x1A4904` Y:`0x1A48F4` | 8x8 | (Bosch A2L: AirCtl_rTVACtlCTCor_MAP, function AirCtl_Gov; A2L text: ""). [verified] |
@@ -396,7 +402,7 @@
 | InjCrv_phiMI1Bas2BstLP_MAP (16x16) [0x1B7EFC] | Injection system | `0x1B7EFC` X:`0x1B7EDC` Y:`0x1B7EBC` | 16x16 | (Bosch A2L: InjCrv_phiMI1Bas2BstLP_MAP, function InjCrv_MI; A2L text: ""). [verified] |
 | Main Injection 1 SOI Base Map 2 [InjCrv_phiMI1Bas2_MAP] (16x16) [0x1B8140] | Injection system | `0x1B8140` X:`0x1B8120` Y:`0x1B8100` | 16x16 | Secondary base start of energizing angle map for main injection 1. (Bosch A2L: InjCrv_phiMI1Bas2_MAP, function InjCrv_MI; A2L text: "2. Grundwertekennfeld, Ansteuerbeginn MI1"). [verified] |
 | InjCrv_phiMI1Bas3_MAP (16x16) [0x1B8384] | Injection system | `0x1B8384` X:`0x1B8364` Y:`0x1B8344` | 16x16 | (Bosch A2L: InjCrv_phiMI1Bas3_MAP, function InjCrv_MI; A2L text: "3. Grundwertekennfeld, Ansteuerbeginn MI1"). [verified] |
-| InjCrv_phiMI1Bas4_MAP (2x2) [0x1B8590] {copy order unconfirmed} | Injection system | `0x1B8590` X:`0x1B858C` Y:`0x1B8588` | 2x2 | (Bosch A2L: InjCrv_phiMI1Bas4_MAP, function InjCrv_MI; A2L text: "4. Grundwertekennfeld, Ansteuerbeginn MI1"). [verified] |
+| InjCrv_phiMI1Bas4_MAP (2x2) [0x1B8590] | Injection system | `0x1B8590` X:`0x1B858C` Y:`0x1B8588` | 2x2 | (Bosch A2L: InjCrv_phiMI1Bas4_MAP, function InjCrv_MI; A2L text: "4. Grundwertekennfeld, Ansteuerbeginn MI1"). [verified] |
 | InjCrv_phiMI1Bas5_MAP (2x2) [0x1B85A4] {copy order unconfirmed} | Injection system | `0x1B85A4` X:`0x1B85A0` Y:`0x1B859C` | 2x2 | (Bosch A2L: InjCrv_phiMI1Bas5_MAP, function InjCrv_MI; A2L text: "5. Grundwertekennfeld, Ansteuerbeginn MI1"). [verified] |
 | InjCrv_phiMI1Max1_MAP (8x8) [0x1B85AE] | Injection system | `0x1B85AE` X:`0x1B86C2` Y:`0x1B86B0` | 8x8 | (Bosch A2L: InjCrv_phiMI1Max1_MAP, function InjCrv_MI; A2L text: "Kennfeld 1 für frühesten Ansteuerbeginn MI1"). [bracketed] |
 | Main Injection 1 Earliest Timing Limit Map 2 [InjCrv_phiMI1Max2_MAP] (8x8) [0x1B862E] | Injection system | `0x1B862E` X:`0x1B86C2` Y:`0x1B86B0` | 8x8 | Map 2 defining the earliest permitted start-of-energizing angle for main injection 1. (Bosch A2L: InjCrv_phiMI1Max2_MAP, function InjCrv_MI; A2L text: "Kennfeld 2 für frühesten Ansteuerbeginn MI1"). [verified] |
@@ -511,7 +517,7 @@
 | Pilot 1 Dynamic Regen Pressure Factor [InjCrv_facAPPiI1DynCorRgn_CUR] (6x1) [0x1C029E] | Injection system | `0x1C029E` X:`0x1C0292` | 6x1 | Atmospheric-pressure-dependent dynamic correction weighting factor for pilot injection 1 during regeneration. (Bosch A2L: InjCrv_facAPPiI1DynCorRgn_CUR, function InjCrv_PiI1AddCorSlowRgn; A2L text: ""). [verified] |
 | Pilot 1 Dynamic Regen Quantity Factor [InjCrv_facAPPiI1DynQCorRgn_CUR] (2x1) [0x1C02B0] | Injection system | `0x1C02B0` X:`0x1C02AC` | 2x1 | Atmospheric-pressure-dependent weighting factor for pilot injection 1 dynamic quantity correction during regeneration. (Bosch A2L: InjCrv_facAPPiI1DynQCorRgn_CUR, function InjCrv_PiI1AddCorSlowRgn; A2L text: ""). [verified] |
 | Pilot 1 Dynamic Regen Engine Temp Factor [InjCrv_facETPiI1DynCorRgn_CUR] (6x1) [0x1C02C2] | Injection system | `0x1C02C2` X:`0x1C02B6` | 6x1 | Engine-temperature-dependent weighting factor curve for pilot injection 1 dynamic timing correction during regeneration. (Bosch A2L: InjCrv_facETPiI1DynCorRgn_CUR, function InjCrv_PiI1AddCorSlowRgn; A2L text: ""). [verified] |
-| Pilot 1 Regen Quantity Temp Factor [InjCrv_facETPiI1DynQCorRgn_CUR] (6x1) [0x1C02DC] {copy order unconfirmed} | Injection system | `0x1C02DC` X:`0x1C02D0` | 6x1 | Engine-temperature-dependent weighting factor curve for pilot injection 1 dynamic quantity correction during regeneration. (Bosch A2L: InjCrv_facETPiI1DynQCorRgn_CUR, function InjCrv_PiI1AddCorSlowRgn; A2L text: ""). [verified] |
+| Pilot 1 Regen Quantity Temp Factor [InjCrv_facETPiI1DynQCorRgn_CUR] (6x1) [0x1C02DC] | Injection system | `0x1C02DC` X:`0x1C02D0` | 6x1 | Engine-temperature-dependent weighting factor curve for pilot injection 1 dynamic quantity correction during regeneration. (Bosch A2L: InjCrv_facETPiI1DynQCorRgn_CUR, function InjCrv_PiI1AddCorSlowRgn; A2L text: ""). [verified] |
 | Pilot 1 Regen Intake Temp Factor [InjCrv_facIAPiI1DynCorRgn_CUR] (6x1) [0x1C02F6] {copy order unconfirmed} | Injection system | `0x1C02F6` X:`0x1C02EA` | 6x1 | Intake-air-temperature weighting factor curve for pilot injection 1 dynamic correction during regeneration. (Bosch A2L: InjCrv_facIAPiI1DynCorRgn_CUR, function InjCrv_PiI1AddCorSlowRgn; A2L text: ""). [verified] |
 | Pilot 1 Regen Intake Temp SOE Factor [InjCrv_facPiI1ATSSOECorRgn_CUR] (6x1) [0x1C0310] | Injection system | `0x1C0310` X:`0x1C0304` | 6x1 | Intake-air-temperature weighting factor curve for pilot injection 1 start of energizing correction during regeneration. (Bosch A2L: InjCrv_facPiI1ATSSOECorRgn_CUR, function InjCrv_PiI1AddCorSlowRgn; A2L text: ""). [verified] |
 | InjCrv_qPiI1APSCor_X_AXIS (10x1) [0x1C04AE] {shared axis} | Shared axes (AXIS_PTS) | `0x1C04AE` | 10x1 | (Bosch A2L: InjCrv_qPiI1APSCor_X_AXIS, function InjCrv_PiI1EnvCor; A2L text: "gemeinsame X-Achse für atmosphärendruckabhängige Mengenkorrekturkennfelder für PiI 1"). [verified] |
@@ -541,14 +547,14 @@
 | Pilot Injection 1 Ambient Pressure Quantity Curve 1 [InjCrv_facPiI1APSQCor1_CUR] (8x1) [0x1C2CD2] | Injection system | `0x1C2CD2` X:`0x1C2CF4` | 8x1 | Atmospheric pressure quantity correction factor curve 1 for pilot injection 1. (Bosch A2L: InjCrv_facPiI1APSQCor1_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "atmosphärendruckabhängige Mengenkorrekturkennlinie 1 für PiI 1"). [verified] |
 | Pilot Injection 1 Ambient Pressure Quantity Curve 2 [InjCrv_facPiI1APSQCor2_CUR] (8x1) [0x1C2CE2] | Injection system | `0x1C2CE2` X:`0x1C2CF4` | 8x1 | Atmospheric pressure quantity correction factor curve for pilot injection 1 when pilot injection 2 or 3 is active. (Bosch A2L: InjCrv_facPiI1APSQCor2_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "atmosphärendruckabhängige Mengenkorrekturkennlinie für PiI 1 wenn PiI2 oder PiI3 aktiv ist"). [verified] |
 | InjCrv_facPiI1APSQCor_AXIS (8x1) [0x1C2CF4] {shared axis} | Shared axes (AXIS_PTS) | `0x1C2CF4` | 8x1 | (Bosch A2L: InjCrv_facPiI1APSQCor_AXIS, function InjCrv_PiI1EnvCorSlow; A2L text: "gemeinsame Stützstellen für atmosphärendruckabhängige Mengenkorrekturkennlinien für PiI1"). [verified] |
-| Pilot Injection 1 Ambient Pressure Timing Curve 1 [InjCrv_facPiI1APSSOECor1_CUR] (8x1) [0x1C2D04] {copy order unconfirmed} | Injection system | `0x1C2D04` X:`0x1C2D26` | 8x1 | Atmospheric pressure start-of-energizing correction factor curve for pilot injection 1 when pilot injection 2 is inactive. (Bosch A2L: InjCrv_facPiI1APSSOECor1_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Luftdruckabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei inaktiver PiI2"). [verified] |
-| Pilot Injection 1 Ambient Pressure Timing Curve 2 [InjCrv_facPiI1APSSOECor2_CUR] (8x1) [0x1C2D14] {copy order unconfirmed} | Injection system | `0x1C2D14` X:`0x1C2D26` | 8x1 | Atmospheric pressure start-of-energizing correction factor curve for pilot injection 1 when pilot injection 2 is active. (Bosch A2L: InjCrv_facPiI1APSSOECor2_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Luftdruckabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei aktiver PiI2"). [verified] |
+| Pilot Injection 1 Ambient Pressure Timing Curve 1 [InjCrv_facPiI1APSSOECor1_CUR] (8x1) [0x1C2D04] | Injection system | `0x1C2D04` X:`0x1C2D26` | 8x1 | Atmospheric pressure start-of-energizing correction factor curve for pilot injection 1 when pilot injection 2 is inactive. (Bosch A2L: InjCrv_facPiI1APSSOECor1_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Luftdruckabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei inaktiver PiI2"). [verified] |
+| Pilot Injection 1 Ambient Pressure Timing Curve 2 [InjCrv_facPiI1APSSOECor2_CUR] (8x1) [0x1C2D14] | Injection system | `0x1C2D14` X:`0x1C2D26` | 8x1 | Atmospheric pressure start-of-energizing correction factor curve for pilot injection 1 when pilot injection 2 is active. (Bosch A2L: InjCrv_facPiI1APSSOECor2_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Luftdruckabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei aktiver PiI2"). [verified] |
 | InjCrv_facPiI1APSSOECor_AXIS (8x1) [0x1C2D26] {shared axis} | Shared axes (AXIS_PTS) | `0x1C2D26` | 8x1 | (Bosch A2L: InjCrv_facPiI1APSSOECor_AXIS, function InjCrv_PiI1EnvCorSlow; A2L text: ""). [verified] |
 | InjCrv_facPiI1ATSQCor1_CUR (8x1) [0x1C2D36] | Injection system | `0x1C2D36` X:`0x1C2D58` | 8x1 | (Bosch A2L: InjCrv_facPiI1ATSQCor1_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "ansauglufttemperaturabhängige Mengenkorrekturkennlinie 1 für PiI1"). [verified] |
 | Pilot Injection 1 Intake Temp Quantity Curve 2 [InjCrv_facPiI1ATSQCor2_CUR] (8x1) [0x1C2D46] | Injection system | `0x1C2D46` X:`0x1C2D58` | 8x1 | Intake air temperature quantity correction factor curve for pilot injection 1 when pilot injection 2 or 3 is active. (Bosch A2L: InjCrv_facPiI1ATSQCor2_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "ansauglufttemperaturabhängige Mengenkorrekturkennlinie für PiI1 wenn PiI2 oder PiI3 aktiv ist"). [verified] |
 | InjCrv_facPiI1ATSQCor_AXIS (8x1) [0x1C2D58] {shared axis} | Shared axes (AXIS_PTS) | `0x1C2D58` | 8x1 | (Bosch A2L: InjCrv_facPiI1ATSQCor_AXIS, function InjCrv_PiI1EnvCorSlow; A2L text: "gemeinsame Stützstellen für ansauglufttemperaturabhängige Mengenkorrekturkennlinien für PiI1"). [verified] |
-| InjCrv_facPiI1ATSSOECor1_CUR (8x1) [0x1C2D68] {copy order unconfirmed} | Injection system | `0x1C2D68` X:`0x1C2D8A` | 8x1 | (Bosch A2L: InjCrv_facPiI1ATSSOECor1_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Ansauglufttemperaturabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei inaktiver PiI2"). [verified] |
-| InjCrv_facPiI1ATSSOECor2_CUR (8x1) [0x1C2D78] {copy order unconfirmed} | Injection system | `0x1C2D78` X:`0x1C2D8A` | 8x1 | (Bosch A2L: InjCrv_facPiI1ATSSOECor2_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Ansauglufttemperaturabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei aktiver PiI2"). [verified] |
+| InjCrv_facPiI1ATSSOECor1_CUR (8x1) [0x1C2D68] | Injection system | `0x1C2D68` X:`0x1C2D8A` | 8x1 | (Bosch A2L: InjCrv_facPiI1ATSSOECor1_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Ansauglufttemperaturabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei inaktiver PiI2"). [verified] |
+| InjCrv_facPiI1ATSSOECor2_CUR (8x1) [0x1C2D78] | Injection system | `0x1C2D78` X:`0x1C2D8A` | 8x1 | (Bosch A2L: InjCrv_facPiI1ATSSOECor2_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "Ansauglufttemperaturabhängige Ansteuerbeginnkorrekturkennlinie für PiI1 bei aktiver PiI2"). [verified] |
 | InjCrv_facPiI1ATSSOECor_AXIS (8x1) [0x1C2D8A] {shared axis} | Shared axes (AXIS_PTS) | `0x1C2D8A` | 8x1 | (Bosch A2L: InjCrv_facPiI1ATSSOECor_AXIS, function InjCrv_PiI1EnvCorSlow; A2L text: "gemeinsame Stützstellen für ansauglufttemperaturabhängige Ansteuerbeginnkorrekturkennlinien für PiI1 bei aktiver/inaktiver PiI 2"). [verified] |
 | InjCrv_facPiI1ETSQCor1_CUR (8x1) [0x1C2D9A] | Injection system | `0x1C2D9A` X:`0x1C2DBC` | 8x1 | (Bosch A2L: InjCrv_facPiI1ETSQCor1_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "motortemperaturabhängige Mengenkorrekturkennlinie 1 für PiI1"). [verified] |
 | InjCrv_facPiI1ETSQCor2_CUR (8x1) [0x1C2DAA] | Injection system | `0x1C2DAA` X:`0x1C2DBC` | 8x1 | (Bosch A2L: InjCrv_facPiI1ETSQCor2_CUR, function InjCrv_PiI1EnvCorSlow; A2L text: "motortemperaturabhängige Mengenkorrekturkennlinie für PiI1 wenn PiI2 oder PiI3 aktiv ist"). [verified] |
@@ -618,6 +624,7 @@
 | Pilot 2 Engine Temperature Quantity Map [InjCrv_qPiI2ETSCor_MAP] (16x16) [0x1C6510] | Injection system | `0x1C6510` X:`0x1C64F0` Y:`0x1C64D0` | 16x16 | 2D map providing the engine-temperature-dependent fuel quantity correction for pilot injection 2 in mg/stroke versus engine speed (Epm_nEng) and fuel quantity (InjCtl_qSetUnBal) in InjCrv_PiI2EnvCor. (Bosch A2L: InjCrv_qPiI2ETSCor_MAP, function InjCrv_PiI2EnvCor; A2L text: "motortemperaturabhängiges Mengenkorrekturkennfeld für Voreinspritzung 2"). [verified] |
 | InjCrv_qPiI2APSCorRgnX_AXIS (10x1) [0x1C6D7E] {shared axis} | Shared axes (AXIS_PTS) | `0x1C6D7E` | 10x1 | (Bosch A2L: InjCrv_qPiI2APSCorRgnX_AXIS, function InjCrv_PiI2EnvCorRgn; A2L text: "Stützstellenverteilung für das druckabhängige Mengenkorrekturkennfeld InjCrv_qPiI2APSCor%Rgn_GMAP"). [verified] |
 | InjCrv_qPiI2APSCorRgnY_AXIS (10x1) [0x1C6D94] {shared axis} | Shared axes (AXIS_PTS) | `0x1C6D94` | 10x1 | (Bosch A2L: InjCrv_qPiI2APSCorRgnY_AXIS, function InjCrv_PiI2EnvCorRgn; A2L text: "Stützstellenverteilung für das druckabhängige Mengenkorrekturkennfeld InjCrv_qPiI2APSCor%Rgn_GMAP"). [verified] |
+| InjCrv_tiPiI2APSCorRgnY_AXIS (8x1) [0x1C6FBC] {shared axis} | Shared axes (AXIS_PTS) | `0x1C6FBC` | 8x1 | (Bosch A2L: InjCrv_tiPiI2APSCorRgnY_AXIS, function InjCrv_PiI2EnvCorRgn; A2L text: "Stützstellenverteilung für das Ansteuerbeginnkorrekturkennfeld InjCrv_tiPiI2APSCor%Rgn_GMAP"). [verified] |
 | InjCrv_tiPiI2ATSCorRgnX_AXIS (10x1) [0x1C72EE] {shared axis} | Shared axes (AXIS_PTS) | `0x1C72EE` | 10x1 | (Bosch A2L: InjCrv_tiPiI2ATSCorRgnX_AXIS, function InjCrv_PiI2EnvCorRgn; A2L text: "Stützstellenverteilung für das Ansteuerbeginnkorrekturkennfeld InjCrv_tiPiI2ATSCor%Rgn_GMAP"). [verified] |
 | InjCrv_tiPiI2ATSCorRgnY_AXIS (10x1) [0x1C7304] {shared axis} | Shared axes (AXIS_PTS) | `0x1C7304` | 10x1 | (Bosch A2L: InjCrv_tiPiI2ATSCorRgnY_AXIS, function InjCrv_PiI2EnvCorRgn; A2L text: "Stützstellenverteilung für das Ansteuerbeginnkorrekturkennfeld InjCrv_tiPiI2ATSCor%Rgn_GMAP"). [verified] |
 | InjCrv_qPiI2ATSCorRgnX_AXIS (10x1) [0x1C763A] {shared axis} | Shared axes (AXIS_PTS) | `0x1C763A` | 10x1 | (Bosch A2L: InjCrv_qPiI2ATSCorRgnX_AXIS, function InjCrv_PiI2EnvCorRgn; A2L text: "Stützstellenverteilung für das ansauglufttemperaturabhängige Mengenkorrekturkennfeld InjCrv_qPiI2ATSCor%Rgn_GMAP"). [verified] |
@@ -663,7 +670,7 @@
 | Post Injection 1 Regen Pressure Quantity [InjCrv_facPoI1RgnAPSQCor_CUR] (16x1) [0x1C89F2] | Injection system | `0x1C89F2` X:`0x1C89D2` | 16x1 | Atmospheric-pressure-dependent quantity correction factor curve for post injection 1 during regeneration. (Bosch A2L: InjCrv_facPoI1RgnAPSQCor_CUR, function InjCrv_PoI1AddCorRgnLib; A2L text: ""). [verified] |
 | InjCrv_qPoI1RgnAPSCor_MAP (16x16) [0x1C8A58] | Injection system | `0x1C8A58` X:`0x1C8A38` Y:`0x1C8A18` | 16x16 | (Bosch A2L: InjCrv_qPoI1RgnAPSCor_MAP, function InjCrv_PoI1AddCorRgnLib; A2L text: "Mengenkorrekturfeld der PoI1 in der Regeneration zur Korrektur über den Luftdruck"). [verified] |
 | InjCrv_qPoI1APSCor_MAP (2x2) [0x1C8C64] {copy order unconfirmed} | Injection system | `0x1C8C64` X:`0x1C8C60` Y:`0x1C8C5C` | 2x2 | (Bosch A2L: InjCrv_qPoI1APSCor_MAP, function InjCrv_PoI1EnvCor; A2L text: "atmosphärendruckabhängiges Mengenkorrekturkennfeld für PoI1"). [verified] |
-| InjCrv_qPoI1ETSCor_MAP (2x2) [0x1C8C78] {copy order unconfirmed} | Injection system | `0x1C8C78` X:`0x1C8C74` Y:`0x1C8C70` | 2x2 | (Bosch A2L: InjCrv_qPoI1ETSCor_MAP, function InjCrv_PoI1EnvCor; A2L text: "motortemperaturabhängiges Mengenkorrekturkennfeld für PoI1"). [verified] |
+| InjCrv_qPoI1ETSCor_MAP (2x2) [0x1C8C78] | Injection system | `0x1C8C78` X:`0x1C8C74` Y:`0x1C8C70` | 2x2 | (Bosch A2L: InjCrv_qPoI1ETSCor_MAP, function InjCrv_PoI1EnvCor; A2L text: "motortemperaturabhängiges Mengenkorrekturkennfeld für PoI1"). [verified] |
 | Post Injection 1 Engine Temp Time Map [InjCrv_tiPoI1ETSCor_MAP] (2x2) [0x1C8C8C] | Injection system | `0x1C8C8C` X:`0x1C8C88` Y:`0x1C8C84` | 2x2 | Engine-temperature-dependent time correction map for post injection 1. (Bosch A2L: InjCrv_tiPoI1ETSCor_MAP, function InjCrv_PoI1EnvCor; A2L text: ""). [verified] |
 | InjCrv_facPoI1EffRgnX_AXIS (16x1) [0x1CB912] {shared axis} | Shared axes (AXIS_PTS) | `0x1CB912` | 16x1 | (Bosch A2L: InjCrv_facPoI1EffRgnX_AXIS, function InjCrv_PoI1Rgn; A2L text: ""). [verified] |
 | InjCrv_facPoI1EffRgnY_AXIS (16x1) [0x1CB934] {shared axis} | Shared axes (AXIS_PTS) | `0x1CB934` | 16x1 | (Bosch A2L: InjCrv_facPoI1EffRgnY_AXIS, function InjCrv_PoI1Rgn; A2L text: ""). [verified] |
@@ -695,8 +702,8 @@
 | InjCrv_qPoI2ATSCorRgnY_AXIS (10x1) [0x1CDB50] {shared axis} | Shared axes (AXIS_PTS) | `0x1CDB50` | 10x1 | (Bosch A2L: InjCrv_qPoI2ATSCorRgnY_AXIS, function InjCrv_PoI2EnvCorRgn; A2L text: "Stützstellenverteilung für die Gruppenkennfelder InjCrv_qPoI2ATSCor%Rgn_GMAP"). [verified] |
 | InjCrv_qPoI2APSCorRgnX_AXIS (10x1) [0x1CDE86] {copy order unconfirmed} {shared axis} | Shared axes (AXIS_PTS) | `0x1CDE86` | 10x1 | (Bosch A2L: InjCrv_qPoI2APSCorRgnX_AXIS, function InjCrv_PoI2EnvCorRgn; A2L text: "Stützstellenverteilung für die Gruppenkennfelder InjCrv_qPoI2APSCor%Rgn_GMAP"). [verified] |
 | InjCrv_qPoI2APSCorRgnY_AXIS (10x1) [0x1CDE9C] {copy order unconfirmed} {shared axis} | Shared axes (AXIS_PTS) | `0x1CDE9C` | 10x1 | (Bosch A2L: InjCrv_qPoI2APSCorRgnY_AXIS, function InjCrv_PoI2EnvCorRgn; A2L text: "Stützstellenverteilung für die Gruppenkennfelder InjCrv_qPoI2APSCor%Rgn_GMAP"). [verified] |
-| Post Injection 2 Ambient Pressure Quantity Factor [InjCrv_facPoI2APSQCor_CUR] (8x1) [0x1CE996] {copy order unconfirmed} | Injection system | `0x1CE996` X:`0x1CE986` | 8x1 | 1D curve providing a dimensionless ambient-pressure-dependent quantity correction factor for post injection 2 as a function of EnvP_p in InjCrv_PoI2EnvCorSlow. (Bosch A2L: InjCrv_facPoI2APSQCor_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "Luftdruckabhängige Mengenkorrekturkennlinie für Nacheinspritzung 2"). [verified] |
-| Post Injection 2 Pressure SOE Curve [InjCrv_facPoI2APSSOECor_CUR] (8x1) [0x1CE9B8] {copy order unconfirmed} | Injection system | `0x1CE9B8` X:`0x1CE9A8` | 8x1 | Atmospheric-pressure-dependent start of energizing correction curve for post injection 2. (Bosch A2L: InjCrv_facPoI2APSSOECor_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "Luftdruckabhängige Ansteuerbeginnkorrekturkennlinie für Nacheinspritzung 2"). [verified] |
+| Post Injection 2 Ambient Pressure Quantity Factor [InjCrv_facPoI2APSQCor_CUR] (8x1) [0x1CE996] | Injection system | `0x1CE996` X:`0x1CE986` | 8x1 | 1D curve providing a dimensionless ambient-pressure-dependent quantity correction factor for post injection 2 as a function of EnvP_p in InjCrv_PoI2EnvCorSlow. (Bosch A2L: InjCrv_facPoI2APSQCor_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "Luftdruckabhängige Mengenkorrekturkennlinie für Nacheinspritzung 2"). [verified] |
+| Post Injection 2 Pressure SOE Curve [InjCrv_facPoI2APSSOECor_CUR] (8x1) [0x1CE9B8] | Injection system | `0x1CE9B8` X:`0x1CE9A8` | 8x1 | Atmospheric-pressure-dependent start of energizing correction curve for post injection 2. (Bosch A2L: InjCrv_facPoI2APSSOECor_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "Luftdruckabhängige Ansteuerbeginnkorrekturkennlinie für Nacheinspritzung 2"). [verified] |
 | Post Injection 2 Start Intake Quantity [InjCrv_facPoI2ATSQCorStrt_CUR] (6x1) [0x1CE9D6] | Injection system | `0x1CE9D6` X:`0x1CE9CA` | 6x1 | Intake-air-temperature-dependent quantity correction curve for post injection 2 during start. (Bosch A2L: InjCrv_facPoI2ATSQCorStrt_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "Ansauglufttemperaturabhängige Mengenkorrekturkennlinie für Nacheinspritzung 2 im Startzustand."). [verified] |
 | InjCrv_facPoI2ATSQCor_CUR (8x1) [0x1CE9F4] | Injection system | `0x1CE9F4` X:`0x1CE9E4` | 8x1 | (Bosch A2L: InjCrv_facPoI2ATSQCor_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "ansauglufttemperaturabhängige Mengenkorrekturkennlinie für Nacheinspritzung 2"). [verified] |
 | InjCrv_facPoI2ATSSOECor_CUR (8x1) [0x1CEA16] | Injection system | `0x1CEA16` X:`0x1CEA06` | 8x1 | (Bosch A2L: InjCrv_facPoI2ATSSOECor_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "ansauglufttemperaturabhängige Ansteuerbeginnkorrekturkennlinie für Nacheinspritzung 2"). [verified] |
@@ -1015,6 +1022,7 @@
 | NO2 Factor for Engine Protection Regeneration [PFltRgn_facNO2RgnPrtMax_CUR] (10x1) [0x1E0998] | DPF / Particulate filter | `0x1E0998` X:`0x1E0984` | 10x1 | NO2 weighting factor curve for engine protection particulate filter regeneration thresholds. (Bosch A2L: PFltRgn_facNO2RgnPrtMax_CUR, function PFltRgn_Dem; A2L text: "NO2 Bewertungsfaktor für Motorschutzregenerationsschwellen"). [verified] |
 | NO2 Time Factor for Protection Regeneration [PFltRgn_facTiNO2RgnPrtMax_CUR] (10x1) [0x1E0A10] | DPF / Particulate filter | `0x1E0A10` X:`0x1E09FC` | 10x1 | Time-based NO2 weighting factor curve for engine protection regeneration thresholds. (Bosch A2L: PFltRgn_facTiNO2RgnPrtMax_CUR, function PFltRgn_Dem; A2L text: "NO2 Bewertungsfaktor für Motorschutzregenerationsschwellen"). [verified] |
 | Ash Correction for Protection Regeneration Map [PFltRgn_pEngPrtAshCor_MAP] (2x2) [0x1E0CE4] | DPF / Particulate filter | `0x1E0CE4` X:`0x1E0CE0` Y:`0x1E0CDC` | 2x2 | Ash-load differential pressure correction map for engine protection regeneration thresholds. (Bosch A2L: PFltRgn_pEngPrtAshCor_MAP, function PFltRgn_Dem; A2L text: "Aschekorrektur für Motorschutzregenerationsschwellen"). [verified] |
+| PFltRgn_pEngPrtMin_MAP (2x2) [0x1E0D10] {copy order unconfirmed} | DPF / Particulate filter | `0x1E0D10` X:`0x1E0D0C` Y:`0x1E0D08` | 2x2 | (Bosch A2L: PFltRgn_pEngPrtMin_MAP, function PFltRgn_Dem; A2L text: "Untere Druckschwelle Motorschutz"). [sibling-matched] |
 | PFltRgn_resFlwEngPrtCor_MAP (2x2) [0x1E0D4C] | DPF / Particulate filter | `0x1E0D4C` X:`0x1E0D48` Y:`0x1E0D44` | 2x2 | (Bosch A2L: PFltRgn_resFlwEngPrtCor_MAP, function PFltRgn_Dem; A2L text: "Aschekorrektur für Motorschutzregenerationsschwellen"). [verified] |
 | PFltRgn_tiHCCond_CUR (10x1) [0x1E0F12] | DPF / Particulate filter | `0x1E0F12` X:`0x1E0EFE` | 10x1 | (Bosch A2L: PFltRgn_tiHCCond_CUR, function PFltRgn_Dem; A2L text: ""). [verified] |
 | Minimum Dynamic Acceleration Limit Map [PFltRgn_aDynMinLim_MAP] (6x6) [0x1E0FF4] | DPF / Particulate filter | `0x1E0FF4` X:`0x1E0FE8` Y:`0x1E0FDC` | 6x6 | Minimum vehicle acceleration threshold map for particulate filter regeneration jump condition detection. (Bosch A2L: PFltRgn_aDynMinLim_MAP, function PFltRgn_JmpCondDet; A2L text: "Kennfeld minimale Beschleunigung"). [verified] |
@@ -1042,9 +1050,9 @@
 | PhyMod_trq2qBas4_MAP (16x16) [0x1E3234] | Bosch A2L (PhyMod) | `0x1E3234` X:`0x1E3214` Y:`0x1E31F4` | 16x16 | (Bosch A2L: PhyMod_trq2qBas4_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 4"). [verified] |
 | PhyMod_trq2qBas5_MAP (16x16) [0x1E3478] | Bosch A2L (PhyMod) | `0x1E3478` X:`0x1E3458` Y:`0x1E3438` | 16x16 | (Bosch A2L: PhyMod_trq2qBas5_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 5"). [verified] |
 | Torque to fuel quantity - Protection / Fallback #7 (16x16) [0x1E36BC] | Legacy Maps (Non-A2L, Verify) | `0x1E36BC` X:`0x1E369C` Y:`0x1E367C` | 16x16 | Torque-to-fuel conversion map for fallback/protection modes. [Non-A2L legacy entry; verify against stock read before editing.] |
-| PhyMod_trq2qBas7_MAP (2x2) [0x1E38C8] {copy order unconfirmed} | Bosch A2L (PhyMod) | `0x1E38C8` X:`0x1E38C4` Y:`0x1E38C0` | 2x2 | (Bosch A2L: PhyMod_trq2qBas7_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 7"). [verified] |
-| PhyMod_trq2qBas8_MAP (2x2) [0x1E38DC] {copy order unconfirmed} | Bosch A2L (PhyMod) | `0x1E38DC` X:`0x1E38D8` Y:`0x1E38D4` | 2x2 | (Bosch A2L: PhyMod_trq2qBas8_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 8"). [verified] |
-| PhyMod_trq2qBas9_MAP (2x2) [0x1E38F0] {copy order unconfirmed} | Bosch A2L (PhyMod) | `0x1E38F0` X:`0x1E38EC` Y:`0x1E38E8` | 2x2 | (Bosch A2L: PhyMod_trq2qBas9_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 9"). [verified] |
+| PhyMod_trq2qBas7_MAP (2x2) [0x1E38C8] | Bosch A2L (PhyMod) | `0x1E38C8` X:`0x1E38C4` Y:`0x1E38C0` | 2x2 | (Bosch A2L: PhyMod_trq2qBas7_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 7"). [verified] |
+| PhyMod_trq2qBas8_MAP (2x2) [0x1E38DC] | Bosch A2L (PhyMod) | `0x1E38DC` X:`0x1E38D8` Y:`0x1E38D4` | 2x2 | (Bosch A2L: PhyMod_trq2qBas8_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 8"). [verified] |
+| PhyMod_trq2qBas9_MAP (2x2) [0x1E38F0] | Bosch A2L (PhyMod) | `0x1E38F0` X:`0x1E38EC` Y:`0x1E38E8` | 2x2 | (Bosch A2L: PhyMod_trq2qBas9_MAP, function PhyMod_GenCur; A2L text: "Motorbasiskennfeld 9"). [verified] |
 | Exhaust and Ambient Power Loss Map [PhyMod_pwrEGLos_MAP] (8x8) [0x1E3980] | Bosch A2L (PhyMod) | `0x1E3980` X:`0x1E3970` Y:`0x1E3960` | 8x8 | Map for determining thermal power losses to the exhaust system and engine surroundings. (Bosch A2L: PhyMod_pwrEGLos_MAP, function PhyMod_PwrEntryCalc; A2L text: "KF zum ermitteln der Verlustleistung in Abgas und Motorumgebung"). [verified] |
 | Overrun Fuel Cut-Off Torque Ramp Curve [PthSet_dtrqRmpDwn_CUR] (6x1) [0x1E3A16] | Bosch A2L (PthSet) | `0x1E3A16` X:`0x1E3A0A` | 6x1 | Torque ramp-down slope curve during overrun fuel cut-off with engaged driveline. (Bosch A2L: PthSet_dtrqRmpDwn_CUR, function PthSet_TrqCalc; A2L text: "Rampensteigung bei Schubabschaltung bei Kraftschluß"). [verified] |
 | Overrun Torque Ramp Start Delay Curve [PthSet_tiRmpStrt_CUR] (6x1) [0x1E3A32] | Bosch A2L (PthSet) | `0x1E3A32` X:`0x1E3A26` | 6x1 | Delay time curve after overrun detection with engaged driveline before starting the torque ramp. (Bosch A2L: PthSet_tiRmpStrt_CUR, function PthSet_TrqCalc; A2L text: "Wartezeit nach Schuberkennung bei Kraftschluß bis die Rampe startet"). [verified] |
@@ -1068,17 +1076,17 @@
 | Metering Unit Positive Large Signal Integral [Rail_MeUnCtlIKiPos_CUR] (13x1) [0x1E4FAC] | Rail pressure | `0x1E4FAC` X:`0x1E4F92` | 13x1 | Curve in module Rail_CtlLoopParaMeUn specifying the integral gain in mm^3/s^2/bar for positive large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlIKiPos_CUR, function Rail_CtlLoopParaMeUn; A2L text: "I-Verstärkung für positive Großsignale für die Druckregelung über Zumesseinheit"). [verified] |
 | Metering Unit Small Signal Integral Gain [Rail_MeUnCtlIKi_CUR] (13x1) [0x1E4FE2] | Rail pressure | `0x1E4FE2` X:`0x1E4FC8` | 13x1 | Curve in module Rail_CtlLoopParaMeUn specifying the integral gain in mm^3/s^2/bar for small signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlIKi_CUR, function Rail_CtlLoopParaMeUn; A2L text: "I-Verstärkung für Kleinsignale für die Druckregelung über Zumesseinheit"). [verified] |
 | Metering Unit High Pressure Test Proportional [Rail_MeUnCtlPKpHpTst_CUR] (13x1) [0x1E5018] | Rail pressure | `0x1E5018` X:`0x1E4FFE` | 13x1 | Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for metering unit rail pressure control during high-pressure testing as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpHpTst_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für Druckregelung über Zumesseinheit während HpTst"). [verified] |
-| Metering Unit Negative Large Signal Proportional [Rail_MeUnCtlPKpNeg_CUR] (13x1) [0x1E504E] {copy order unconfirmed} | Rail pressure | `0x1E504E` X:`0x1E5034` | 13x1 | Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for negative large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpNeg_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für negative Großsignale für die Druckregelung über Zumesseinheit"). [verified] |
-| Metering Unit Positive Large Signal Proportional [Rail_MeUnCtlPKpPos_CUR] (13x1) [0x1E5084] {copy order unconfirmed} | Rail pressure | `0x1E5084` X:`0x1E506A` | 13x1 | Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for positive large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpPos_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für positive Großsignale für die Druckregelung über Zumesseinheit"). [verified] |
+| Metering Unit Negative Large Signal Proportional [Rail_MeUnCtlPKpNeg_CUR] (13x1) [0x1E504E] | Rail pressure | `0x1E504E` X:`0x1E5034` | 13x1 | Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for negative large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpNeg_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für negative Großsignale für die Druckregelung über Zumesseinheit"). [verified] |
+| Metering Unit Positive Large Signal Proportional [Rail_MeUnCtlPKpPos_CUR] (13x1) [0x1E5084] | Rail pressure | `0x1E5084` X:`0x1E506A` | 13x1 | Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for positive large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpPos_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für positive Großsignale für die Druckregelung über Zumesseinheit"). [verified] |
 | Rail Metering Unit Small Signal P Gain [Rail_MeUnCtlPKp_CUR] (13x1) [0x1E50BA] | Rail pressure | `0x1E50BA` X:`0x1E50A0` | 13x1 | Proportional gain curve for small-signal rail pressure control via the fuel metering unit versus engine speed. (Bosch A2L: Rail_MeUnCtlPKp_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für Kleinsignale für die Druckregelung über Zumesseinheit"). [verified] |
 | Metering Unit Control DT1 Time Constant [Rail_tiMeUnCtlDT1_CUR] (2x1) [0x1E50E6] | Rail pressure | `0x1E50E6` X:`0x1E50E2` | 2x1 | Time constant curve of the DT1 derivative filter for metering unit rail pressure control. (Bosch A2L: Rail_tiMeUnCtlDT1_CUR, function Rail_CtlLoopParaMeUn; A2L text: "Zeitkonstante des DT1-Gliedes (Druckregelung über Zumesseinheit)"). [verified] |
 | Metering Unit Control PT1 Time Constant [Rail_tiMeUnCtlPT1_CUR] (8x1) [0x1E50FC] | Rail pressure | `0x1E50FC` X:`0x1E50EC` | 8x1 | Time constant curve of the PT1 low-pass filter for metering unit rail pressure control. (Bosch A2L: Rail_tiMeUnCtlPT1_CUR, function Rail_CtlLoopParaMeUn; A2L text: "Zeitkonstante des PT1-Filters (Druckregelung über Zumesseinheit)"). [verified] |
 | Rail_PCVCtlDKd_CUR (2x1) [0x1E5114] | Rail pressure | `0x1E5114` X:`0x1E5110` | 2x1 | (Bosch A2L: Rail_PCVCtlDKd_CUR, function Rail_CtlLoopParaPCV; A2L text: "D-Verstärkung der Druckregelung über Druckregelventil"). [verified] |
 | Rail_PCVCtlIKiNeg_CUR (13x1) [0x1E5134] {copy order unconfirmed} | Rail pressure | `0x1E5134` X:`0x1E511A` | 13x1 | (Bosch A2L: Rail_PCVCtlIKiNeg_CUR, function Rail_CtlLoopParaPCV; A2L text: "I-Verstärkung für negative Großsignale für die Druckregelung über Druckregelventil"). [verified] |
-| Rail Pressure Valve Pos Large Signal I Gain [Rail_PCVCtlIKiPos_CUR] (13x1) [0x1E516A] {copy order unconfirmed} | Rail pressure | `0x1E516A` X:`0x1E5150` | 13x1 | Integral gain curve for positive large-signal rail pressure control via the pressure control valve versus engine speed. (Bosch A2L: Rail_PCVCtlIKiPos_CUR, function Rail_CtlLoopParaPCV; A2L text: "I-Verstärkung für positive Großsignale für die Druckregelung über Druckregelventil"). [verified] |
+| Rail Pressure Valve Pos Large Signal I Gain [Rail_PCVCtlIKiPos_CUR] (13x1) [0x1E516A] | Rail pressure | `0x1E516A` X:`0x1E5150` | 13x1 | Integral gain curve for positive large-signal rail pressure control via the pressure control valve versus engine speed. (Bosch A2L: Rail_PCVCtlIKiPos_CUR, function Rail_CtlLoopParaPCV; A2L text: "I-Verstärkung für positive Großsignale für die Druckregelung über Druckregelventil"). [verified] |
 | Rail Pressure Valve Small Signal I Gain [Rail_PCVCtlIKi_CUR] (13x1) [0x1E51A0] | Rail pressure | `0x1E51A0` X:`0x1E5186` | 13x1 | Integral gain curve for small-signal rail pressure control via the pressure control valve versus engine speed. (Bosch A2L: Rail_PCVCtlIKi_CUR, function Rail_CtlLoopParaPCV; A2L text: "I-Verstärkung für Kleinsignale für die Druckregelung über Druckregelventil"). [verified] |
-| Rail_PCVCtlPKpNeg_CUR (13x1) [0x1E51D6] {copy order unconfirmed} | Rail pressure | `0x1E51D6` X:`0x1E51BC` | 13x1 | (Bosch A2L: Rail_PCVCtlPKpNeg_CUR, function Rail_CtlLoopParaPCV; A2L text: "P-Verstärkung für negative Großsignale für die Druckregelung über Druckregelventil"). [verified] |
-| Pressure Valve Positive Large Signal Proportional [Rail_PCVCtlPKpPos_CUR] (13x1) [0x1E520C] {copy order unconfirmed} | Rail pressure | `0x1E520C` X:`0x1E51F2` | 13x1 | Dimensionless curve in module Rail_CtlLoopParaPCV specifying the proportional gain (1/1) for positive large signals in pressure control valve rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_PCVCtlPKpPos_CUR, function Rail_CtlLoopParaPCV; A2L text: "P-Verstärkung für positive Großsignale für die Druckregelung über Druckregelventil"). [verified] |
+| Rail_PCVCtlPKpNeg_CUR (13x1) [0x1E51D6] | Rail pressure | `0x1E51D6` X:`0x1E51BC` | 13x1 | (Bosch A2L: Rail_PCVCtlPKpNeg_CUR, function Rail_CtlLoopParaPCV; A2L text: "P-Verstärkung für negative Großsignale für die Druckregelung über Druckregelventil"). [verified] |
+| Pressure Valve Positive Large Signal Proportional [Rail_PCVCtlPKpPos_CUR] (13x1) [0x1E520C] | Rail pressure | `0x1E520C` X:`0x1E51F2` | 13x1 | Dimensionless curve in module Rail_CtlLoopParaPCV specifying the proportional gain (1/1) for positive large signals in pressure control valve rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_PCVCtlPKpPos_CUR, function Rail_CtlLoopParaPCV; A2L text: "P-Verstärkung für positive Großsignale für die Druckregelung über Druckregelventil"). [verified] |
 | Pressure Valve Small Signal Proportional Gain [Rail_PCVCtlPKp_CUR] (13x1) [0x1E5242] | Rail pressure | `0x1E5242` X:`0x1E5228` | 13x1 | Dimensionless curve in module Rail_CtlLoopParaPCV specifying the proportional gain (1/1) for small signals in pressure control valve rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_PCVCtlPKp_CUR, function Rail_CtlLoopParaPCV; A2L text: "P-Verstärkung für Kleinsignale für die Druckregelung über Druckregelventil"). [verified] |
 | PCV Control DT1 Time Constant Curve [Rail_tiPCVCtlDT1_CUR] (2x1) [0x1E526E] | Rail pressure | `0x1E526E` X:`0x1E526A` | 2x1 | Time constant curve of the DT1 derivative element for pressure control valve rail pressure regulation. (Bosch A2L: Rail_tiPCVCtlDT1_CUR, function Rail_CtlLoopParaPCV; A2L text: "Zeitkonstante des DT1-Gliedes für die Druckregelung über Druckregelventil"). [verified] |
 | Regeneration Pressure Valve Mode Quantity Curve [Rail_qCPCtlTypeRgn_CUR] (8x1) [0x1E5298] | Rail pressure | `0x1E5298` X:`0x1E5288` | 8x1 | Characteristic curve in mg per stroke specifying the fuel injection quantity threshold to switch to pressure control valve mode during DPF regeneration as a function of engine speed. (Bosch A2L: Rail_qCPCtlTypeRgn_CUR, function Rail_CtlTypeSwt; A2L text: "Menge zur Umschaltung auf PCV Betrieb bei Regenaration"). [verified] |
@@ -1088,7 +1096,7 @@
 | Rail_tiBuildUpMaxHpTst_CA (4x1) [0x1E5300] | Rail pressure | `0x1E5300` | 4x1 | (Bosch A2L: Rail_tiBuildUpMaxHpTst_CA, function Rail_HiPresTst; A2L text: "Array von Maximaldauern für jede Druckaufbauphase"). [bracketed] |
 | Rail_tiDropMaxHpTst_CA (5x1) [0x1E5310] | Rail pressure | `0x1E5310` | 5x1 | (Bosch A2L: Rail_tiDropMaxHpTst_CA, function Rail_HiPresTst; A2L text: "Array von Maximaldauern für jede Druckabbauphase"). [bracketed] |
 | Rail_tiDropMinHpTst_CA (5x1) [0x1E5324] | Rail pressure | `0x1E5324` | 5x1 | (Bosch A2L: Rail_tiDropMinHpTst_CA, function Rail_HiPresTst; A2L text: "Array von Minimaldauern für jede Druckabbauphase"). [verified] |
-| Rail_pMeUnDvtFst_CUR (2x1) [0x1E541E] {copy order unconfirmed} | Rail pressure | `0x1E541E` X:`0x1E541A` | 2x1 | (Bosch A2L: Rail_pMeUnDvtFst_CUR, function Rail_MonMeUn; A2L text: "Maximal zulässige Regelabweichung für Raildrucküberwachung als Funktion der Drehzahl für schnelle Überwachung"). [verified] |
+| Rail_pMeUnDvtFst_CUR (2x1) [0x1E541E] | Rail pressure | `0x1E541E` X:`0x1E541A` | 2x1 | (Bosch A2L: Rail_pMeUnDvtFst_CUR, function Rail_MonMeUn; A2L text: "Maximal zulässige Regelabweichung für Raildrucküberwachung als Funktion der Drehzahl für schnelle Überwachung"). [verified] |
 | Metering Unit Max Rail Deviation Limit [Rail_pMeUnDvtMax_CUR] (4x1) [0x1E542C] {copy order unconfirmed} | Rail pressure | `0x1E542C` X:`0x1E5424` | 4x1 | Maximum permissible control deviation curve for rail pressure monitoring by engine speed. (Bosch A2L: Rail_pMeUnDvtMax_CUR, function Rail_MonMeUn; A2L text: "Maximal zulässige Regelabweichung für Raildrucküberwachung als Funktion der Drehzahl"). [verified] |
 | Metering Unit Min Rail Deviation Stage 2 [Rail_pMeUnDvtMin2_CUR] (2x1) [0x1E543A] | Rail pressure | `0x1E543A` X:`0x1E5436` | 2x1 | Minimum permissible control deviation curve for stage 2 rail pressure monitoring by engine speed. (Bosch A2L: Rail_pMeUnDvtMin2_CUR, function Rail_MonMeUn; A2L text: "Minimal zulässige Regelabweichung für Raildrucküberwachung als Funktion der Drehzahl für die zweite Überwachungsstufe"). [verified] |
 | Metering Unit Min Rail Deviation Limit [Rail_pMeUnDvtMin_CUR] (4x1) [0x1E5448] {copy order unconfirmed} | Rail pressure | `0x1E5448` X:`0x1E5440` | 4x1 | Minimum permissible control deviation curve for rail pressure monitoring by engine speed. (Bosch A2L: Rail_pMeUnDvtMin_CUR, function Rail_MonMeUn; A2L text: "Minimal zulässige Regelabweichung für Raildrucküberwachung als Funktion der Drehzahl"). [verified] |
@@ -1153,6 +1161,7 @@
 | SCRAd_mNH3LdAdap_MAP (2x2) [0x1E981C] | SCR / AdBlue | `0x1E981C` X:`0x1E9818` Y:`0x1E9814` | 2x2 | (Bosch A2L: SCRAd_mNH3LdAdap_MAP, function SCRAd_SlipDet; A2L text: "Füllstandskorrekturkennfeld"). [verified] |
 | SCRAd_rDeltaNOxPosMax_CUR (2x1) [0x1E9860] | SCR / AdBlue | `0x1E9860` X:`0x1E985C` | 2x1 | (Bosch A2L: SCRAd_rDeltaNOxPosMax_CUR, function SCRAd_Plaus; A2L text: "Plausibilisierungsgrenze für den NOx-Signalsprung"). [bracketed] |
 | Rail_rZFCInitUp_CUR (2x1) [0x1E986A] | Rail pressure | `0x1E986A` X:`0x1E9866` | 2x1 | (Bosch A2L: Rail_rZFCInitUp_CUR, function Rail_ZFCLib; A2L text: "Faktor für anfänglichen Raildrucksollwert des PT1 Filters (aufwärts)"). [verified] |
+| SCR Condition Counter Increment Curve 1 [SCRChk_ctCondUp1_CUR] (8x1) [0x1E9E9E] {copy order unconfirmed} | SCR / AdBlue | `0x1E9E9E` X:`0x1E9E8E` | 8x1 | Increment value curve for the SCR monitoring condition counter in temperature range 1. (Bosch A2L: SCRChk_ctCondUp1_CUR, function SCRChk_NOxEff; A2L text: "Erhöhungswert für den Bedingungszähler im Temperaturbereich 1"). [sibling-matched] |
 | Rail pressure governor / VCV map #1 (2x2) [0x1E9F44] | Legacy Maps (Non-A2L, Verify) | `0x1E9F44` X:`0x1E9F3C` Y:`0x1E9F40` | 2x2 | Metering unit / rail governor control table #1. [Non-A2L legacy entry; verify against stock read before editing.] |
 | Rail pressure governor / VCV map #2 (2x2) [0x1E9F78] | Legacy Maps (Non-A2L, Verify) | `0x1E9F78` X:`0x1E9F70` Y:`0x1E9F74` | 2x2 | Metering unit / rail governor control table #2. [Non-A2L legacy entry; verify against stock read before editing.] |
 | SCRChk_etaThresTemp1_CUR (8x1) [0x1EA022] {copy order unconfirmed} | SCR / AdBlue | `0x1EA022` X:`0x1EA012` | 8x1 | (Bosch A2L: SCRChk_etaThresTemp1_CUR, function SCRChk_NOxEff; A2L text: "Temperaturabhängiger Faktor für Wirkungsgradschwellenberechnung im Temperaturbereich 1"). [verified] |
@@ -1184,6 +1193,8 @@
 | Base Starting Torque Map [StSys_trqStrtBas_MAP] (10x8) [0x1EF5A8] | Bosch A2L (StSys) | `0x1EF5A8` X:`0x1EF594` Y:`0x1EF584` | 10x8 | Base requested engine torque map during cranking and engine start. (Bosch A2L: StSys_trqStrtBas_MAP, function StSys_StrtBas; A2L text: "Basismoment fuer den Start"). [verified] |
 | Auto Start-Stop Tip-Start Max Speed [StSys_nStrtTipMaxMSA_MAP] (8x8) [0x1EF690] | Bosch A2L (StSys) | `0x1EF690` X:`0x1EF680` Y:`0x1EF670` | 8x8 | Maximum engine speed threshold map for automatic start-stop tip-start cranking. (Bosch A2L: StSys_nStrtTipMaxMSA_MAP, function StSys_StrtTip; A2L text: ""). [verified] |
 | Tip-Start Maximum Engine Speed Map [StSys_nStrtTipMax_MAP] (8x8) [0x1EF734] | Bosch A2L (StSys) | `0x1EF734` X:`0x1EF724` Y:`0x1EF714` | 8x8 | Maximum engine speed threshold map for tip-start cranking by engine temperature and ambient pressure. (Bosch A2L: StSys_nStrtTipMax_MAP, function StSys_StrtTip; A2L text: ""). [verified] |
+| TAA_nAdapMid_CA (3x1) [0x1EF83E] | Bosch A2L (TAA) | `0x1EF83E` | 3x1 | (Bosch A2L: TAA_nAdapMid_CA, function TAA_Adap; A2L text: "Mittendrehzahlen der Lernbereiche für Inkrementwinkel-Lernverfahren"). [sibling-matched] |
+| TAA_nAdapRng_CA (3x1) [0x1EF844] | Bosch A2L (TAA) | `0x1EF844` | 3x1 | (Bosch A2L: TAA_nAdapRng_CA, function TAA_Adap; A2L text: "Breite der Lernbereiche für Inkrementwinkel-Lernverfahren"). [sibling-matched] |
 | TAA_phiDiffMaxFst_CA (3x1) [0x1EF84E] {copy order unconfirmed} | Bosch A2L (TAA) | `0x1EF84E` | 3x1 | (Bosch A2L: TAA_phiDiffMaxFst_CA, function TAA_Adap; A2L text: "Schwellwerte für Einschwingzustand der Drehzahlbereiche bei schnellem Lernen"). [gap-aligned] |
 | TAA_phiDiffMax_CA (3x1) [0x1EF854] {copy order unconfirmed} | Bosch A2L (TAA) | `0x1EF854` | 3x1 | (Bosch A2L: TAA_phiDiffMax_CA, function TAA_Adap; A2L text: "Schwellwerte für Einschwingzustand der Drehzahlbereiche im Inkrementwinkel-Lernverfahren"). [gap-aligned] |
 | TAA_numActv_CA (8x1) [0x1EF86C] | Bosch A2L (TAA) | `0x1EF86C` | 8x1 | (Bosch A2L: TAA_numActv_CA, function TAA_Ctl; A2L text: "Anzahl auszuwertender Inkremente je Rechenraster im Inkrementwinkel-Lernverfahren"). [verified] |
@@ -1217,12 +1228,12 @@
 | Tra_swtTypeSlct_CA (8x1) [0x1F098C] {copy order unconfirmed} | Gearbox torque limiter | `0x1F098C` | 8x1 | (Bosch A2L: Tra_swtTypeSlct_CA, function Tra_GearInfo; A2L text: "Kennfeld für Getriebetyp über CAN oder individuelle Erkennung"). [verified] |
 | Transmission Protection Upper Limit Factor Curve [Tra_facLimUp_CUR] (8x1) [0x1F09D6] | Gearbox torque limiter | `0x1F09D6` X:`0x1F09C6` | 8x1 | Upper torque limit weighting factor curve for transmission protection by vehicle speed. (Bosch A2L: Tra_facLimUp_CUR, function Tra_Prt; A2L text: ""). [verified] |
 | Transmission Fault Maximum Torque Curve [Tra_trqMaxErr_CUR] (4x1) [0x1F09F6] | Gearbox torque limiter | `0x1F09F6` X:`0x1F09EE` | 4x1 | Characteristic curve in Nm limiting the maximum permissible transmission torque during a fault condition as a function of engine speed. (Bosch A2L: Tra_trqMaxErr_CUR, function Tra_Prt; A2L text: ""). [verified] |
-| First Gear Maximum Torque Limit Curve [Tra_trqMaxGear1_CUR] (8x1) [0x1F0A28] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0A28` X:`0x1F0A18` | 8x1 | Maximum permissible engine torque curve as a function of engine speed in first gear. (Bosch A2L: Tra_trqMaxGear1_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 1"). [verified] |
-| Second Gear Maximum Torque Curve [Tra_trqMaxGear2_CUR] (8x1) [0x1F0A4A] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0A4A` X:`0x1F0A3A` | 8x1 | Characteristic curve in Nm limiting the maximum permissible torque in second gear as a function of engine speed for transmission protection. (Bosch A2L: Tra_trqMaxGear2_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 2"). [verified] |
-| Tra_trqMaxGear3_CUR (8x1) [0x1F0A6C] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0A6C` X:`0x1F0A5C` | 8x1 | (Bosch A2L: Tra_trqMaxGear3_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 3"). [verified] |
-| Tra_trqMaxGear4_CUR (8x1) [0x1F0A8E] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0A8E` X:`0x1F0A7E` | 8x1 | (Bosch A2L: Tra_trqMaxGear4_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 4"). [verified] |
-| Fifth Gear Maximum Torque Curve [Tra_trqMaxGear5_CUR] (8x1) [0x1F0AB0] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0AB0` X:`0x1F0AA0` | 8x1 | Characteristic curve in Nm limiting the maximum permissible torque in fifth gear as a function of engine speed for transmission protection. (Bosch A2L: Tra_trqMaxGear5_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 5"). [verified] |
-| Sixth Gear Maximum Torque Curve [Tra_trqMaxGear6_CUR] (8x1) [0x1F0AD2] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0AD2` X:`0x1F0AC2` | 8x1 | Characteristic curve in Nm limiting the maximum permissible torque in sixth gear as a function of engine speed for transmission protection. (Bosch A2L: Tra_trqMaxGear6_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 6"). [verified] |
+| First Gear Maximum Torque Limit Curve [Tra_trqMaxGear1_CUR] (8x1) [0x1F0A28] | Gearbox torque limiter | `0x1F0A28` X:`0x1F0A18` | 8x1 | Maximum permissible engine torque curve as a function of engine speed in first gear. (Bosch A2L: Tra_trqMaxGear1_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 1"). [verified] |
+| Second Gear Maximum Torque Curve [Tra_trqMaxGear2_CUR] (8x1) [0x1F0A4A] | Gearbox torque limiter | `0x1F0A4A` X:`0x1F0A3A` | 8x1 | Characteristic curve in Nm limiting the maximum permissible torque in second gear as a function of engine speed for transmission protection. (Bosch A2L: Tra_trqMaxGear2_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 2"). [verified] |
+| Tra_trqMaxGear3_CUR (8x1) [0x1F0A6C] | Gearbox torque limiter | `0x1F0A6C` X:`0x1F0A5C` | 8x1 | (Bosch A2L: Tra_trqMaxGear3_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 3"). [verified] |
+| Tra_trqMaxGear4_CUR (8x1) [0x1F0A8E] | Gearbox torque limiter | `0x1F0A8E` X:`0x1F0A7E` | 8x1 | (Bosch A2L: Tra_trqMaxGear4_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 4"). [verified] |
+| Fifth Gear Maximum Torque Curve [Tra_trqMaxGear5_CUR] (8x1) [0x1F0AB0] | Gearbox torque limiter | `0x1F0AB0` X:`0x1F0AA0` | 8x1 | Characteristic curve in Nm limiting the maximum permissible torque in fifth gear as a function of engine speed for transmission protection. (Bosch A2L: Tra_trqMaxGear5_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 5"). [verified] |
+| Sixth Gear Maximum Torque Curve [Tra_trqMaxGear6_CUR] (8x1) [0x1F0AD2] | Gearbox torque limiter | `0x1F0AD2` X:`0x1F0AC2` | 8x1 | Characteristic curve in Nm limiting the maximum permissible torque in sixth gear as a function of engine speed for transmission protection. (Bosch A2L: Tra_trqMaxGear6_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang 6"). [verified] |
 | Reverse Gear Maximum Torque Curve [Tra_trqMaxGearR_CUR] (8x1) [0x1F0AF4] | Gearbox torque limiter | `0x1F0AF4` X:`0x1F0AE4` | 8x1 | Characteristic curve in Nm limiting the maximum permissible torque in reverse gear as a function of engine speed for transmission protection. (Bosch A2L: Tra_trqMaxGearR_CUR, function Tra_Prt; A2L text: "Kennlinie (n/trq) Gang R"). [verified] |
 | Tra_nMinBrk_MAP (8x4) [0x1F0CFE] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0CFE` X:`0x1F0CEE` Y:`0x1F0CE6` | 8x4 | (Bosch A2L: Tra_nMinBrk_MAP, function Tra_RtnIntfc; A2L text: ""). [verified] |
 | Minimum Transmission Turbine Speed Map [Tra_nMin_MAP] (8x4) [0x1F0D5C] {copy order unconfirmed} | Gearbox torque limiter | `0x1F0D5C` X:`0x1F0D4C` Y:`0x1F0D44` | 8x4 | Minimum permissible speed map by gearbox turbine speed and engaged gear number. (Bosch A2L: Tra_nMin_MAP, function Tra_RtnIntfc; A2L text: ""). [verified] |
@@ -1278,6 +1289,7 @@
 | Intake Air Wall Temperature Delta Map [KF_TAIR_MHFM] (5x5) [0x1F3DD6] | Bosch A2L (KF) | `0x1F3DD6` X:`0x1F3DCC` Y:`0x1F3DC2` | 5x5 | Temperature difference between intake manifold wall and intake air as a function of air mass flow. (Bosch A2L: KF_TAIR_MHFM, function brwt; A2L text: "KF deltaT - TWand-Tans - Ml"). [verified] |
 | KF_TWPST_MAP (16x16) [0x1F3E4A] | Bosch A2L (KF) | `0x1F3E4A` X:`0x1F3E2A` Y:`0x1F3E0A` | 16x16 | (Bosch A2L: KF_TWPST_MAP, function brwt; A2L text: "KF TWand - Nkw - Me von Prüfstand"). [verified] |
 | KL_COOLING (6x1) [0x1F4058] | Bosch A2L (KL) | `0x1F4058` X:`0x1F404C` | 6x1 | (Bosch A2L: KL_COOLING, function brwt; A2L text: "KL Abkuehlverhalten"). [verified] |
+| Electric Load Relief Priority Curve One [KL_VLPRIO41] (4x1) [0x1F4410] | Bosch A2L (KL) | `0x1F4410` X:`0x1F4408` | 4x1 | Dimensionless curve in module elmotentl defining electrical load relief priority stage 41 as a function of engine coolant temperature (Tmot). (Bosch A2L: KL_VLPRIO41, function elmotentl; A2L text: ""). [sibling-matched] |
 | KL_TEMP_FAK (4x1) [0x1F4422] | Bosch A2L (KL) | `0x1F4422` X:`0x1F441A` | 4x1 | (Bosch A2L: KL_TEMP_FAK, function cbsoz; A2L text: "Temperaturanpassung"). [verified] |
 | KL_WKRM_FAK (4x1) [0x1F4434] | Bosch A2L (KL) | `0x1F4434` X:`0x1F442C` | 4x1 | (Bosch A2L: KL_WKRM_FAK, function cbsoz; A2L text: "zylinderindividueller Zündwinkelspätverstellungsfaktor"). [verified] |
 | Alternator Torque Model Base Map One [KF_MU1T1_1] (10x10) [0x1F511A] {copy order unconfirmed} | Bosch A2L (KF) | `0x1F511A` X:`0x1F5106` Y:`0x1F50F2` | 10x10 | First operating point map of the alternator torque model based on excitation current and alternator speed. (Bosch A2L: KF_MU1T1_1, function imdgen; A2L text: "Kennfeld Generatormomentenmodell"). [verified] |
@@ -1301,6 +1313,7 @@
 | KL_NDRTKST (6x1) [0x1F5B48] | Bosch A2L (KL) | `0x1F5B48` X:`0x1F5B3C` | 6x1 | (Bosch A2L: KL_NDRTKST, function ndrm; A2L text: "Kennlinie zur Berücksichtigung der Kraftstofftemperatur für Sollwertberechnung des Drucks im Nierderdruckkreislauf"). [verified] |
 | Low Pressure Fuel Lateral Acceleration Curve [KL_NDR_A_ABS] (8x1) [0x1F5B8A] | Bosch A2L (KL) | `0x1F5B8A` X:`0x1F5B7A` | 8x1 | Correction curve accounting for absolute lateral acceleration in the low pressure fuel circuit setpoint calculation. (Bosch A2L: KL_NDR_A_ABS, function ndrm; A2L text: "Kennlinie zur Berücksichtigung der abs. Querbeschleunigung für Sollwertberechnung des Drucks im Nierderdruckkreislauf"). [verified] |
 | KF_OZZEIT (4x6) [0x1F5CF4] | Bosch A2L (KF) | `0x1F5CF4` X:`0x1F5CEC` Y:`0x1F5CE0` | 4x6 | (Bosch A2L: KF_OZZEIT, function oznivdl; A2L text: "Zusammenführüng Abstellzeit und Startzeit"). [verified] |
+| KL_OZDREHKORI (10x1) [0x1F5D3A] | Bosch A2L (KL) | `0x1F5D3A` X:`0x1F5D26` | 10x1 | (Bosch A2L: KL_OZDREHKORI, function oznivdl; A2L text: "Drehzahlkorrektur wärend der Orientierung"). [sibling-matched] |
 | KL_OZTEMPKL (2x1) [0x1F5E2C] | Bosch A2L (KL) | `0x1F5E2C` X:`0x1F5E28` | 2x1 | (Bosch A2L: KL_OZTEMPKL, function ozgg; A2L text: "Für die Öltemperatur-Berechnung QLT"). [verified] |
 | KL_OZKRZMW2 (4x1) [0x1F6032] | Bosch A2L (KL) | `0x1F6032` X:`0x1F602A` | 4x1 | (Bosch A2L: KL_OZKRZMW2, function oznivdl; A2L text: "Anzahl 10er Pakete für Steigungsberechnung in Abhängigkeit von der gefahrenen Strecke"). [verified] |
 | KL_OZLBNIV (8x1) [0x1F6078] {copy order unconfirmed} | Bosch A2L (KL) | `0x1F6078` X:`0x1F6070` | 8x1 | (Bosch A2L: KL_OZLBNIV, function oznivdl; A2L text: "Korrektur der Längbeschleunigungseffekte beim 10er Paket QLT"). [verified] |
@@ -1361,9 +1374,10 @@
 | Upper Gear Smoke Lambda Limit Mode 2 [SmkLim_rLamSmkUpperGbxEOM2_MAP] (16x15) [0x1F9D66] | Smoke limitation | `0x1F9D66` X:`0x1F9D46` Y:`0x1F9D28` | 16x15 | Minimum lambda smoke limitation map for upper transmission gears in engine operating mode 2. (Bosch A2L: SmkLim_rLamSmkUpperGbxEOM2_MAP, function smklim_injmasslim; A2L text: ""). [verified] |
 | Upper Gear Smoke Lambda Limit Map [SmkLim_rLamSmkUpperGbx_MAP] (16x16) [0x1F9FAC] | Smoke limitation | `0x1F9FAC` X:`0x1F9F8C` Y:`0x1F9F6C` | 16x16 | Minimum lambda smoke limitation map applied in upper transmission gears by engine speed and air mass. (Bosch A2L: SmkLim_rLamSmkUpperGbx_MAP, function smklim_injmasslim; A2L text: ""). [verified] |
 | SmkLim_rLamSmk_MAP (16x16) [0x1FA1F0] | Smoke limitation | `0x1FA1F0` X:`0x1FA1D0` Y:`0x1FA1B0` | 16x16 | (Bosch A2L: SmkLim_rLamSmk_MAP, function smklim_injmasslim; A2L text: "Kennfeld zur Ermittlung des Lambda-Werts der Rauchbegrenzung"). [verified] |
+| MoFTEng_tiMinTempIni_CUR (2x1) [0x1FA873] | Torque monitoring | `0x1FA873` X:`0x1FA871` | 2x1 | (Bosch A2L: MoFTEng_tiMinTempIni_CUR, function MoFTEng_Co; A2L text: "Initialisierung für Motorlaufzeit aus der Motortemperatur in der Funktionsüberwachung"). [sibling-matched] |
 | Fault Maximum Rail Pressure Setpoint Map [Rail_pSetPointMaxDef_MAP] (5x6) [0x1FA95A] | Rail pressure | `0x1FA95A` X:`0x1FA950` Y:`0x1FA944` | 5x6 | Maximum permissible rail pressure setpoint map during fault conditions by engine speed and fuel temperature. (Bosch A2L: Rail_pSetPointMaxDef_MAP, function Rail_SetPointAddCor; A2L text: "Maximaler Raildrucksollwert im Fehlerfall"). [verified] |
 
-## Complete Scalar Constants List (4285 Constants)
+## Complete Scalar Constants List (4363 Constants)
 
 | Constant Name | Location | Size | Description |
 | :--- | :--- | :--- | :--- |
@@ -1531,6 +1545,7 @@
 | ACCtl_stTrailerErr_C [0x1917D3] | `0x1917D3` | 8-bit | (Bosch A2L: ACCtl_stTrailerErr_C, function ACCtl_Demand; A2L text: "Default-Wert bei Ausfall des Anhängers"). [verified] |
 | ACCtl_tiDebIdlSpd_C [0x1917D4] | `0x1917D4` | 32-bit | (Bosch A2L: ACCtl_tiDebIdlSpd_C, function ACCtl_Demand; A2L text: ""). [verified] |
 | AFS_facSwtOnCor_C [0x191858] | `0x191858` | 16-bit | (Bosch A2L: AFS_facSwtOnCor_C, function AFS_VD; A2L text: "Einschaltenskorrekturfaktor"). [verified] |
+| AFS_HiTempDeb.tiHiLo_C [0x19185A] | `0x19185A` | 16-bit | (Bosch A2L: AFS_HiTempDeb.tiHiLo_C, function AFS_VD; A2L text: "Entprellstruktur für Temperatur-High-Bedingung/"). [verified] |
 | AFS_dqLdAdjThresHi_C [0x192636] | `0x192636` | 16-bit | (Bosch A2L: AFS_dqLdAdjThresHi_C, function AFS_VDDrftComp; A2L text: "Maximaler Mengengradient für Freigabe der Driftkompensation im Last-Bereich"). [verified] |
 | AFS_drWtPenDetThresHi_C [0x192638] | `0x192638` | 16-bit | (Bosch A2L: AFS_drWtPenDetThresHi_C, function AFS_VDDrftComp; A2L text: "Oberer Faktorenschwellwert für Wassereintragserkennung"). [bracketed] |
 | AFS_facHiThresIdlAdjVal_C [0x192656] | `0x192656` | 16-bit | (Bosch A2L: AFS_facHiThresIdlAdjVal_C, function AFS_VDDrftComp; A2L text: "Maximale Driftgrenze für den Korrekturfaktor im Leerlauf"). [verified] |
@@ -1545,6 +1560,11 @@
 | AFS_tEnvAdjRlsThresLo_C [0x1926B4] | `0x1926B4` | 16-bit | (Bosch A2L: AFS_tEnvAdjRlsThresLo_C, function AFS_VDDrftComp; A2L text: "Untere Umgebungstemperaturschwelle zur Erfüllung der Umgebungsbedingung"). [bracketed] |
 | AFS_tiAdjRlsDel_C [0x1926B6] | `0x1926B6` | 16-bit | (Bosch A2L: AFS_tiAdjRlsDel_C, function AFS_VDDrftComp; A2L text: "Zeitverzögerung nach Stellereingriff bis zur Freigabe der Driftkompensation im Leerlauf- und Lastbereich"). [verified] |
 | Airflow Mass PT1 Filter Time Constant [AFS_tiAirMsPT1_C] [0x1926B8] | `0x1926B8` | 32-bit | Scalar constant in ms for airflow drift compensation in AFS_VDDrftComp, documented in the A2L description as the lower boost pressure threshold for enabling load-range drift compensation. (Bosch A2L: AFS_tiAirMsPT1_C, function AFS_VDDrftComp; A2L text: "Untere Ladedruckschwelle für Freigabe der Driftkompensation im Lastbereich"). [verified] |
+| AFS_tiBstPresPT1_C [0x1926C0] | `0x1926C0` | 32-bit | (Bosch A2L: AFS_tiBstPresPT1_C, function AFS_VDDrftComp; A2L text: "Zeitkonstante für Filterung des Ladedruckgradienten"). [sibling-matched] |
+| AFS_tiCorFacPT1_C [0x1926C4] | `0x1926C4` | 32-bit | (Bosch A2L: AFS_tiCorFacPT1_C, function AFS_VDDrftComp; A2L text: "Zeitkonstante für Filterung des Korrekturfaktors im Driftkompensationsmodus"). [sibling-matched] |
+| AFS_tiIdlAdjRlsDeb.tiLoHi_C [0x1926CA] | `0x1926CA` | 16-bit | (Bosch A2L: AFS_tiIdlAdjRlsDeb.tiLoHi_C, function AFS_VDDrftComp; A2L text: "Entprellzeitparameter zur Freigabe der Bedingung für Leerlaufwertabgleichsberechnung/"). [sibling-matched] |
+| AFS_tiLdAdjRlsDeb.tiHiLo_C [0x1926CC] | `0x1926CC` | 16-bit | (Bosch A2L: AFS_tiLdAdjRlsDeb.tiHiLo_C, function AFS_VDDrftComp; A2L text: "Entprellzeitparameter zur Freigabe der Bedingung für Lastwertabgleichsberechnung/"). [sibling-matched] |
+| AFS_tiLdAdjRlsDeb.tiLoHi_C [0x1926CE] | `0x1926CE` | 16-bit | (Bosch A2L: AFS_tiLdAdjRlsDeb.tiLoHi_C, function AFS_VDDrftComp; A2L text: "Entprellzeitparameter zur Freigabe der Bedingung für Lastwertabgleichsberechnung/"). [sibling-matched] |
 | Air_IWinAFSt.WinPos_C [0x1926D4] | `0x1926D4` | 32-bit | (Bosch A2L: Air_IWinAFSt.WinPos_C, function AFSt_VDTempEst; A2L text: "/"). [verified] |
 | Air_mAFSFrshMax_C [0x192792] | `0x192792` | 16-bit | (Bosch A2L: Air_mAFSFrshMax_C, function AFSt_VDTempEst; A2L text: ""). [verified] |
 | Air_mAFSFrshMin_C [0x192794] | `0x192794` | 16-bit | (Bosch A2L: Air_mAFSFrshMin_C, function AFSt_VDTempEst; A2L text: ""). [verified] |
@@ -2026,7 +2046,6 @@
 | DStgy_swtRdcAgAcmEna_C [0x19C92D] | `0x19C92D` | 8-bit | (Bosch A2L: DStgy_swtRdcAgAcmEna_C, function DStgy_QntIfc; A2L text: "Auswahlschalter, ob die augenblickliche Dosiermenge in g oder mg/s verwendet werden soll."). Values: 0=[mg/s]; 1=[g]. [verified] |
 | AirCtl_swtTrqInrGov_C [0x19C92E] | `0x19C92E` | 8-bit | (Bosch A2L: AirCtl_swtTrqInrGov_C, function AirCtl_Co; A2L text: ""). [verified] |
 | WaHtEl_tiRecDeb_C [0x19C930] | `0x19C930` | 16-bit | (Bosch A2L: WaHtEl_tiRecDeb_C, function AddHtr_DD; A2L text: ""). [verified] |
-| EGRVlv_PwmOut.swtPsInv_C [0x19C943] | `0x19C943` | 8-bit | (Bosch A2L: EGRVlv_PwmOut.swtPsInv_C, function EGRVlv_DD; A2L text: "Devlib-Diagnose Parameterstruktur./"). [verified] |
 | AirCtl_rEGRPreCtlMax_C [0x19CAE0] | `0x19CAE0` | 16-bit | (Bosch A2L: AirCtl_rEGRPreCtlMax_C, function AirCtl_CtlValCalc; A2L text: ""). [verified] |
 | AirCtl_rEGRPreCtlMin_C [0x19CAE2] | `0x19CAE2` | 16-bit | (Bosch A2L: AirCtl_rEGRPreCtlMin_C, function AirCtl_CtlValCalc; A2L text: ""). [bracketed] |
 | AirCtl_stEGRPreCtlCoEOMMsk_C [0x19CAE4] | `0x19CAE4` | 32-bit | (Bosch A2L: AirCtl_stEGRPreCtlCoEOMMsk_C, function AirCtl_CtlValCalc; A2L text: ""). [verified] |
@@ -2098,6 +2117,7 @@
 | Brk_MnDeb.tiLoHi_C [0x1AB378] | `0x1AB378` | 16-bit | (Bosch A2L: Brk_MnDeb.tiLoHi_C, function Brk_DD; A2L text: "This is LONG-NAME/"). [verified] |
 | Brk_RedDeb.tiHiLo_C [0x1AB37A] | `0x1AB37A` | 16-bit | (Bosch A2L: Brk_RedDeb.tiHiLo_C, function Brk_DD; A2L text: "This is LONG-NAME/"). [verified] |
 | Brk_RedDeb.tiLoHi_C [0x1AB37C] | `0x1AB37C` | 16-bit | (Bosch A2L: Brk_RedDeb.tiLoHi_C, function Brk_DD; A2L text: "This is LONG-NAME/"). [verified] |
+| AirCtl_qLPOvrRun_C [0x1AB384] | `0x1AB384` | 16-bit | (Bosch A2L: AirCtl_qLPOvrRun_C, function AirCtl_MonLP; A2L text: ""). [sibling-matched] |
 | AirCtl_tAirWrmLoLP_C [0x1AB3E6] | `0x1AB3E6` | 16-bit | (Bosch A2L: AirCtl_tAirWrmLoLP_C, function AirCtl_MonLP; A2L text: ""). [verified] |
 | AirCtl_rBrkXHigh_C [0x1AB458] | `0x1AB458` | 16-bit | (Bosch A2L: AirCtl_rBrkXHigh_C, function AirCtl_Mon; A2L text: ""). [verified] |
 | AirCtl_rBrkXLow_C [0x1AB45A] | `0x1AB45A` | 16-bit | (Bosch A2L: AirCtl_rBrkXLow_C, function AirCtl_Mon; A2L text: ""). [verified] |
@@ -2223,6 +2243,7 @@
 | CrCtl_stDeclPsv_C [0x1AC784] | `0x1AC784` | 16-bit | (Bosch A2L: CrCtl_stDeclPsv_C, function CrCtl_StTrans; A2L text: "Zustandsübergangsmaske für steigende Flanke an Bedienteilstatus "Minus""). [verified] |
 | CrCtl_stResPsv_C [0x1AC786] | `0x1AC786` | 16-bit | (Bosch A2L: CrCtl_stResPsv_C, function CrCtl_StTrans; A2L text: "Zustandsübergangsmaske für steigende Flanke an Bedienteilstatus "Wiederaufnahme""). [verified] |
 | CrCtl_stSetPsv_C [0x1AC788] | `0x1AC788` | 16-bit | (Bosch A2L: CrCtl_stSetPsv_C, function CrCtl_StTrans; A2L text: "Zustandsübergangsmaske für steigende Flanke an Bedienteilstatus "Setzen""). [verified] |
+| Com_swtMileageRange_A_C [0x1AC968] | `0x1AC968` | 8-bit | (Bosch A2L: Com_swtMileageRange_A_C, function DsplECU_a; A2L text: ""). [sibling-matched] |
 | Conv_TrqResvDebP.tiLoHi_C [0x1AC99E] | `0x1AC99E` | 16-bit | (Bosch A2L: Conv_TrqResvDebP.tiLoHi_C, function Conv_LdCalc; A2L text: "Timer für CAN-Zulässigkeit/"). [verified] |
 | Conv_trqResvLoLim_C [0x1AC9A0] | `0x1AC9A0` | 16-bit | (Bosch A2L: Conv_trqResvLoLim_C, function Conv_LdCalc; A2L text: "minimaler Wert der Momentenreserve"). [verified] |
 | EGRVlvLP_stPwrStgDiaDis_C [0x1AC9A4] | `0x1AC9A4` | 8-bit | (Bosch A2L: EGRVlvLP_stPwrStgDiaDis_C, function EGRVlv_DD; A2L text: "Maske zur Auswahl der Sperrbedingungen von Endstufediagnose"). [verified] |
@@ -2246,6 +2267,7 @@
 | DStgy_swtAdapEna_C [0x1ACA78] | `0x1ACA78` | 8-bit | (Bosch A2L: DStgy_swtAdapEna_C, function DStgy_Mon; A2L text: "Schalter für die NH3 Füllstandsadaption"). [verified] |
 | DStgy_swtMetEna_C [0x1ACA79] | `0x1ACA79` | 8-bit | (Bosch A2L: DStgy_swtMetEna_C, function DStgy_Mon; A2L text: "Schalter für die Aktivierung/Deaktivierung der Dosierstrategie"). [bracketed] |
 | DStgy_tAvrgHi_C [0x1ACA7A] | `0x1ACA7A` | 16-bit | (Bosch A2L: DStgy_tAvrgHi_C, function DStgy_Mon; A2L text: "Obere Temperaturschwelle für die Hysterese"). [verified] |
+| CrCtl_vDesMinMph_C [0x1ACA90] | `0x1ACA90` | 16-bit | (Bosch A2L: CrCtl_vDesMinMph_C, function CrCtl_ShOff; A2L text: "Minimal erlaubte FGR-Wunschgeschwindigkeit bei Anzeige in Mph"). [sibling-matched] |
 | EGRClg_tiCldStrt_C [0x1ACA92] | `0x1ACA92` | 16-bit | (Bosch A2L: EGRClg_tiCldStrt_C, function EGRClg_CtlValCalc; A2L text: "Zeit für die Aktivierung des ARF-Kühler-Bypasses bei Kaltstart"). [verified] |
 | EGRClg_numAirTempCtlVal_C [0x1ACAFC] | `0x1ACAFC` | 8-bit | (Bosch A2L: EGRClg_numAirTempCtlVal_C, function EGRClg_CtlValCalc; A2L text: "Parameter zur Auswahl der virtuellen Lufttemperatur aus dem AirSys-Temperaturfeld."). Values: 0=Air_tCACDs; 1=Air_tAFS; 2=EnvT_t; 3=Air_tAFSCorr. [verified] |
 | EGRClg_numEngTempCtlVal_C [0x1ACAFD] | `0x1ACAFD` | 8-bit | (Bosch A2L: EGRClg_numEngTempCtlVal_C, function EGRClg_CtlValCalc; A2L text: "Index zur Auswahl der Motortemperatur für die Ansteuerung des ARF-Kühler-Bypass-Ventils"). Values: 0=Coolant_Temperature; 1=Oil_Temperature; 2=EngDa_tEng; 3=Chamberwall_Temperature. [verified] |
@@ -2270,6 +2292,13 @@
 | DiaDem_SetHiRmp.SlopeNeg_C [0x1AD038] | `0x1AD038` | 32-bit | (Bosch A2L: DiaDem_SetHiRmp.SlopeNeg_C, function DiaDem_SelectParameter; A2L text: "/Negative Rampenschrittweite"). [verified] |
 | DiaDem_SetLoRmp.SlopePos_C [0x1AD03C] | `0x1AD03C` | 32-bit | (Bosch A2L: DiaDem_SetLoRmp.SlopePos_C, function DiaDem_SelectParameter; A2L text: "/Positive Rampenschrittweite"). [verified] |
 | DiaDem_SetLoRmp.SlopeNeg_C [0x1AD040] | `0x1AD040` | 32-bit | (Bosch A2L: DiaDem_SetLoRmp.SlopeNeg_C, function DiaDem_SelectParameter; A2L text: "/Negative Rampenschrittweite"). [verified] |
+| Dio_idxAFSSSpShOffOD_C [0x1AD078] | `0x1AD078` | 16-bit | (Bosch A2L: Dio_idxAFSSSpShOffOD_C, function Dio; A2L text: ""). [sibling-matched] |
+| Dio_idxGbxNPosID_C [0x1AD08E] | `0x1AD08E` | 16-bit | (Bosch A2L: Dio_idxGbxNPosID_C, function Dio; A2L text: ""). [sibling-matched] |
+| Dio_idxErrLmpMILOD_C [0x1AD090] | `0x1AD090` | 16-bit | (Bosch A2L: Dio_idxErrLmpMILOD_C, function Dio; A2L text: ""). [sibling-matched] |
+| Dio_idxErrLmpSVSOD_C [0x1AD092] | `0x1AD092` | 16-bit | (Bosch A2L: Dio_idxErrLmpSVSOD_C, function Dio; A2L text: ""). [sibling-matched] |
+| Dio_idxT50ID_C [0x1AD094] | `0x1AD094` | 16-bit | (Bosch A2L: Dio_idxT50ID_C, function Dio; A2L text: ""). [sibling-matched] |
+| Dio_idxEGRVlvODDir_C [0x1AD096] | `0x1AD096` | 16-bit | (Bosch A2L: Dio_idxEGRVlvODDir_C, function Dio; A2L text: ""). [sibling-matched] |
+| Dio_idxEGRVlvODDis_C [0x1AD098] | `0x1AD098` | 16-bit | (Bosch A2L: Dio_idxEGRVlvODDis_C, function Dio; A2L text: ""). [sibling-matched] |
 | Com_swtATemp_FA_C [0x1AD0D0] | `0x1AD0D0` | 8-bit | (Bosch A2L: Com_swtATemp_FA_C, function DsplECU_fa; A2L text: ""). [verified] |
 | Com_swtMileageRange_FA_C [0x1AD0D1] | `0x1AD0D1` | 8-bit | (Bosch A2L: Com_swtMileageRange_FA_C, function DsplECU_fa; A2L text: ""). [verified] |
 | Com_swtRelTime_FA_C [0x1AD0D2] | `0x1AD0D2` | 8-bit | (Bosch A2L: Com_swtRelTime_FA_C, function DsplECU_fa; A2L text: ""). [verified] |
@@ -2362,6 +2391,7 @@
 | EGRVlvLP_rLMSThresDwn_C [0x1AE068] | `0x1AE068` | 16-bit | (Bosch A2L: EGRVlvLP_rLMSThresDwn_C, function egrvlv_vdmon; A2L text: "Sollwertschwelle zur LMS-Erkennung"). [verified] |
 | EGRVlvLP_rLMSThresUp_C [0x1AE06A] | `0x1AE06A` | 16-bit | (Bosch A2L: EGRVlvLP_rLMSThresUp_C, function egrvlv_vdmon; A2L text: "Schwelle zum Zurücksetzen des LMS-Erkennungbits"). [verified] |
 | EGRVlvLP_RlsIKi_C [0x1AE06C] | `0x1AE06C` | 32-bit | (Bosch A2L: EGRVlvLP_RlsIKi_C, function egrvlv_vdmon; A2L text: "Ki für den Freigabeintegrator."). [verified] |
+| EGRVlv_tiBattCorFacFlt_C [0x1AE074] | `0x1AE074` | 32-bit | (Bosch A2L: EGRVlv_tiBattCorFacFlt_C, function EGRVlv_DD; A2L text: "Zeitkonstante zur Filterung des Batteriespannungskorrekturfaktor"). [sibling-matched] |
 | EGRVlvLP_TransStg.Dfl_C [0x1AE07A] | `0x1AE07A` | 16-bit | (Bosch A2L: EGRVlvLP_TransStg.Dfl_C, function egrvlv_vdsens; A2L text: "Transstage Struktur./"). [verified] |
 | EGRVlvLP_TransStg.stSensId_C [0x1AE07C] | `0x1AE07C` | 8-bit | (Bosch A2L: EGRVlvLP_TransStg.stSensId_C, function egrvlv_vdsens; A2L text: "Transstage Struktur./"). [bracketed] |
 | EGRVlvLP_uBattMax_C [0x1AE07E] | `0x1AE07E` | 16-bit | (Bosch A2L: EGRVlvLP_uBattMax_C, function egrvlv_vdsens; A2L text: "Maximalwert der Batteriespannung zur Freigabe der Nullpunktanpassung."). [verified] |
@@ -2487,15 +2517,18 @@
 | Com_rWaterVlvClose_C [0x1B30FC] | `0x1B30FC` | 16-bit | (Bosch A2L: Com_rWaterVlvClose_C, function EngECU_co; A2L text: ""). [verified] |
 | EngDem_rOvrFulMax_C [0x1B3102] | `0x1B3102` | 16-bit | (Bosch A2L: EngDem_rOvrFulMax_C, function EngDem_TrqLimCoord; A2L text: "obere Hysteresegrenze für Overfueling Gaspedalposition"). [verified] |
 | Com_rWaterVlvOpen_C [0x1B3104] | `0x1B3104` | 16-bit | (Bosch A2L: Com_rWaterVlvOpen_C, function EngECU_co; A2L text: ""). [verified] |
+| Com_CCMsg_14_C [0x1B3106] | `0x1B3106` | 8-bit | (Bosch A2L: Com_CCMsg_14_C, function EngECU_CCMsg; A2L text: ""). [sibling-matched] |
 | Com_stTrqInrErr_C [0x1B3108] | `0x1B3108` | 8-bit | (Bosch A2L: Com_stTrqInrErr_C, function EngECU_co; A2L text: ""). [verified] |
 | Com_swtASDdc_C [0x1B3109] | `0x1B3109` | 8-bit | (Bosch A2L: Com_swtASDdc_C, function EngECU_co; A2L text: ""). [verified] |
 | Com_swtHtgUpTempSel_C [0x1B310A] | `0x1B310A` | 8-bit | (Bosch A2L: Com_swtHtgUpTempSel_C, function EngECU_co; A2L text: ""). Values: 0=Coolant_Temperature; 1=Oil_Temperature; 2=EngDa_tEng; 3=Chamberwall_Temperature. [verified] |
 | Com_swtHtqUpCoEOMOff_C [0x1B310B] | `0x1B310B` | 8-bit | (Bosch A2L: Com_swtHtqUpCoEOMOff_C, function EngECU_co; A2L text: ""). [verified] |
 | Com_swtLLDynDisp_C [0x1B310C] | `0x1B310C` | 8-bit | (Bosch A2L: Com_swtLLDynDisp_C, function EngECU_co; A2L text: ""). [verified] |
+| Com_swtTrqCrsh1_FX_C [0x1B310D] | `0x1B310D` | 8-bit | (Bosch A2L: Com_swtTrqCrsh1_FX_C, function EngECU_fx; A2L text: ""). [sibling-matched] |
 | Com_tEngLimHi_C [0x1B310E] | `0x1B310E` | 16-bit | (Bosch A2L: Com_tEngLimHi_C, function EngECU_co; A2L text: ""). [verified] |
 | Com_tEngLimLo_C [0x1B3110] | `0x1B3110` | 16-bit | (Bosch A2L: Com_tEngLimLo_C, function EngECU_co; A2L text: ""). [verified] |
 | Com_tiDebGbxAck.tiLoHi_C [0x1B311A] | `0x1B311A` | 16-bit | (Bosch A2L: Com_tiDebGbxAck.tiLoHi_C, function EngECU_co; A2L text: "/"). [verified] |
 | Com_tiNDynDisp_C [0x1B311C] | `0x1B311C` | 16-bit | (Bosch A2L: Com_tiNDynDisp_C, function EngECU_co; A2L text: ""). [verified] |
+| ETCtl_tInrCorThresOff_C [0x1B313C] | `0x1B313C` | 16-bit | (Bosch A2L: ETCtl_tInrCorThresOff_C, function ETCtl_OutrLp; A2L text: "Abschaltschwelle für Sollwert-Eingriff"). [sibling-matched] |
 | Com_vT15Hw_C [0x1B3140] | `0x1B3140` | 16-bit | (Bosch A2L: Com_vT15Hw_C, function EngECU_co; A2L text: ""). [verified] |
 | EngICO_nCtOff_C [0x1B314C] | `0x1B314C` | 16-bit | (Bosch A2L: EngICO_nCtOff_C, function EngICO_Co; A2L text: "Maximal zulässige Motordrehzahl bei angeforderter Einspritzmengenausblendung"). [verified] |
 | EngICO_stMode_C [0x1B314E] | `0x1B314E` | 8-bit | (Bosch A2L: EngICO_stMode_C, function EngICO_Co; A2L text: "Auswahl-Schalter zwischen Standard-EMB und komfortabler EMB"). [verified] |
@@ -2510,6 +2543,7 @@
 | EngDa_tOvrTempLo2_C [0x1B3164] | `0x1B3164` | 16-bit | (Bosch A2L: EngDa_tOvrTempLo2_C, function EngDa_TEng; A2L text: "untere Hystereschwelle für Erkennung Übertemperatur 2"). [verified] |
 | EngPrt_rAPPThrClsdHi_C [0x1B3166] | `0x1B3166` | 16-bit | (Bosch A2L: EngPrt_rAPPThrClsdHi_C, function EngPrt_OvrSpd; A2L text: ""). [verified] |
 | EngPrt_rAPPThrClsdLo_C [0x1B3168] | `0x1B3168` | 16-bit | (Bosch A2L: EngPrt_rAPPThrClsdLo_C, function EngPrt_OvrSpd; A2L text: ""). [verified] |
+| Com_CCMsg_9_C [0x1B316A] | `0x1B316A` | 8-bit | (Bosch A2L: Com_CCMsg_9_C, function EngECU_CCMsg; A2L text: ""). [sibling-matched] |
 | EngPrt_tiThrClsd_C [0x1B316C] | `0x1B316C` | 16-bit | (Bosch A2L: EngPrt_tiThrClsd_C, function EngPrt_OvrSpd; A2L text: ""). [verified] |
 | EngPrt_tiThrOpn_C [0x1B316E] | `0x1B316E` | 16-bit | (Bosch A2L: EngPrt_tiThrOpn_C, function EngPrt_OvrSpd; A2L text: ""). [verified] |
 | Mechanical Protection CB Limit Positive Ramp [EngPrt_RmpCBLim.Pos_C] [0x1B31B4] | `0x1B31B4` | 32-bit | Positive torque ramp rate for the mechanical engine protection CB limit. (Bosch A2L: EngPrt_RmpCBLim.Pos_C, function EngPrt_PrtLimMech; A2L text: "/"). [verified] |
@@ -2658,8 +2692,12 @@
 | EGRVlvLP_PKpNgv_C [0x1B40C8] | `0x1B40C8` | 32-bit | (Bosch A2L: EGRVlvLP_PKpNgv_C, function egrvlv_vdposgov; A2L text: "Für negative Großsignale."). [verified] |
 | EGRVlvLP_PKpPsv_C [0x1B40CC] | `0x1B40CC` | 32-bit | (Bosch A2L: EGRVlvLP_PKpPsv_C, function egrvlv_vdposgov; A2L text: "Für positive Großsignale."). [verified] |
 | CThmst_Pwm.tiPer_C [0x1B40D0] | `0x1B40D0` | 16-bit | (Bosch A2L: CThmst_Pwm.tiPer_C, function CThmst_DD; A2L text: "Struktur, die Kalibrierungs- und Umsetzungsdatentypen für den Kühlmittelthermostatsteller enthält/"). [verified] |
+| CThmst_Pwm.stLvl_C [0x1B40D2] | `0x1B40D2` | 8-bit | (Bosch A2L: CThmst_Pwm.stLvl_C, function CThmst_DD; A2L text: "Struktur, die Kalibrierungs- und Umsetzungsdatentypen für den Kühlmittelthermostatsteller enthält/"). [sibling-matched] |
+| CThmst_Pwm.rMaxDty_C [0x1B40D4] | `0x1B40D4` | 16-bit | (Bosch A2L: CThmst_Pwm.rMaxDty_C, function CThmst_DD; A2L text: "Struktur, die Kalibrierungs- und Umsetzungsdatentypen für den Kühlmittelthermostatsteller enthält/"). [sibling-matched] |
 | Calwup_swtWakeupEnaCpl_C [0x1B412C] | `0x1B412C` | 8-bit | (Bosch A2L: Calwup_swtWakeupEnaCpl_C, function CalWup; A2L text: "Freigabe (Komplement) des Calibration Wake-Up mit 90 nur bei Applikations-Steuergeräten"). [verified] |
 | Calwup_swtWakeupEna_C [0x1B412D] | `0x1B412D` | 8-bit | (Bosch A2L: Calwup_swtWakeupEna_C, function CalWup; A2L text: "Freigabe des Calibration Wake-Up mit 165 nur bei Applikations-Steuergeräten"). [verified] |
+| Exh_stPresDevPrs_C [0x1B413C] | `0x1B413C` | 8-bit | (Bosch A2L: Exh_stPresDevPrs_C, function Exh_Fld; A2L text: ""). [sibling-matched] |
+| Exh_stTempDevPrs_C [0x1B413D] | `0x1B413D` | 8-bit | (Bosch A2L: Exh_stTempDevPrs_C, function Exh_Fld; A2L text: ""). [sibling-matched] |
 | Exh_nChkTrgExhTMon_C [0x1B414C] | `0x1B414C` | 16-bit | (Bosch A2L: Exh_nChkTrgExhTMon_C, function ExhTMon; A2L text: ""). [gap-aligned] |
 | Exh_stMskLckNplExhTMon_C [0x1B41C4] | `0x1B41C4` | 32-bit | (Bosch A2L: Exh_stMskLckNplExhTMon_C, function ExhTMon; A2L text: ""). [verified] |
 | Exh_swtEngOffTmr_C [0x1B41C8] | `0x1B41C8` | 8-bit | (Bosch A2L: Exh_swtEngOffTmr_C, function ExhTMon; A2L text: ""). [verified] |
@@ -2718,7 +2756,6 @@
 | FMA_qMin_C [0x1B481A] | `0x1B481A` | 16-bit | (Bosch A2L: FMA_qMin_C, function FMA_ErrMod; A2L text: "Unterer Grenzwert für Einspritzmengenkorrektur der FMA"). [verified] |
 | FMA_swtChngValErrMod_C [0x1B481C] | `0x1B481C` | 8-bit | (Bosch A2L: FMA_swtChngValErrMod_C, function FMA_ErrMod; A2L text: "Schalter zur Initialisierung des Lernkennfeldes"). [verified] |
 | FMA_swtRst_C [0x1B481D] | `0x1B481D` | 8-bit | (Bosch A2L: FMA_swtRst_C, function FMA_ErrMod; A2L text: "Schalter zur Reinitialisierung des Fehlermodells"). [verified] |
-| SCRChk_facEtaEstOfs2_C [0x1B482E] | `0x1B482E` | 16-bit | (Bosch A2L: SCRChk_facEtaEstOfs2_C, function SCRChk_NOxEff; A2L text: "Offset für die geschätzte Wirkungsgradschwelle im Temperaturbereich 2"). [verified] |
 | FMA_swtCorOff_C [0x1B4948] | `0x1B4948` | 8-bit | (Bosch A2L: FMA_swtCorOff_C, function FMA_CtlCalc; A2L text: "Schalter zum Deaktivieren der FMA Korrektur"). [verified] |
 | FMA_swtIC_C [0x1B4949] | `0x1B4949` | 8-bit | (Bosch A2L: FMA_swtIC_C, function FMA_CtlCalc; A2L text: "Schalter für Betriebsartauswahl der FMA (Indirect Control - Direct Control)"). [verified] |
 | FlSys_nDeflateMax_C [0x1B49F0] | `0x1B49F0` | 16-bit | (Bosch A2L: FlSys_nDeflateMax_C, function FlSys_Deflate; A2L text: "obere Drehzahlschwelle für die Entlüftung Niederdruckkreis"). [verified] |
@@ -2764,7 +2801,6 @@
 | FlFltUsP_tiDebNoDet_C [0x1B4DE2] | `0x1B4DE2` | 16-bit | (Bosch A2L: FlFltUsP_tiDebNoDet_C, function FlFltUsP_DD; A2L text: ""). [verified] |
 | FlFltDsP_TransStg.Dfl_C [0x1B4DFC] | `0x1B4DFC` | 16-bit | (Bosch A2L: FlFltDsP_TransStg.Dfl_C, function FlFltDsP_VD; A2L text: "/"). [verified] |
 | FlFlt_Deb.tiHiLo_C [0x1B4E06] | `0x1B4E06` | 16-bit | (Bosch A2L: FlFlt_Deb.tiHiLo_C, function FlFlt_dd; A2L text: "/"). [verified] |
-| FlFltHt_stPsDisbl_C [0x1B4E09] | `0x1B4E09` | 8-bit | (Bosch A2L: FlFltHt_stPsDisbl_C, function FlFltHt_DD; A2L text: ""). [verified] |
 | FlFltHt_swtRecDeAct_C [0x1B4E0A] | `0x1B4E0A` | 8-bit | (Bosch A2L: FlFltHt_swtRecDeAct_C, function FlFltHt_DD; A2L text: ""). [verified] |
 | FlFltHt_tiRecDeb_C [0x1B4E0C] | `0x1B4E0C` | 16-bit | (Bosch A2L: FlFltHt_tiRecDeb_C, function FlFltHt_DD; A2L text: ""). [verified] |
 | FlFltUsP_RmpSlp.Pos_C [0x1B4E7C] | `0x1B4E7C` | 32-bit | (Bosch A2L: FlFltUsP_RmpSlp.Pos_C, function FlFltUsP_VD; A2L text: "/"). [verified] |
@@ -3401,7 +3437,6 @@
 | LSU_PwmOut.numTstMax_C [0x1D3878] | `0x1D3878` | 16-bit | (Bosch A2L: LSU_PwmOut.numTstMax_C, function LSU_DDHtr; A2L text: "Struktur, welche die Kalibrierungsparameter für die Heizer-Endstufendiagnose enthält/"). [verified] |
 | LSU_PwmOut.swtBattCor_C [0x1D387A] | `0x1D387A` | 8-bit | (Bosch A2L: LSU_PwmOut.swtBattCor_C, function LSU_DDHtr; A2L text: "Struktur, welche die Kalibrierungsparameter für die Heizer-Endstufendiagnose enthält/"). [bracketed] |
 | LSU_PwmOut.swtPsInv_C [0x1D387B] | `0x1D387B` | 8-bit | (Bosch A2L: LSU_PwmOut.swtPsInv_C, function LSU_DDHtr; A2L text: "Struktur, welche die Kalibrierungsparameter für die Heizer-Endstufendiagnose enthält/"). [bracketed] |
-| LSU_stHtrPwrStgSel_C [0x1D387D] | `0x1D387D` | 8-bit | (Bosch A2L: LSU_stHtrPwrStgSel_C, function LSU_DDHtr; A2L text: "Statuswort"). [bracketed] |
 | LSU_uBattMaxHigh_C [0x1D3884] | `0x1D3884` | 16-bit | (Bosch A2L: LSU_uBattMaxHigh_C, function LSU_DDHtr; A2L text: "Spannung"). [verified] |
 | LSU_uBattMaxLow_C [0x1D3886] | `0x1D3886` | 16-bit | (Bosch A2L: LSU_uBattMaxLow_C, function LSU_DDHtr; A2L text: "Spannung"). [verified] |
 | LSU_uBattNominal_C [0x1D3888] | `0x1D3888` | 16-bit | (Bosch A2L: LSU_uBattNominal_C, function LSU_DDHtr; A2L text: "Nominale Batteriespannung = Spannungsschalter wird zur keinen pwm-Korrektur geleitet"). [verified] |
@@ -3817,8 +3852,11 @@
 | PCR_tiRmpLP_C [0x1DE8FC] | `0x1DE8FC` | 32-bit | (Bosch A2L: PCR_tiRmpLP_C, function PCR_GovLP; A2L text: ""). [verified] |
 | Cold Start Boost Disable Upper Speed [PCR_nCldStrtMax_C] [0x1DE91C] | `0x1DE91C` | 16-bit | Scalar constant in module PCR_Mon defining the upper engine speed threshold in rpm for deactivating boost pressure control during cold start. (Bosch A2L: PCR_nCldStrtMax_C, function PCR_Mon; A2L text: "Obere Drehzahlschwelle für die Abschaltung der Ladedruckregelung bei Kaltstart"). [verified] |
 | Cold Start Boost Disable Lower Speed [PCR_nCldStrtMin_C] [0x1DE91E] | `0x1DE91E` | 16-bit | Scalar constant in module PCR_Mon defining the lower engine speed threshold in rpm for deactivating boost pressure control during cold start. (Bosch A2L: PCR_nCldStrtMin_C, function PCR_Mon; A2L text: "Untere Drehzahlschwelle für die Abschaltung der Ladedruckregelung bei Kaltstart"). [verified] |
+| PCR_numEngTempMon_C [0x1DE928] | `0x1DE928` | 8-bit | (Bosch A2L: PCR_numEngTempMon_C, function PCR_Mon; A2L text: "Index zur Auswahl der Motortemperatur für die Überwachung der Ladedruckregelung"). Values: 0=Coolant_Temperature; 1=Oil_Temperature; 2=EngDa_tEng; 3=Chamberwall_Temperature. [sibling-matched] |
 | PCR_nWrkSph1_C [0x1DE92A] | `0x1DE92A` | 16-bit | (Bosch A2L: PCR_nWrkSph1_C, function PCR_Mon; A2L text: "obere Drehzahlgrenze des Arbeitsbereiches 1"). [gap-aligned] |
+| PCR_nWrkSph2_C [0x1DE92C] | `0x1DE92C` | 16-bit | (Bosch A2L: PCR_nWrkSph2_C, function PCR_Mon; A2L text: "Drehzahlgrenze zwischen den Arbeitsbereichen 2 und 3"). [sibling-matched] |
 | PCR_nWrkSph3_C [0x1DE92E] | `0x1DE92E` | 16-bit | (Bosch A2L: PCR_nWrkSph3_C, function PCR_Mon; A2L text: "Drehzahlgrenze zwischen den Arbeitsbereichen 3 und 4"). [gap-aligned] |
+| PCR_WrkSph2_C [0x1DEA38] | `0x1DEA38` | 16-bit | (Bosch A2L: PCR_WrkSph2_C, function PCR_Mon; A2L text: "Obere Grenze der Einspritzmenge bzw. innerem Drehmoment des Arbeitsbereiches 2"). [sibling-matched] |
 | PCR_pTransMin_C [0x1DEB26] | `0x1DEB26` | 16-bit | (Bosch A2L: PCR_pTransMin_C, function PCR_Mon; A2L text: "untere Schwelle der Absoluten Regelabweichung zur Transient-Erkennung"). [verified] |
 | PCR_qLeadDiffLim_C [0x1DEB42] | `0x1DEB42` | 16-bit | (Bosch A2L: PCR_qLeadDiffLim_C, function PCR_Mon; A2L text: ""). [bracketed] |
 | PCV_Pwm.rPerUn_C [0x1DEB94] | `0x1DEB94` | 16-bit | (Bosch A2L: PCV_Pwm.rPerUn_C, function PCV_DDCo; A2L text: "Klasse für Parameter Ausgangstastverhältnis/"). [verified] |
@@ -3968,6 +4006,7 @@
 | PFltLd_DT1Pres.T1_C [0x1DF1B4] | `0x1DF1B4` | 32-bit | (Bosch A2L: PFltLd_DT1Pres.T1_C, function PFltLd_Co; A2L text: "Parameter für Druckdifferenz DT1 Filter/"). [verified] |
 | PFltLd_DT1Pres.Kd_C [0x1DF1B8] | `0x1DF1B8` | 32-bit | (Bosch A2L: PFltLd_DT1Pres.Kd_C, function PFltLd_Co; A2L text: "Parameter für Druckdifferenz DT1 Filter/"). [verified] |
 | PFltLd_dvolPFltMeasMin_C [0x1DF1BC] | `0x1DF1BC` | 16-bit | (Bosch A2L: PFltLd_dvolPFltMeasMin_C, function PFltLd_Co; A2L text: "Schwelle für Abgasstrom unter der auf Simulation geschaltet wird"). [verified] |
+| PFltLd_volPFlt_C [0x1DF1E8] | `0x1DF1E8` | 16-bit | (Bosch A2L: PFltLd_volPFlt_C, function PFltLd_Co; A2L text: "Volumen des Partikel Filters"). [sibling-matched] |
 | PFltLd_rhoOilAsh_C [0x1DF230] | `0x1DF230` | 16-bit | (Bosch A2L: PFltLd_rhoOilAsh_C, function PFltLd_SotAsh; A2L text: "Dichte der Öl-Asche"). [verified] |
 | PFltLd_facMaxOfsNO2_C [0x1DF26C] | `0x1DF26C` | 16-bit | (Bosch A2L: PFltLd_facMaxOfsNO2_C, function PFltLd_SotFlwRstn; A2L text: "Faktor fuer maximal zulaessigen Russmassenoffsetwert aus NO2-Regeneration"). [verified] |
 | PFltLd_facMaxOfsStrt_C [0x1DF26E] | `0x1DF26E` | 16-bit | (Bosch A2L: PFltLd_facMaxOfsStrt_C, function PFltLd_SotFlwRstn; A2L text: "Faktor fuer maximal zulaessigen Russmassenoffsetwert aus Startoffsetkorrektur"). [verified] |
@@ -3985,6 +4024,8 @@
 | PFltLd_tiOfsStrtDel_C [0x1DF4F6] | `0x1DF4F6` | 16-bit | (Bosch A2L: PFltLd_tiOfsStrtDel_C, function PFltLd_SotFlwRstn; A2L text: "Minimale Gültigkeitszeit der Rußmassenberechnung zur Freigabe der Mittelwertbildung des Rußmassenoffsets bei Motorstart"). [bracketed] |
 | PFltLd_tiVolFlwPT1_C [0x1DF530] | `0x1DF530` | 32-bit | (Bosch A2L: PFltLd_tiVolFlwPT1_C, function PFltLd_SotFlwRstn; A2L text: "Zeitkonstant des PT1-Filers für Abgasvolumenstom"). [bracketed] |
 | PFltLd_tiVolFlwRgnPT1_C [0x1DF534] | `0x1DF534` | 32-bit | (Bosch A2L: PFltLd_tiVolFlwRgnPT1_C, function PFltLd_SotFlwRstn; A2L text: "Zeitkonstant des PT1-Filers für Abgasvolumenstom in Regeneration"). [verified] |
+| Rail_swtPCVInitI_C [0x1DF54C] | `0x1DF54C` | 8-bit | (Bosch A2L: Rail_swtPCVInitI_C, function Rail_CtlLoop; A2L text: "Auswahl, PCV-Reglerinitialisierung mit Vorsteuerwert oder mit Sollwert"). [sibling-matched] |
+| Rail_tiFrzIDel_C [0x1DF54E] | `0x1DF54E` | 16-bit | (Bosch A2L: Rail_tiFrzIDel_C, function Rail_CtlLoop; A2L text: "Verzögerungszeit zum Einfrieren des I-Anteils für den Druckregler über Zumesseinheit"). [sibling-matched] |
 | PFltLd_dmSotSimInit.Pos_C [0x1DF594] | `0x1DF594` | 32-bit | (Bosch A2L: PFltLd_dmSotSimInit.Pos_C, function PFltLd_SotSim; A2L text: "/"). [verified] |
 | PFltLd_dmSotSimInit.Neg_C [0x1DF598] | `0x1DF598` | 32-bit | (Bosch A2L: PFltLd_dmSotSimInit.Neg_C, function PFltLd_SotSim; A2L text: "/"). [verified] |
 | PFltLd_dmSotSimRgnNO2_C [0x1DF662] | `0x1DF662` | 16-bit | (Bosch A2L: PFltLd_dmSotSimRgnNO2_C, function PFltLd_SotSim; A2L text: "Faktor für konvertierung mg/s nach Fact."). [verified] |
@@ -4019,6 +4060,7 @@
 | PFltPOp_stGearDebValMax_C [0x1E02B0] | `0x1E02B0` | 8-bit | (Bosch A2L: PFltPOp_stGearDebValMax_C, function PFltPOp_SigCond; A2L text: "Maximaler Schaltsignalwert für die Entprellungsfunktion"). [verified] |
 | PFltPOp_stGearDebValMin_C [0x1E02B1] | `0x1E02B1` | 8-bit | (Bosch A2L: PFltPOp_stGearDebValMin_C, function PFltPOp_SigCond; A2L text: "Minimaler Schaltsignalwert für die Entprellungsfunktion"). [verified] |
 | PFltPOp_swtTrqQnt_C [0x1E02B2] | `0x1E02B2` | 8-bit | (Bosch A2L: PFltPOp_swtTrqQnt_C, function PFltPOp_SigCond; A2L text: "Schalter zur Auswahl von Einspritzmenge oder Drehmoment zur Betriebspunktberechnung"). [verified] |
+| PFltPOp_tiAPPRatPT1_C [0x1E02B4] | `0x1E02B4` | 32-bit | (Bosch A2L: PFltPOp_tiAPPRatPT1_C, function PFltPOp_SigCond; A2L text: "Filter-Zeitkonstante für APP_r PT1-Filter"). [sibling-matched] |
 | PFltDem_tiDelAftNoSuc_C [0x1E02D4] | `0x1E02D4` | 32-bit | (Bosch A2L: PFltDem_tiDelAftNoSuc_C, function PFltRgn_CmpnPrt; A2L text: "Regenerationspause nach nicht erfolgreicher Rgn"). [verified] |
 | PFltRgn_stLckFlMsk_C [0x1E0300] | `0x1E0300` | 16-bit | (Bosch A2L: PFltRgn_stLckFlMsk_C, function PFltRgn_CmpnPrt; A2L text: "Maske für PFltRgn_numTot"). [verified] |
 | PFltRgn_stMinDistRgn_C [0x1E0302] | `0x1E0302` | 16-bit | (Bosch A2L: PFltRgn_stMinDistRgn_C, function PFltRgn_CmpnPrt; A2L text: "Maske zur Aktivierung des Regenerationsabbruchs bei niedrigen Anforderungen"). [verified] |
@@ -4118,6 +4160,7 @@
 | PFltSrv_vAvrgDia_C [0x1E10D4] | `0x1E10D4` | 16-bit | (Bosch A2L: PFltSrv_vAvrgDia_C, function PFltSrv_Lib; A2L text: "Durchschnittsgeschwindigkeit für Servicefall"). [verified] |
 | PFltRgn_volFlConsumSubs_C [0x1E10D6] | `0x1E10D6` | 16-bit | (Bosch A2L: PFltRgn_volFlConsumSubs_C, function PFltRgn_Dem; A2L text: "Ersatzwert für EEPROM-Initialisierung der verbrauchten Gesamtkraftstoffmenge"). [verified] |
 | PFlt_ctEngPrtRgn_C [0x1E120C] | `0x1E120C` | 16-bit | (Bosch A2L: PFlt_ctEngPrtRgn_C, function pflt_monprj; A2L text: "Schwelle für Maschinenschutz-Regenerationszählimpuls"). [verified] |
+| PFlt_DebPFltOvldTrqLimOk_C [0x1E121A] | `0x1E121A` | 16-bit | (Bosch A2L: PFlt_DebPFltOvldTrqLimOk_C, function pflt_monprj; A2L text: "Heilende entprell Zeit für Dfp_PFltOvldTrqLim"). [sibling-matched] |
 | PFlt_DebRstDfpEngPrtRgnMon_C [0x1E1220] | `0x1E1220` | 16-bit | (Bosch A2L: PFlt_DebRstDfpEngPrtRgnMon_C, function pflt_monprj; A2L text: "Entprellzeit zum Zurücksetzen von DfpEngPrtRgnMon_C"). [verified] |
 | PFlt_dvolRstDfpEngPrtMon_C [0x1E1222] | `0x1E1222` | 16-bit | (Bosch A2L: PFlt_dvolRstDfpEngPrtMon_C, function pflt_monprj; A2L text: "Luftstromschwelle zum Zurücksetzen von dpf_pfltmsotdiffmax"). [verified] |
 | PFlt_lOvldHealObsNO2_C [0x1E1290] | `0x1E1290` | 32-bit | (Bosch A2L: PFlt_lOvldHealObsNO2_C, function pflt_monprj; A2L text: "Heilzyklusdistanz bei unzureichendem Russabbrand"). [verified] |
@@ -4271,7 +4314,7 @@
 | QWC_qMax_C [0x1E4848] | `0x1E4848` | 16-bit | (Bosch A2L: QWC_qMax_C, function QWC_Lib; A2L text: "maximale Begrenzungsmenge der Druckwellenkorrektur"). [verified] |
 | QWC_qMin_C [0x1E484A] | `0x1E484A` | 16-bit | (Bosch A2L: QWC_qMin_C, function QWC_Lib; A2L text: "minimale Begrenzungsmenge der Druckwellenkorrektur"). [verified] |
 | QWC_swtDiffHydInSel_C [0x1E484C] | `0x1E484C` | 8-bit | (Bosch A2L: QWC_swtDiffHydInSel_C, function QWC_TDiffHyd; A2L text: "Auswahl für Darstellung des Betriebspunktes im Kennfeld QWC_tiDiffHyd_MAP (1,2,3: Darstellung, sonst: keine Darstellung)"). [verified] |
-| MeUn volume-control rail pressure ceiling #1 [0x1E4BA8] | `0x1E4BA8` | 16-bit | Primary metering unit (VCV) max rail pressure threshold (raised from 1800 to 2150 bar). [Non-A2L legacy entry; verify against stock read before editing.] |
+| MeUn volume-control rail pressure ceiling #1 [0x1E4BA8] | `0x1E4BA8` | 16-bit | Primary metering unit (VCV) max rail pressure threshold. [Non-A2L legacy entry; verify against stock read before editing.] |
 | Rail Pressure Maximum Substitute Voltage Threshold [RailP_AdcMaxVal_C] [0x1E4C6C] | `0x1E4C6C` | 16-bit | Scalar constant in module RailP_DDCo defining the ADC voltage threshold in mV for switching to the maximum rail pressure substitute value. (Bosch A2L: RailP_AdcMaxVal_C, function RailP_DDCo; A2L text: "Schwelle zum Umschalten auf maximalen Raildruck Ersatzwert"). [verified] |
 | RailP_SRC.uMin_C [0x1E4C80] | `0x1E4C80` | 16-bit | (Bosch A2L: RailP_SRC.uMin_C, function RailP_DDCo; A2L text: "Klasse für Vorgabewerte Analogeingang Signal Range Check/"). [verified] |
 | RailP_SRC.uMax_C [0x1E4C82] | `0x1E4C82` | 16-bit | (Bosch A2L: RailP_SRC.uMax_C, function RailP_DDCo; A2L text: "Klasse für Vorgabewerte Analogeingang Signal Range Check/"). [verified] |
@@ -4367,7 +4410,7 @@
 | Rail_tiWaitHiHpTst_C [0x1E5344] | `0x1E5344` | 32-bit | (Bosch A2L: Rail_tiWaitHiHpTst_C, function Rail_HiPresTst; A2L text: "Wartezeit nach dem Druckaufbau des HpTst"). [verified] |
 | High Pressure Test Pre-Build Wait Time [Rail_tiWaitLoHpTst_C] [0x1E5348] | `0x1E5348` | 32-bit | Waiting delay in milliseconds before rail pressure buildup begins during the high-pressure diagnostic test. (Bosch A2L: Rail_tiWaitLoHpTst_C, function Rail_HiPresTst; A2L text: "Wartezeit vor dem Druckaufbau des HpTst"). [verified] |
 | Rail_tiSwtCPCMax_C [0x1E53A0] | `0x1E53A0` | 16-bit | (Bosch A2L: Rail_tiSwtCPCMax_C, function Rail_CtlLoop; A2L text: "maximale Verweildauer eines Zustandes für die CPC-Regelung"). [gap-aligned] |
-| MeUn volume-control rail pressure ceiling #2 [0x1E53DE] | `0x1E53DE` | 16-bit | Secondary metering unit (VCV) max rail pressure threshold (raised from 1750 to 2150 bar). [Non-A2L legacy entry; verify against stock read before editing.] |
+| MeUn volume-control rail pressure ceiling #2 [0x1E53DE] | `0x1E53DE` | 16-bit | Secondary metering unit (VCV) max rail pressure threshold. [Non-A2L legacy entry; verify against stock read before editing.] |
 | Rail_MeUnMon.dvolSetMin_C [0x1E540A] | `0x1E540A` | 16-bit | (Bosch A2L: Rail_MeUnMon.dvolSetMin_C, function Rail_MonMeUn; A2L text: "Klasse für Schwellwerte der Überwachung PCV/minimal zulässiger Volumenstrom durch Zumesseinheit für Raildrucküberwachung"). [verified] |
 | Metering Unit Maximum Permissible Rail Pressure [Rail_MeUnMon.pFltMax_C] [0x1E540C] | `0x1E540C` | 16-bit | Scalar constant in module Rail_MonMeUn defining the maximum permissible rail pressure in bar for metering unit rail pressure monitoring. (Bosch A2L: Rail_MeUnMon.pFltMax_C, function Rail_MonMeUn; A2L text: "Klasse für Schwellwerte der Überwachung PCV/Maximal zulässiger Raildruck"). [verified] |
 | Rail_MeUnMon.pFltMax2_C [0x1E540E] | `0x1E540E` | 16-bit | (Bosch A2L: Rail_MeUnMon.pFltMax2_C, function Rail_MonMeUn; A2L text: "Klasse für Schwellwerte der Überwachung PCV/maximum admissbile rail pressu für die 2. Überwachubngsstufe"). [verified] |
@@ -4464,6 +4507,7 @@
 | SCRAd_rMXNH3Ld_C [0x1E988C] | `0x1E988C` | 16-bit | (Bosch A2L: SCRAd_rMXNH3Ld_C, function SCRAd_Plaus; A2L text: "Maximal zulässiges Füllstandsverhältnis"). [verified] |
 | SCRAd_rPlausDeltaNOxSensDs_C [0x1E988E] | `0x1E988E` | 16-bit | (Bosch A2L: SCRAd_rPlausDeltaNOxSensDs_C, function SCRAd_Plaus; A2L text: "Testlabel"). [verified] |
 | SCRAd_rPPMNOxUs_C [0x1E9890] | `0x1E9890` | 16-bit | (Bosch A2L: SCRAd_rPPMNOxUs_C, function SCRAd_Plaus; A2L text: "Testlabel"). [verified] |
+| SCRAd_facCnvNOxToNH3_C [0x1E9898] | `0x1E9898` | 32-bit | (Bosch A2L: SCRAd_facCnvNOxToNH3_C, function SCRAd_SlipDet; A2L text: "Umrechnungsfaktor von NOx-Konzentration in NH3-Massenstrom"). [sibling-matched] |
 | SCRAd_tiNH3LdFault_C [0x1E98A4] | `0x1E98A4` | 32-bit | (Bosch A2L: SCRAd_tiNH3LdFault_C, function SCRAd_Plaus; A2L text: "Zeit für die NH3 Load Interpretation"). [verified] |
 | SCRAd_tiQCurrFlt_C [0x1E98A8] | `0x1E98A8` | 16-bit | (Bosch A2L: SCRAd_tiQCurrFlt_C, function SCRAd_Plaus; A2L text: "Zeitkonstante für Filterung Einspritzmenge"). [verified] |
 | SCRAd_tiQStatMin_C [0x1E98AA] | `0x1E98AA` | 16-bit | (Bosch A2L: SCRAd_tiQStatMin_C, function SCRAd_Plaus; A2L text: "Untere Zeitgrenze für die konstante Einspritzmenge"). [verified] |
@@ -4472,13 +4516,15 @@
 | SCRAd_v_C [0x1E98B0] | `0x1E98B0` | 16-bit | (Bosch A2L: SCRAd_v_C, function SCRAd_Plaus; A2L text: "Testlabel"). [verified] |
 | SCRAd_tiIniEFl_C [0x1E98BC] | `0x1E98BC` | 32-bit | (Bosch A2L: SCRAd_tiIniEFl_C, function SCRAd_NOxAdap; A2L text: "Restzeit für die Berechnung von SCRAd_stEFLRstReqPsv_mp"). [verified] |
 | Rail_tiZFCPT1_C [0x1E98D0] | `0x1E98D0` | 32-bit | (Bosch A2L: Rail_tiZFCPT1_C, function Rail_ZFCLib; A2L text: "Parameter für ZFC Raildrucksollwert PT1 Filter"). [verified] |
+| SCRChk_rPPMNOxUsMax1_C [0x1E98D8] | `0x1E98D8` | 16-bit | (Bosch A2L: SCRChk_rPPMNOxUsMax1_C, function SCRChk_NOxEff; A2L text: "Obergrenze für die NOx Konzentration vor SCR im Temperaturbereich 1"). [sibling-matched] |
+| SCRChk_rPPMNOxUsMax2_C [0x1E98DA] | `0x1E98DA` | 16-bit | (Bosch A2L: SCRChk_rPPMNOxUsMax2_C, function SCRChk_NOxEff; A2L text: "Obergrenze für die NOx Konzentration vor SCR im Temperaturbereich 2"). [sibling-matched] |
 | SCRAd_numAvrgStrMax_C [0x1E99DC] | `0x1E99DC` | 16-bit | (Bosch A2L: SCRAd_numAvrgStrMax_C, function SCRAd_SlipDet; A2L text: "Max. Anzahl der Größen zur Mittelwertbildung"). [gap-aligned] |
 | SCRAd_dmExhMnfDs_C [0x1E9DEA] | `0x1E9DEA` | 16-bit | (Bosch A2L: SCRAd_dmExhMnfDs_C, function SCRAd_SlipDet; A2L text: "Testlabel"). [verified] |
 | SCRAd_rEstNOxDs_C [0x1E9F2E] | `0x1E9F2E` | 16-bit | (Bosch A2L: SCRAd_rEstNOxDs_C, function SCRAd_SlipDet; A2L text: "Testlabel"). [verified] |
 | SCRAd_rNOxSensDs_C [0x1E9F30] | `0x1E9F30` | 16-bit | (Bosch A2L: SCRAd_rNOxSensDs_C, function SCRAd_SlipDet; A2L text: "Testlabel"). [verified] |
 | Rail pressure plausibility min threshold [0x1E9F32] | `0x1E9F32` | 16-bit | Minimum plausible running rail pressure threshold (180.00 bar). [Non-A2L legacy entry; verify against stock read before editing.] |
 | Rail pressure cranking release threshold [0x1E9F34] | `0x1E9F34` | 16-bit | Minimum rail pressure required during cranking before enabling injection (240.00 bar). [Non-A2L legacy entry; verify against stock read before editing.] |
-| Rail pressure plausibility max ceiling #1 [0x1E9F36] | `0x1E9F36` | 16-bit | Primary RailMon max rail pressure ceiling (raised from 1800 to 2150 bar). [Non-A2L legacy entry; verify against stock read before editing.] |
+| Rail pressure plausibility max ceiling #1 [0x1E9F36] | `0x1E9F36` | 16-bit | Primary RailMon max rail pressure ceiling. [Non-A2L legacy entry; verify against stock read before editing.] |
 | SCRChk_ctCondMax1_C [0x1E9FB0] | `0x1E9FB0` | 16-bit | (Bosch A2L: SCRChk_ctCondMax1_C, function SCRChk_NOxEff; A2L text: "Obergrenze für den Bedingungszähler im Temperaturbereich 1"). [verified] |
 | SCRChk_ctCondMax2_C [0x1E9FB2] | `0x1E9FB2` | 16-bit | (Bosch A2L: SCRChk_ctCondMax2_C, function SCRChk_NOxEff; A2L text: "Obergrenze für den Bedingungszähler im Temperaturbereich 2"). [verified] |
 | SCRAd_tFld2_C [0x1E9FB4] | `0x1E9FB4` | 16-bit | (Bosch A2L: SCRAd_tFld2_C, function SCRAd_SlipDet; A2L text: "Testlabel"). [verified] |
@@ -4498,8 +4544,8 @@
 | SCRChk_rPPMNOxUsMin2_C [0x1EA0F2] | `0x1EA0F2` | 16-bit | (Bosch A2L: SCRChk_rPPMNOxUsMin2_C, function SCRChk_NOxEff; A2L text: "Untergrenze für NOx Konzentration vor SCR im Temperaturbereich 2"). [verified] |
 | SCRChk_tiNOxSensDsDly_C [0x1EA118] | `0x1EA118` | 16-bit | (Bosch A2L: SCRChk_tiNOxSensDsDly_C, function SCRChk_NOxEff; A2L text: "Verzögerungszeit für den Status vom NOx Sensor"). [verified] |
 | Rail pressure positive deviation min threshold [0x1EA862] | `0x1EA862` | 16-bit | Minimum positive rail pressure deviation threshold in RailMon block. [Non-A2L legacy entry; verify against stock read before editing.] |
-| Rail pressure overpressure plausibility ceiling #2 [0x1EA884] | `0x1EA884` | 16-bit | Secondary RailMon overpressure ceiling (raised from 1800 to 2150 bar). [Non-A2L legacy entry; verify against stock read before editing.] |
-| Rail pressure positive deviation max window [0x1EA896] | `0x1EA896` | 16-bit | Max allowed positive rail pressure overshoot before 45A0 fault (raised from 120 to 280 bar). [Non-A2L legacy entry; verify against stock read before editing.] |
+| Rail pressure overpressure plausibility ceiling #2 [0x1EA884] | `0x1EA884` | 16-bit | Secondary RailMon overpressure ceiling. [Non-A2L legacy entry; verify against stock read before editing.] |
+| Rail pressure positive deviation max window [0x1EA896] | `0x1EA896` | 16-bit | Max allowed positive rail pressure overshoot before 45A0 fault. [Non-A2L legacy entry; verify against stock read before editing.] |
 | SCRFFC_dmNH3Cnv_C [0x1EACB2] | `0x1EACB2` | 16-bit | (Bosch A2L: SCRFFC_dmNH3Cnv_C, function SCRLdG_Main; A2L text: ""). [verified] |
 | SCRLdG_dmMaxCor_C [0x1EACB4] | `0x1EACB4` | 16-bit | (Bosch A2L: SCRLdG_dmMaxCor_C, function SCRLdG_Main; A2L text: "Begrenzung Speicherfüllstandsregler max."). [verified] |
 | SCRLdG_dmMinCor_C [0x1EACB6] | `0x1EACB6` | 16-bit | (Bosch A2L: SCRLdG_dmMinCor_C, function SCRLdG_Main; A2L text: "Begrenzung Speicherfüllstandsregler min."). [verified] |
@@ -4512,6 +4558,8 @@
 | SCRLdG_swtDynCorEna_C [0x1EC312] | `0x1EC312` | 8-bit | (Bosch A2L: SCRLdG_swtDynCorEna_C, function SCRLdG_Main; A2L text: "Aktivierung dynamische Korrektur"). Values: 0=INAKTIV; 1=AKTIV. [verified] |
 | SCRLdG_swtNH3LdGovEna_C [0x1EC313] | `0x1EC313` | 8-bit | (Bosch A2L: SCRLdG_swtNH3LdGovEna_C, function SCRLdG_Main; A2L text: "Aktivierung Füllstandsregler"). Values: 0=INAKTIV; 1=AKTIV. [verified] |
 | SCRLdG_swtNH3LdNomMnl_C [0x1EC314] | `0x1EC314` | 8-bit | (Bosch A2L: SCRLdG_swtNH3LdNomMnl_C, function SCRLdG_Main; A2L text: "Aktivierung manuelle Vorgabe NH3-Soll-Speicherfüllstand"). Values: 0=SCRLDG_CURVE; 1=SCRLDG_LABEL. [verified] |
+| SCRMod_etaMax_C [0x1EC9F6] | `0x1EC9F6` | 16-bit | (Bosch A2L: SCRMod_etaMax_C, function SCRMod_Eff; A2L text: "Oberer Grenzwert für den SCR Wirkungsgrad"). [sibling-matched] |
+| SCRMod_etaMin_C [0x1EC9F8] | `0x1EC9F8` | 16-bit | (Bosch A2L: SCRMod_etaMin_C, function SCRMod_Eff; A2L text: "Unterer Grenzwert für den SCR Wirkungsgrad"). [sibling-matched] |
 | SCRMod_facWgh4_C [0x1EE158] | `0x1EE158` | 16-bit | (Bosch A2L: SCRMod_facWgh4_C, function SCRMod_Eff; A2L text: "Wichtungsfaktor für den SCR Scheibenwirkungsgrad"). [verified] |
 | SCRMod_swt6BrickEna_C [0x1EE420] | `0x1EE420` | 16-bit | (Bosch A2L: SCRMod_swt6BrickEna_C, function SCRMod_Eff; A2L text: "Wahlschalter für 1 Scheiben oder 6 Scheiben Modell des SCR Katalysators"). Values: 0=disabled; 1=enabled. [verified] |
 | SCRMod_swtNO2Sel_C [0x1EE422] | `0x1EE422` | 8-bit | (Bosch A2L: SCRMod_swtNO2Sel_C, function SCRMod_Eff; A2L text: "Wahlschalter für den NO2 / NOx Einfluss"). Values: 0=simple model; 1=efficiency calculation. [verified] |
@@ -4575,10 +4623,13 @@
 | Shtr_stPsDisbl_C [0x1EEBD6] | `0x1EEBD6` | 8-bit | (Bosch A2L: Shtr_stPsDisbl_C, function Shtr_DD; A2L text: "Applikationsparameter zur Sperrung der Endstufe für den Schiebersteller unter bestimmten Batterie- und Motorbedingungen"). [verified] |
 | SpdGov_stMskNegCurrTrqEna_C [0x1EF000] | `0x1EF000` | 16-bit | (Bosch A2L: SpdGov_stMskNegCurrTrqEna_C, function SpdGov_TrqCalc; A2L text: "Freigabe der Drehmomentaufschaltung für negative SpdGov Drehmomente auf den Raildruckpfad"). [verified] |
 | SpdGov_stMskNegLdTrqEna_C [0x1EF002] | `0x1EF002` | 16-bit | (Bosch A2L: SpdGov_stMskNegLdTrqEna_C, function SpdGov_TrqCalc; A2L text: "Freigabe der Drehmomentaufschaltung für negative SpdGov Drehmomente auf den Luftpfad"). [verified] |
+| StAPmp_swtActive_C [0x1EF063] | `0x1EF063` | 8-bit | (Bosch A2L: StAPmp_swtActive_C, function StAPmp_TrqLoad; A2L text: ""). [sibling-matched] |
+| StAPmp_swtDflVal_C [0x1EF064] | `0x1EF064` | 8-bit | (Bosch A2L: StAPmp_swtDflVal_C, function StAPmp_TrqLoad; A2L text: ""). [sibling-matched] |
 | Shtr_ctDebIncAKKErrEntr_C [0x1EF080] | `0x1EF080` | 16-bit | (Bosch A2L: Shtr_ctDebIncAKKErrEntr_C, function Shtr_diag; A2L text: ""). [gap-aligned] |
 | Shtr_ctDebIncPKKErrEntr_C [0x1EF0AA] | `0x1EF0AA` | 16-bit | (Bosch A2L: Shtr_ctDebIncPKKErrEntr_C, function Shtr_diag; A2L text: ""). [verified] |
 | StAPmp_facdTrq_C [0x1EF1EC] | `0x1EF1EC` | 16-bit | (Bosch A2L: StAPmp_facdTrq_C, function StAPmp_TrqLoad; A2L text: ""). [verified] |
 | StAPmp_facSTETrqDiff_C [0x1EF1EE] | `0x1EF1EE` | 16-bit | (Bosch A2L: StAPmp_facSTETrqDiff_C, function StAPmp_TrqLoad; A2L text: ""). [verified] |
+| StAPmp_trqSTEMin_C [0x1EF296] | `0x1EF296` | 16-bit | (Bosch A2L: StAPmp_trqSTEMin_C, function StAPmp_TrqLoad; A2L text: ""). [sibling-matched] |
 | StSys_numStrtAddCor_C [0x1EF2BA] | `0x1EF2BA` | 8-bit | (Bosch A2L: StSys_numStrtAddCor_C, function StSys_AddCor; A2L text: "Selection of used engine temperature (e.g. CTSCD_tClnt, etc.)"). Values: 0=Coolant_Temperature; 1=Oil_Temperature; 2=EngDa_tEng; 3=Chamberwall_Temperature. [verified] |
 | StSys_numStrt_C [0x1EF4A8] | `0x1EF4A8` | 8-bit | (Bosch A2L: StSys_numStrt_C, function StSys_Strt; A2L text: "Parameter um die Motortemperatur für den Startabwurf aus dem Motortemperatur-Feld Eng_tFld zu selektieren"). Values: 0=Coolant_Temperature; 1=Oil_Temperature; 2=EngDa_tEng; 3=Chamberwall_Temperature. [verified] |
 | StSys_tiStrtCutOut_C [0x1EF4AA] | `0x1EF4AA` | 16-bit | (Bosch A2L: StSys_tiStrtCutOut_C, function StSys_Strt; A2L text: "Startabwurf-Sperrzeit"). [verified] |
@@ -4622,6 +4673,7 @@
 | SyC_tiPostDrvMax_C [0x1EF7EC] | `0x1EF7EC` | 16-bit | (Bosch A2L: SyC_tiPostDrvMax_C, function SyC_PostDrv; A2L text: "Maximale Zeit im Zustand PostDrive bei Drehzahl gleich Null"). [verified] |
 | SyC_tiPostDrvMin_C [0x1EF7EE] | `0x1EF7EE` | 16-bit | (Bosch A2L: SyC_tiPostDrvMin_C, function SyC_PostDrv; A2L text: "Minimale Zeit im Zustand PostDrive bei Drehzahl gleich Null"). [verified] |
 | T15_Deb.tiLoHi_C [0x1EF800] | `0x1EF800` | 16-bit | (Bosch A2L: T15_Deb.tiLoHi_C, function T15_DD; A2L text: "/"). [verified] |
+| TAA_numSinTab_C [0x1EF84D] | `0x1EF84D` | 8-bit | (Bosch A2L: TAA_numSinTab_C, function TAA_Adap; A2L text: "Anzahl der Filterkoeffizienten in TAA_facSinTab_CA für Inkrementwinkel-Lernverfahren"). [sibling-matched] |
 | TAA_stMainSpdRng_C [0x1EF85C] | `0x1EF85C` | 8-bit | (Bosch A2L: TAA_stMainSpdRng_C, function TAA_Adap; A2L text: "Hauptdrehzahlbereich für Inkrementwinkel-Lernverfahren"). [verified] |
 | TAA_stReqRstVal_C [0x1EF85D] | `0x1EF85D` | 8-bit | (Bosch A2L: TAA_stReqRstVal_C, function TAA_Adap; A2L text: "Löschanforderung für Adaptionswerte Inkrementwinkel-Lernen"). [verified] |
 | TAA_tiIncDvtFltFst_C [0x1EF860] | `0x1EF860` | 32-bit | (Bosch A2L: TAA_tiIncDvtFltFst_C, function TAA_Adap; A2L text: "Filterzeitkonstante für Inkrementwinkel-Abweichungen bei schnellem Lernen"). [verified] |
@@ -4953,6 +5005,7 @@
 | VMSI_dtrqRmpTCSP.Neg_C [0x1F2228] | `0x1F2228` | 32-bit | (Bosch A2L: VMSI_dtrqRmpTCSP.Neg_C, function VMSI_PlausTrqIntv; A2L text: "/"). [verified] |
 | VMSI_stCfg_C [0x1F222C] | `0x1F222C` | 8-bit | (Bosch A2L: VMSI_stCfg_C, function VMSI_PlausTrqIntv; A2L text: "Konfigurationsparameter für Stabilitätseingriffe"). [verified] |
 | VMSI_swtSlipCtl_C [0x1F222D] | `0x1F222D` | 8-bit | (Bosch A2L: VMSI_swtSlipCtl_C, function VMSI_PlausTrqIntv; A2L text: "EEPROM-Schalter für verfügbare Stabilitätseingriffe"). [verified] |
+| VSwCtl_numEngTempCtlVal_C [0x1F2520] | `0x1F2520` | 8-bit | (Bosch A2L: VSwCtl_numEngTempCtlVal_C, function VSwCtl_CtlValCalc; A2L text: "Index zur Auswahl einer Temperatur aus dem Motortemperaturfeld"). Values: 0=Coolant_Temperature; 1=Oil_Temperature; 2=EngDa_tEng; 3=Chamberwall_Temperature. [sibling-matched] |
 | VSwVlv_SRC.uMin_C [0x1F3736] | `0x1F3736` | 16-bit | (Bosch A2L: VSwVlv_SRC.uMin_C, function vswvlvapos_dd; A2L text: "Struktur zum Einhalten der SRC-Schwellen/"). [bracketed] |
 | VSwVlv_swtNrmSel_C [0x1F373A] | `0x1F373A` | 8-bit | (Bosch A2L: VSwVlv_swtNrmSel_C, function vswvlvapos_dd; A2L text: "Schalter zur Auswahl des normalisierten Wertes."). [verified] |
 | VSwVlv_swtSensPrs_C [0x1F373B] | `0x1F373B` | 8-bit | (Bosch A2L: VSwVlv_swtSensPrs_C, function vswvlvapos_dd; A2L text: "Schalter anzuzeigen, ob ein Sensor vorhanden ist."). [verified] |
@@ -5129,6 +5182,7 @@
 | K_DTOG_UBMIN [0x1F41AC] | `0x1F41AC` | 16-bit | (Bosch A2L: K_DTOG_UBMIN, function dqlt; A2L text: "Min Spannung für die Diagnose Toens"). [verified] |
 | K_OZDELTOE [0x1F41AE] | `0x1F41AE` | 16-bit | (Bosch A2L: K_OZDELTOE, function dqlt; A2L text: "Verzögerung für das Schreiben in Fehlerspeicher Töns-Fehler"). [verified] |
 | K_GENREGVPLAUS [0x1F41B0] | `0x1F41B0` | 8-bit | (Bosch A2L: K_GENREGVPLAUS, function dgen; A2L text: "Hier könnte Ihr Langbezeichner stehen"). [verified] |
+| K_BZE_TSMPL [0x1F41B1] | `0x1F41B1` | 8-bit | (Bosch A2L: K_BZE_TSMPL, function ibs_ctrl; A2L text: "Testwert BZE Samplingrate"). [sibling-matched] |
 | K_GENSTATY [0x1F41B2] | `0x1F41B2` | 8-bit | (Bosch A2L: K_GENSTATY, function dgen; A2L text: "Hier könnte Ihr Langbezeichner stehen"). [verified] |
 | K_GEN_DNMIN [0x1F41B4] | `0x1F41B4` | 16-bit | (Bosch A2L: K_GEN_DNMIN, function dgen; A2L text: "Motordrehzahlschwelle für Auswertung der Generatorfehler"). [verified] |
 | K_MSKGENDFP [0x1F41B6] | `0x1F41B6` | 8-bit | (Bosch A2L: K_MSKGENDFP, function dgen; A2L text: "Bitmaske Generator Fehler-> DFP"). [verified] |
@@ -5207,6 +5261,13 @@
 | CEngDsT_swtPHtrIgnoreCAN_C [0x1F465C] | `0x1F465C` | 16-bit | (Bosch A2L: CEngDsT_swtPHtrIgnoreCAN_C, function cengdst_vd_inl; A2L text: ""). [bracketed] |
 | CEngDsT_tClntMin_C [0x1F465E] | `0x1F465E` | 16-bit | (Bosch A2L: CEngDsT_tClntMin_C, function cengdst_vd_inl; A2L text: ""). [bracketed] |
 | CEngDsT_tDiffThres_C [0x1F4660] | `0x1F4660` | 16-bit | (Bosch A2L: CEngDsT_tDiffThres_C, function cengdst_vd_inl; A2L text: ""). [verified] |
+| K_IBSRES_1 [0x1F46F5] | `0x1F46F5` | 8-bit | (Bosch A2L: K_IBSRES_1, function ibs_ctrl; A2L text: "Reserve"). [sibling-matched] |
+| K_IBSRES_11 [0x1F46F6] | `0x1F46F6` | 16-bit | (Bosch A2L: K_IBSRES_11, function ibs_ctrl; A2L text: "AEP Stromschwelle Ruhestromüberwachung"). [sibling-matched] |
+| K_IBSRES_2 [0x1F46F8] | `0x1F46F8` | 8-bit | (Bosch A2L: K_IBSRES_2, function ibs_ctrl; A2L text: "Reserve"). [sibling-matched] |
+| K_IBSRES_3 [0x1F46F9] | `0x1F46F9` | 8-bit | (Bosch A2L: K_IBSRES_3, function ibs_ctrl; A2L text: "Reserve"). [sibling-matched] |
+| K_IBSRES_4 [0x1F46FA] | `0x1F46FA` | 8-bit | (Bosch A2L: K_IBSRES_4, function ibs_ctrl; A2L text: "Reserve"). [sibling-matched] |
+| K_TMPCOM_MUL [0x1F471E] | `0x1F471E` | 8-bit | (Bosch A2L: K_TMPCOM_MUL, function ibs_ctrl; A2L text: "IBS Parameter"). [sibling-matched] |
+| K_TIBSERR [0x1F471F] | `0x1F471F` | 8-bit | (Bosch A2L: K_TIBSERR, function ibs_ctrl; A2L text: "Test IBS Eigendiagnose"). [sibling-matched] |
 | K_DFFGENFIL [0x1F5400] | `0x1F5400` | 8-bit | (Bosch A2L: K_DFFGENFIL, function imdgen; A2L text: "Filterkonstante Dffgen"). [verified] |
 | K_DF_DEAKAPP [0x1F5401] | `0x1F5401` | 8-bit | (Bosch A2L: K_DF_DEAKAPP, function imdgen; A2L text: "Df-Schwelle für IG 0A Zwangssetzung"). [bracketed] |
 | K_EN_MDGEN [0x1F5402] | `0x1F5402` | 8-bit | (Bosch A2L: K_EN_MDGEN, function imdgen; A2L text: "Berechnung Generatormoment (in)aktiv"). [verified] |
@@ -5269,8 +5330,10 @@
 | K_SCH_NKWENTL [0x1F5762] | `0x1F5762` | 16-bit | (Bosch A2L: K_SCH_NKWENTL, function ipmna_statmbilanz; A2L text: "Drehzahlschwelle Entlastung wegen Sicherheit"). [verified] |
 | K_TNNSTART [0x1F578A] | `0x1F578A` | 16-bit | (Bosch A2L: K_TNNSTART, function ldstgen; A2L text: "Zeittriggerschwelle nach Motorstart"). [verified] |
 | K_UB_GRENZST [0x1F578C] | `0x1F578C` | 16-bit | (Bosch A2L: K_UB_GRENZST, function ldstgen; A2L text: "Grenzwert Gradient d. Bordnetzspannung im Start"). [verified] |
-| S_PMSTRTMOD [0x1F578E] | `0x1F578E` | 8-bit | (Bosch A2L: S_PMSTRTMOD, function ldstgen; A2L text: "Startnkw aufgrund B_sta \|\| Spgseinbruch"). [verified] |
+| S_PMSTRTMOD [0x1F578E] | `0x1F578E` | 8-bit | (Bosch A2L: S_PMSTRTMOD, function ldstgen; A2L text: "Startnkw aufgrund B_sta // Spgseinbruch"). [verified] |
 | S_STRTNKWMOD [0x1F578F] | `0x1F578F` | 8-bit | (Bosch A2L: S_STRTNKWMOD, function ldstgen; A2L text: "Schalter N oder Nkw_zahn"). [verified] |
+| K_INSPRESET [0x1F5928] | `0x1F5928` | 8-bit | (Bosch A2L: K_INSPRESET, function aeplemdiag; A2L text: "Defaultwert, Leminfospeicher wird gesetzt falls B_pwf kommt"). [sibling-matched] |
+| K_LEMDELAY [0x1F5935] | `0x1F5935` | 8-bit | (Bosch A2L: K_LEMDELAY, function aeplemdiag; A2L text: "Ausblendung Startimpuls"). [sibling-matched] |
 | K_APPUPLLDST [0x1F5936] | `0x1F5936` | 8-bit | (Bosch A2L: K_APPUPLLDST, function ldstgen; A2L text: "Applikationswert St_ldstgen für Nachlauf"). [verified] |
 | K_ENAPPLRESP [0x1F5937] | `0x1F5937` | 8-bit | (Bosch A2L: K_ENAPPLRESP, function ipmna_loadresp; A2L text: "Enable Handsteuerung Loadresponse"). [verified] |
 | K_LRBNS [0x1F5938] | `0x1F5938` | 8-bit | (Bosch A2L: K_LRBNS, function ipmna_loadresp; A2L text: "Loadrespo´nse bei Warnung Bordnetzstabilität gefährdet"). [verified] |
@@ -5278,6 +5341,7 @@
 | K_LRHZTST [0x1F593A] | `0x1F593A` | 8-bit | (Bosch A2L: K_LRHZTST, function ipmna_loadresp; A2L text: "Hier könnte Ihr Langbezeichner stehen"). [verified] |
 | K_LRSPGW [0x1F593B] | `0x1F593B` | 8-bit | (Bosch A2L: K_LRSPGW, function ipmna_loadresp; A2L text: "Loadresponse bei Spannungswächtereingriff"). [verified] |
 | K_LRTEST [0x1F593C] | `0x1F593C` | 8-bit | (Bosch A2L: K_LRTEST, function ipmna_loadresp; A2L text: "Loadresponsevorgabe zu Testzwecken"). [verified] |
+| K_MDRESBN [0x1F593E] | `0x1F593E` | 16-bit | (Bosch A2L: K_MDRESBN, function ipmna_loadresp; A2L text: "Momentenreserve bei instabilem Bordnetz"). [sibling-matched] |
 | K_MSAAAMASKE [0x1F599A] | `0x1F599A` | 16-bit | (Bosch A2L: K_MSAAAMASKE, function msaa; A2L text: "s"). [verified] |
 | K_CW_OZ_2 [0x1F59BA] | `0x1F59BA` | 16-bit | (Bosch A2L: K_CW_OZ_2, function ozbg; A2L text: "Codeword OZ - 2"). [verified] |
 | K_OZPRREFMAX [0x1F59C6] | `0x1F59C6` | 16-bit | (Bosch A2L: K_OZPRREFMAX, function ozgg; A2L text: "Maximum für Referenzpermittivität"). [verified] |
@@ -5404,8 +5468,16 @@
 | K_TDTCHIPMX [0x1F66AC] | `0x1F66AC` | 8-bit | (Bosch A2L: K_TDTCHIPMX, function pgentred; A2L text: "Verzögerung erhöhte Chiptemperatur"). [verified] |
 | K_TDUBFZMN [0x1F66AD] | `0x1F66AD` | 8-bit | (Bosch A2L: K_TDUBFZMN, function pgentred; A2L text: "Verzögerung Bordnetzschwelle"). [verified] |
 | K_TFIGENHT [0x1F66AE] | `0x1F66AE` | 8-bit | (Bosch A2L: K_TFIGENHT, function pgentred; A2L text: "Filterkonstante verteilter Generatorstrom"). [verified] |
+| K_TFTDIODE [0x1F66B0] | `0x1F66B0` | 16-bit | (Bosch A2L: K_TFTDIODE, function pgentred; A2L text: "Filterkonstante Deltatemparatur Diode"). [sibling-matched] |
+| K_TGENMXGRAD [0x1F66B2] | `0x1F66B2` | 16-bit | (Bosch A2L: K_TGENMXGRAD, function pgentred; A2L text: "Schwellwert für Erkennung mayimaler Gradient"). [sibling-matched] |
+| K_ABSTDLY [0x1F67C8] | `0x1F67C8` | 8-bit | (Bosch A2L: K_ABSTDLY, function aepbattregen; A2L text: "Verzoegerungszeit fuer B_abstdelay"). [sibling-matched] |
+| K_DQELREGSTART [0x1F67CA] | `0x1F67CA` | 16-bit | (Bosch A2L: K_DQELREGSTART, function aepbattregen; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [sibling-matched] |
 | K_BATTCNENN1 [0x1F67CC] | `0x1F67CC` | 8-bit | (Bosch A2L: K_BATTCNENN1, function aepsoccalc; A2L text: "Parameter für Erkennung AGM durch Vergleich mit C_battnenn (Reserve)"). [verified] |
+| K_BATTINDAPP [0x1F67CE] | `0x1F67CE` | 8-bit | (Bosch A2L: K_BATTINDAPP, function aepsoccalc; A2L text: "batt_index appl."). [sibling-matched] |
 | K_AVSOCNPL [0x1F67DF] | `0x1F67DF` | 8-bit | (Bosch A2L: K_AVSOCNPL, function aepmsa; A2L text: "Freischalten von AV in folge SOC nicht plausibel"). [verified] |
+| K_DSOCDELTA1 [0x1F67E0] | `0x1F67E0` | 16-bit | (Bosch A2L: K_DSOCDELTA1, function aepbattmng; A2L text: "Hysterese Bestimmung B_batt_bad D_Soc abh."). [sibling-matched] |
+| K_DSOCDELTA2 [0x1F67E2] | `0x1F67E2` | 16-bit | (Bosch A2L: K_DSOCDELTA2, function aepbattmng; A2L text: "Hysterese Bestimmung Batt_m2l"). [sibling-matched] |
+| K_PR_BAPPMX [0x1F67E6] | `0x1F67E6` | 8-bit | (Bosch A2L: K_PR_BAPPMX, function aepbattmng; A2L text: "Applikationswert für Prio Batt max"). [sibling-matched] |
 | K_DFLLMIN [0x1F67EA] | `0x1F67EA` | 8-bit | (Bosch A2L: K_DFLLMIN, function aepllctrl; A2L text: "DF unterhalb derer die LLDZanh. zurueckgenommen wird."). [verified] |
 | K_DFMAX [0x1F67EB] | `0x1F67EB` | 8-bit | (Bosch A2L: K_DFMAX, function aepllctrl; A2L text: "Obere Schwelle DF Signal"). [bracketed] |
 | K_DSOCHYST [0x1F67EC] | `0x1F67EC` | 16-bit | (Bosch A2L: K_DSOCHYST, function aepllctrl; A2L text: "Hystereschwelle SOC"). [verified] |
@@ -5442,6 +5514,7 @@
 | K_MAXINFO1 [0x1F691A] | `0x1F691A` | 8-bit | (Bosch A2L: K_MAXINFO1, function aepmsadiag; A2L text: "Anzahl Stops, größter Wert im Infospeicher"). [verified] |
 | K_PR_UBSOLLTR [0x1F691B] | `0x1F691B` | 8-bit | (Bosch A2L: K_PR_UBSOLLTR, function aepbattmng; A2L text: "Prio Batterie Sollspg TraMode"). [verified] |
 | K_PR_UDBMN_H [0x1F691C] | `0x1F691C` | 8-bit | (Bosch A2L: K_PR_UDBMN_H, function aepbattmng; A2L text: "Prio dyn Batterie min Obergrenze"). [verified] |
+| K_IGR_DI1 [0x1F6920] | `0x1F6920` | 16-bit | (Bosch A2L: K_IGR_DI1, function aepigr; A2L text: "Schwellwert Abweichung fuer Reglerzeittakt 1"). [sibling-matched] |
 | PFlt_DebPFltOvldInhRgnDef_C [0x1F6922] | `0x1F6922` | 16-bit | (Bosch A2L: PFlt_DebPFltOvldInhRgnDef_C, function pflt_monprj; A2L text: "Defekt debounce Zeit für Dfp_PFltOvldInhRgn"). [verified] |
 | K_IBATTAPPL [0x1F6924] | `0x1F6924` | 16-bit | (Bosch A2L: K_IBATTAPPL, function aepmsa; A2L text: "Applikationsparameter Batteriestrom"). [verified] |
 | K_IBNAV_GRZ [0x1F6926] | `0x1F6926` | 16-bit | (Bosch A2L: K_IBNAV_GRZ, function aepmsa; A2L text: "Grenze AV infolge Bordnetzstrom (gefiltert)"). [verified] |
@@ -5453,7 +5526,13 @@
 | K_TD_IFILT [0x1F6934] | `0x1F6934` | 8-bit | (Bosch A2L: K_TD_IFILT, function aepflashol; A2L text: "Verzögerungswert für TimerRetrigger"). [verified] |
 | S_BATTEMP [0x1F6935] | `0x1F6935` | 8-bit | (Bosch A2L: S_BATTEMP, function aepbattmng; A2L text: "Auswahlschalter für T_batt bzw. T_saison"). [verified] |
 | K_UGRENZ [0x1F6936] | `0x1F6936` | 16-bit | (Bosch A2L: K_UGRENZ, function aepflashol; A2L text: "Parameter zum einstellen der minimalen Batteriespannung"). [verified] |
+| K_IGR_DI2 [0x1F693A] | `0x1F693A` | 16-bit | (Bosch A2L: K_IGR_DI2, function aepigr; A2L text: "Schwellwert Abweichung fuer Reglerzeittakt 2"). [sibling-matched] |
 | K_ZKLONG [0x1F6942] | `0x1F6942` | 16-bit | (Bosch A2L: K_ZKLONG, function aepmsa; A2L text: "lange Zeitkonstante"). [gap-aligned] |
+| K_QGES [0x1F6952] | `0x1F6952` | 16-bit | (Bosch A2L: K_QGES, function aepsoccalc; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [sibling-matched] |
+| K_SOC_BILAWA [0x1F6958] | `0x1F6958` | 16-bit | (Bosch A2L: K_SOC_BILAWA, function aepsoccalc; A2L text: "Applikationswert soc_bila"). [sibling-matched] |
+| K_TIME_UAV [0x1F696A] | `0x1F696A` | 16-bit | (Bosch A2L: K_TIME_UAV, function aepmsa; A2L text: "Zeit bis Information bereit sein muss, dass es sich um einen MSA Start handelt"). [sibling-matched] |
+| K_TNABSPLAUS [0x1F696C] | `0x1F696C` | 16-bit | (Bosch A2L: K_TNABSPLAUS, function aepbattregen; A2L text: "max Abweichung Abstellzeit Tn_abstm zu Summe Ruhestromwerte PMDIAG"). [sibling-matched] |
+| K_MSAAVSTAT [0x1F698C] | `0x1F698C` | 32-bit | (Bosch A2L: K_MSAAVSTAT, function aepmsadiag; A2L text: "Statuswort der MSA AVs wird mit dieser Größe verglichen, falls ein Bit ausser Bit 4 gesetzt, AV nicht nur von PM"). [sibling-matched] |
 | Eng_stStopEna_C [0x1F6B82] | `0x1F6B82` | 8-bit | (Bosch A2L: Eng_stStopEna_C, function ptadapt_adapt; A2L text: "Motorstopfreigabe-Parameter"). [verified] |
 | Eng_stStrtEna_C [0x1F6B83] | `0x1F6B83` | 8-bit | (Bosch A2L: Eng_stStrtEna_C, function ptadapt_adapt; A2L text: "Motorstartfreigabe-Parameter"). [verified] |
 | GbxNPos_st_C [0x1F6B84] | `0x1F6B84` | 8-bit | (Bosch A2L: GbxNPos_st_C, function ptadapt_adapt; A2L text: "Parameter für Getriebe-Neutralstellung"). [verified] |
@@ -5487,11 +5566,22 @@
 | K_DAB_KORR2 [0x1F6E16] | `0x1F6E16` | 16-bit | (Bosch A2L: K_DAB_KORR2, function aepsockor; A2L text: "Korrekturkonstante 2 für Abschaltung"). [verified] |
 | K_DAB_KORR3 [0x1F6E18] | `0x1F6E18` | 16-bit | (Bosch A2L: K_DAB_KORR3, function aepsockor; A2L text: "Korrekturkonstante 3 für Abschaltung"). [verified] |
 | K_DSOC2A [0x1F6E1A] | `0x1F6E1A` | 16-bit | (Bosch A2L: K_DSOC2A, function aepsockor; A2L text: "Applikationsgrösse für d_soc"). [verified] |
+| K_DSOCA [0x1F6E1C] | `0x1F6E1C` | 16-bit | (Bosch A2L: K_DSOCA, function aepsockor; A2L text: "Applikationsgrösse für d_soc"). [sibling-matched] |
+| K_PM_NOUSEQ [0x1F6E23] | `0x1F6E23` | 8-bit | (Bosch A2L: K_PM_NOUSEQ, function aepsockor; A2L text: "Startwert Timer für soc_quali"). [sibling-matched] |
+| K_QSOCCL1 [0x1F6E26] | `0x1F6E26` | 16-bit | (Bosch A2L: K_QSOCCL1, function aepsockor; A2L text: "Grenze zur Ladezustandsqualitätsklasse1"). [sibling-matched] |
+| K_QSOCCL2 [0x1F6E28] | `0x1F6E28` | 16-bit | (Bosch A2L: K_QSOCCL2, function aepsockor; A2L text: "Grenze zur Ladezustandsqualitätsklasse2"). [sibling-matched] |
+| K_QSOCCL3 [0x1F6E2A] | `0x1F6E2A` | 16-bit | (Bosch A2L: K_QSOCCL3, function aepsockor; A2L text: "Grenze zur Ladezustandsqualitätsklasse3"). [sibling-matched] |
+| K_QV_OGRZ [0x1F6E2C] | `0x1F6E2C` | 16-bit | (Bosch A2L: K_QV_OGRZ, function aepsockor; A2L text: "Obergrenze, bei der absch_korr durch QVC angepasst wird"). [sibling-matched] |
+| K_QV_UGRZ [0x1F6E30] | `0x1F6E30` | 16-bit | (Bosch A2L: K_QV_UGRZ, function aepsockor; A2L text: "Untergrenze, bei der absch_korr durch QVC angepasst wird"). [sibling-matched] |
+| K_SOCFITLIMH [0x1F6E32] | `0x1F6E32` | 16-bit | (Bosch A2L: K_SOCFITLIMH, function aepsockor; A2L text: "Applikationskonstante zur Verbesserung SoC aus der Fitberechnung"). [sibling-matched] |
+| K_SOCFITLIML [0x1F6E34] | `0x1F6E34` | 16-bit | (Bosch A2L: K_SOCFITLIML, function aepsockor; A2L text: "Applikationskonstante zur Abwertung SoC aus der Fitberechnung"). [sibling-matched] |
+| K_SOCKORR [0x1F6E36] | `0x1F6E36` | 16-bit | (Bosch A2L: K_SOCKORR, function aepsockor; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [sibling-matched] |
 | S_DSOCS [0x1F6E3C] | `0x1F6E3C` | 8-bit | (Bosch A2L: S_DSOCS, function aepsockor; A2L text: "Schalter für Applikationswert Delta SoC"). [verified] |
 | S_ENERGYKLST [0x1F6E3D] | `0x1F6E3D` | 8-bit | (Bosch A2L: S_ENERGYKLST, function aepsockor; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [verified] |
 | S_PMTABSMN [0x1F6E3E] | `0x1F6E3E` | 8-bit | (Bosch A2L: S_PMTABSMN, function aepsockor; A2L text: "Schalter für Applikation der Abstellzeit tabsmn_w"). [verified] |
 | S_SOCKORECU [0x1F6E3F] | `0x1F6E3F` | 8-bit | (Bosch A2L: S_SOCKORECU, function aepsockor; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [verified] |
 | S_SOCSTAFK [0x1F6E40] | `0x1F6E40` | 8-bit | (Bosch A2L: S_SOCSTAFK, function aepsockor; A2L text: "Schalter für Applikation SoC aus der Startfähigkeit"). [verified] |
+| K_TQVCC [0x1F6E41] | `0x1F6E41` | 8-bit | (Bosch A2L: K_TQVCC, function aepsockor; A2L text: "Dauer der CC-Meldung infolge QVC"). [sibling-matched] |
 | K_IGR_DI2DT [0x1F6E9E] | `0x1F6E9E` | 8-bit | (Bosch A2L: K_IGR_DI2DT, function aepigr; A2L text: "Reglerzeittakt 2"). [verified] |
 | K_IGR_ENTPR [0x1F6E9F] | `0x1F6E9F` | 8-bit | (Bosch A2L: K_IGR_ENTPR, function aepigr; A2L text: "Entprellzeit iGR Rekuperationsanforderung"). [bracketed] |
 | K_IGR_IHIGH [0x1F6EA0] | `0x1F6EA0` | 16-bit | (Bosch A2L: K_IGR_IHIGH, function aepigr; A2L text: "Sollwert Batteriestrom fuer iGR High (Fahrerpotentialunabhängig)"). [verified] |
@@ -5626,8 +5716,10 @@
 | SmkLim_rLamMin_C [0x1F867A] | `0x1F867A` | 16-bit | (Bosch A2L: SmkLim_rLamMin_C, function smklim_injmasslim; A2L text: "minimales Lambda für Rauchbegrenzung"). [bracketed] |
 | SmkLim_stGearGroupSwitch_C [0x1FA3F0] | `0x1FA3F0` | 8-bit | (Bosch A2L: SmkLim_stGearGroupSwitch_C, function smklim_injmasslim; A2L text: ""). [verified] |
 | ASMod_swtGetOxiCatSens_C [0x1FA86E] | `0x1FA86E` | 8-bit | (Bosch A2L: ASMod_swtGetOxiCatSens_C, function ASMod_TempPipeSlw; A2L text: "Schalter zur Einspeisung der gemessenen Temperatur vor Oxi-Kat(Exh_tOxiCatUs) in das Temperaturfeld ASMod_TEGFld"). [verified] |
+| MoFTEng_nStrtEnd_C [0x1FA86F] | `0x1FA86F` | 8-bit | (Bosch A2L: MoFTEng_nStrtEnd_C, function MoFTEng_Co; A2L text: "Startabwurfdrehzahl in der Funktionsüberwachung"). [sibling-matched] |
 | SmkLim_trqThresInrDes0Nrm_C [0x1FA87E] | `0x1FA87E` | 16-bit | (Bosch A2L: SmkLim_trqThresInrDes0Nrm_C, function smklim_injmasslim; A2L text: ""). [verified] |
 | SmkLim_trqThresInrDes1EOM1_C [0x1FA880] | `0x1FA880` | 16-bit | (Bosch A2L: SmkLim_trqThresInrDes1EOM1_C, function smklim_injmasslim; A2L text: ""). [bracketed] |
+| MoFTEng_tiMinTempMin_C [0x1FA882] | `0x1FA882` | 8-bit | (Bosch A2L: MoFTEng_tiMinTempMin_C, function MoFTEng_Co; A2L text: "Begrenzungswert beim hinunterzählen des Zeitzählers MoFTEng_tiMinTemp"). [sibling-matched] |
 | SmkLim_trqThresInrDes1Nrm_C [0x1FA884] | `0x1FA884` | 16-bit | (Bosch A2L: SmkLim_trqThresInrDes1Nrm_C, function smklim_injmasslim; A2L text: ""). [verified] |
 | SmkLim_trqThresInrDes2EOM1_C [0x1FA886] | `0x1FA886` | 16-bit | (Bosch A2L: SmkLim_trqThresInrDes2EOM1_C, function smklim_injmasslim; A2L text: ""). [bracketed] |
 | SmkLim_trqThresInrDes2EOM2_C [0x1FA888] | `0x1FA888` | 16-bit | (Bosch A2L: SmkLim_trqThresInrDes2EOM2_C, function smklim_injmasslim; A2L text: ""). [bracketed] |

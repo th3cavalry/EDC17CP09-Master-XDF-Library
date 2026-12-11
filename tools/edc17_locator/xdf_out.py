@@ -19,7 +19,8 @@ CAT_MAP = {
 }
 TIERTXT = {'verified': 'verified (own evidence: code reference width, map structure and/or data)',
            'bracketed': 'bracketed (between verified neighbours at the same offset shift)',
-           'gap-aligned': 'gap-aligned (local alignment inside a changed struct, data-confirmed)'}
+           'gap-aligned': 'gap-aligned (local alignment inside a changed struct, data-confirmed)',
+           'sibling-matched': 'sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked)'}
 SYM = re.compile(r'\[([A-Za-z][A-Za-z0-9_\.]*)\]')
 
 
@@ -132,7 +133,7 @@ def new_root(sw, epk, cal_lo, cal_hi, author='th3cavalry'):
     return ET.ElementTree(root)
 
 
-def build(loc, res, out_path, base_xdf=None, tr=None, sw='?', epk='?', author='th3cavalry'):
+def build(loc, res, out_path, base_xdf=None, tr=None, sw='?', epk='?', author='th3cavalry', version=None):
     ref = loc.R; tr = tr or {}; stats = collections.Counter(); notes = {'fixed': [], 'named': [], 'overlap': [], 'status': {}}
     tree = ET.parse(base_xdf) if base_xdf else new_root(sw, epk, loc.CAL_LO, loc.CAL_HI, author=author)
     root = tree.getroot(); hdr = root.find('XDFHEADER')
@@ -288,8 +289,17 @@ def build(loc, res, out_path, base_xdf=None, tr=None, sw='?', epk='?', author='t
     for c_el in list(hdr.findall('CATEGORY')):
         if (int(c_el.get('index'), 16) + 1) not in used_cats:
             hdr.remove(c_el)
-    if base_xdf:
-        dt = hdr.find('deftitle'); dt.text = (dt.text or '') + ' + edc17_locator'
-        ds = hdr.find('description'); ds.text = (ds.text or '') + ' Extended by edc17_locator: added entries state their confidence tier. Verify before editing.'
+    if base_xdf and version:
+        for tag in ('deftitle', 'description'):
+            el = hdr.find(tag)
+            if el is not None and el.text:
+                el.text = re.sub(r'\bv\d+\.\d+\b', f'v{version}', el.text, count=1)
+    elif base_xdf:
+        dt = hdr.find('deftitle')
+        if dt is not None and 'edc17_locator' not in (dt.text or ''):
+            dt.text = (dt.text or '') + ' + edc17_locator'
+        ds = hdr.find('description')
+        if ds is not None and 'Extended by edc17_locator' not in (ds.text or ''):
+            ds.text = (ds.text or '') + ' Extended by edc17_locator: added entries state their confidence tier. Verify before editing.'
     ET.indent(tree, space='  '); tree.write(out_path, encoding='utf-8', xml_declaration=True)
     return stats, notes

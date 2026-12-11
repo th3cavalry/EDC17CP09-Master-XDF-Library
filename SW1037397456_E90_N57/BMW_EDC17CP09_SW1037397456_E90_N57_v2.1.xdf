@@ -2,8 +2,8 @@
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
-    <deftitle>BMW EDC17CP09 SW 1037397456 (E90 N57) v2.0</deftitle>
-    <description>v2.0 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037397456 (33/1/EDC17_CP09/11/P_573//V6RC///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.</description>
+    <deftitle>BMW EDC17CP09 SW 1037397456 (E90 N57) v2.1</deftitle>
+    <description>v2.1 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037397456 (33/1/EDC17_CP09/11/P_573//V6RC///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.</description>
     <author>th3cavalry</author>
     <baseoffset offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -147,7 +147,6 @@
     <CATEGORY index="0x88" name="Bosch A2L (LayerDiag)" />
     <CATEGORY index="0x89" name="Bosch A2L (Lub)" />
     <CATEGORY index="0x8A" name="Bosch A2L (ECBVlvLP)" />
-    <CATEGORY index="0x8B" name="Bosch A2L (HCUn)" />
     <CATEGORY index="0x8C" name="Bosch A2L (NSC)" />
     <CATEGORY index="0x8D" name="Bosch A2L (TrbCh)" />
     <CATEGORY index="0x8E" name="Bosch A2L (MRly)" />
@@ -204,6 +203,7 @@
     <CATEGORY index="0xC1" name="Bosch A2L (T50)" />
     <CATEGORY index="0xC2" name="Bosch A2L (EpmRRS)" />
     <CATEGORY index="0xC3" name="Legacy Maps (Non-A2L, Verify)" />
+    <CATEGORY index="0xC4" name="Bosch A2L (DSM)" />
   </XDFHEADER>
   <XDFTABLE uniqueid="0x1036" flags="0x0">
     <title>MoFAcs_rTrqARSMax_CUR (4x1) [0x180B72]</title>
@@ -9046,7 +9046,7 @@
     <description>1D curve providing a dimensionless right/left slip detection correction factor as a function of raw steering wheel angle (Com_phiStWhlAgRaw) in CoVM_SlipDet. (Bosch A2L: CoVM_facStWhlRL_CUR, function CoVM_SlipDet; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1425" flags="0x0">
-    <title>Vehicle Motion - Steering Wheel Angle Factor [CoVM_facStWhlRR_CUR] (8x1) [0x1BA03C] {copy order unconfirmed}</title>
+    <title>Vehicle Motion - Steering Wheel Angle Factor [CoVM_facStWhlRR_CUR] (8x1) [0x1BA03C]</title>
     <CATEGORYMEM index="0" category="67" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BA02C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -9082,7 +9082,7 @@
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
-    <description>Wheel speed slip correction factor curve as a function of raw steering wheel angle. (Bosch A2L: CoVM_facStWhlRR_CUR, function CoVM_SlipDet; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+    <description>Wheel speed slip correction factor curve as a function of raw steering wheel angle. (Bosch A2L: CoVM_facStWhlRR_CUR, function CoVM_SlipDet; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); copy order confirmed via TriCore code 0x800B7870. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x142E" flags="0x0">
     <title>Conv_trqLdMaxLim_MAP (14x12) [0x1BA0B8]</title>
@@ -33381,7 +33381,7 @@
     <description>Ash-load differential pressure correction map for engine protection regeneration thresholds. (Bosch A2L: PFltRgn_pEngPrtAshCor_MAP, function PFltRgn_Dem; A2L text: "Aschekorrektur für Motorschutzregenerationsschwellen"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1E62" flags="0x0">
-    <title>Regeneration Engine Protection Maximum Pressure Map [PFltRgn_pEngPrtMax_MAP] (2x2) [0x1E8D0C] {copy order unconfirmed}</title>
+    <title>Regeneration Engine Protection Maximum Pressure Map [PFltRgn_pEngPrtMax_MAP] (2x2) [0x1E8D0C]</title>
     <CATEGORYMEM index="0" category="149" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8D08" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -33418,7 +33418,7 @@
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
-    <description>Map in module PFltRgn_Dem defining the upper engine protection pressure threshold in hPa during DPF regeneration as a function of engine speed (Epm_nEng) and unbalanced setpoint injection quantity (InjCtl_qSetUnBal). (Bosch A2L: PFltRgn_pEngPrtMax_MAP, function PFltRgn_Dem; A2L text: "Obere Druckschwelle Motorschutz"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+    <description>Map in module PFltRgn_Dem defining the upper engine protection pressure threshold in hPa during DPF regeneration as a function of engine speed (Epm_nEng) and unbalanced setpoint injection quantity (InjCtl_qSetUnBal). (Bosch A2L: PFltRgn_pEngPrtMax_MAP, function PFltRgn_Dem; A2L text: "Obere Druckschwelle Motorschutz"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); copy order confirmed via TriCore code 0x80069ACC. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1E63" flags="0x0">
     <title>PFltRgn_pEngPrtMin_MAP (2x2) [0x1E8D20] {copy order unconfirmed}</title>
@@ -35866,7 +35866,7 @@
     <description>Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for metering unit rail pressure control during high-pressure testing as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpHpTst_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für Druckregelung über Zumesseinheit während HpTst"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1FD4" flags="0x0">
-    <title>Metering Unit Negative Large Signal Proportional [Rail_MeUnCtlPKpNeg_CUR] (13x1) [0x1ED55E] {copy order unconfirmed}</title>
+    <title>Metering Unit Negative Large Signal Proportional [Rail_MeUnCtlPKpNeg_CUR] (13x1) [0x1ED55E]</title>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ED544" mmedelementsizebits="16" mmedcolcount="13" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -35902,10 +35902,10 @@
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
-    <description>Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for negative large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpNeg_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für negative Großsignale für die Druckregelung über Zumesseinheit"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+    <description>Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for negative large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpNeg_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für negative Großsignale für die Druckregelung über Zumesseinheit"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); copy order confirmed via TriCore code 0x800726B4. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1FD5" flags="0x0">
-    <title>Metering Unit Positive Large Signal Proportional [Rail_MeUnCtlPKpPos_CUR] (13x1) [0x1ED594] {copy order unconfirmed}</title>
+    <title>Metering Unit Positive Large Signal Proportional [Rail_MeUnCtlPKpPos_CUR] (13x1) [0x1ED594]</title>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ED57A" mmedelementsizebits="16" mmedcolcount="13" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -35941,7 +35941,7 @@
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
-    <description>Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for positive large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpPos_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für positive Großsignale für die Druckregelung über Zumesseinheit"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+    <description>Curve in module Rail_CtlLoopParaMeUn specifying the proportional gain in mm^3/s/bar for positive large signals in metering unit rail pressure control as a function of engine speed (Epm_nEng). (Bosch A2L: Rail_MeUnCtlPKpPos_CUR, function Rail_CtlLoopParaMeUn; A2L text: "P-Verstärkung für positive Großsignale für die Druckregelung über Zumesseinheit"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); copy order confirmed via TriCore code 0x8007269C. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1FD6" flags="0x0">
     <title>Rail Metering Unit Small Signal P Gain [Rail_MeUnCtlPKp_CUR] (13x1) [0x1ED5CA]</title>
@@ -36139,7 +36139,7 @@
     <description>(Bosch A2L: Rail_PCVCtlIKiNeg_CUR, function Rail_CtlLoopParaPCV; A2L text: "I-Verstärkung für negative Großsignale für die Druckregelung über Druckregelventil"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1FE2" flags="0x0">
-    <title>Rail Pressure Valve Pos Large Signal I Gain [Rail_PCVCtlIKiPos_CUR] (13x1) [0x1ED686] {copy order unconfirmed}</title>
+    <title>Rail Pressure Valve Pos Large Signal I Gain [Rail_PCVCtlIKiPos_CUR] (13x1) [0x1ED686]</title>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ED66C" mmedelementsizebits="16" mmedcolcount="13" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -36175,7 +36175,7 @@
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
-    <description>Integral gain curve for positive large-signal rail pressure control via the pressure control valve versus engine speed. (Bosch A2L: Rail_PCVCtlIKiPos_CUR, function Rail_CtlLoopParaPCV; A2L text: "I-Verstärkung für positive Großsignale für die Druckregelung über Druckregelventil"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+    <description>Integral gain curve for positive large-signal rail pressure control via the pressure control valve versus engine speed. (Bosch A2L: Rail_PCVCtlIKiPos_CUR, function Rail_CtlLoopParaPCV; A2L text: "I-Verstärkung für positive Großsignale für die Druckregelung über Druckregelventil"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); copy order confirmed via TriCore code 0x800728C6. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1FE3" flags="0x0">
     <title>Rail Pressure Valve Small Signal I Gain [Rail_PCVCtlIKi_CUR] (13x1) [0x1ED6BC]</title>
@@ -37809,7 +37809,7 @@
     <description>(Bosch A2L: Rail_pSetPointAPSCorRgnX_AXIS, function Rail_SetPointEnvCorRgn; A2L text: "Stützstellenverteilung für die druckabhängigen Gruppenkorrekturfelder Rail_pSetPointAPSCor%Rgn_GMAP für die Eingangsgröße Epm_nEng"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2055" flags="0x0">
-    <title>Rail_pSetPointATSCStrt_MAP (2x2) [0x1F0AD0] {copy order unconfirmed}</title>
+    <title>Rail_pSetPointATSCStrt_MAP (2x2) [0x1F0AD0]</title>
     <CATEGORYMEM index="0" category="10" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F0ACC" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -37846,7 +37846,7 @@
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
-    <description>(Bosch A2L: Rail_pSetPointATSCStrt_MAP, function Rail_SetPointAddCor; A2L text: "Atmosphärentemperatur Basiskennfeld der Raildrucksollwertkorrektur abhängig von Motordrehzahl und Einspritzmenge"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+    <description>(Bosch A2L: Rail_pSetPointATSCStrt_MAP, function Rail_SetPointAddCor; A2L text: "Atmosphärentemperatur Basiskennfeld der Raildrucksollwertkorrektur abhängig von Motordrehzahl und Einspritzmenge"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data); copy order confirmed via TriCore code 0x80075FAA. Verify before editing.]</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2056" flags="0x0">
     <title>Rail_pSetPointETSCorRgnX_AXIS (2x1) [0x1F0ADA] {copy order unconfirmed} {shared axis}</title>
@@ -46201,6 +46201,986 @@
     </XDFAXIS>
     <description>Converts raw accelerator pedal sensor voltage into a linearized accelerator pedal position percentage. (Bosch A2L: APP_rLinAPP_CUR, module APP_VD, Axes: APP_uUnJit_mp).</description>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x2584" flags="0x0">
+    <title>InjCrv_qPoI2ETSCor_MAP (6x7) [0x18B544]</title>
+    <CATEGORYMEM index="0" category="9" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18B538" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <indexcount>6</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18B52A" mmedelementsizebits="16" mmedcolcount="7" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>7</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18B544" mmedelementsizebits="16" mmedrowcount="7" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: InjCrv_qPoI2ETSCor_MAP, function InjCrv_PoI2EnvCor; A2L text: "motortemperaturabhängiges Mengenkorrekturkennfeld für PoI2"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2585" flags="0x0">
+    <title>Rail_facSetPointAPSCorRgn_AXIS (8x1) [0x18C24C] {shared axis}</title>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>8</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18C24C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>hPa</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: Rail_facSetPointAPSCorRgn_AXIS, function Rail_SetPointEnvCorSlowRgn; A2L text: "Stützstellenverteilung für die atmosphärendruckabhängigen Korrekturkennlinien"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2586" flags="0x0">
+    <title>InjCrv_facPoI2ETSQCorStrt_CUR (2x1) [0x18C2B6]</title>
+    <CATEGORYMEM index="0" category="9" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18C2B2" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg C</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18C2B6" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.000122070312">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: InjCrv_facPoI2ETSQCorStrt_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "Motortemperaturabhängige Mengenkorrekturkennlinie für Nacheinspritzung 2 im Startzustand."). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2587" flags="0x0">
+    <title>InjCrv_facPoI2ETSSOECor_CUR (6x1) [0x197776]</title>
+    <CATEGORYMEM index="0" category="9" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x19776A" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg C</units>
+      <indexcount>6</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x197776" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.000122070312">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: InjCrv_facPoI2ETSSOECor_CUR, function InjCrv_PoI2EnvCorSlow; A2L text: "motortemperaturabhängige Ansteuerbeginnkorrekturkennlinie für PoI2"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x258A" flags="0x0">
+    <title>ASMod_phiSOIRefRgn_MAP (2x2) [0x1A3E1A] {copy order unconfirmed}</title>
+    <CATEGORYMEM index="0" category="19" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A3E16" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <indexcount>2</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A3E12" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A3E1A" mmedelementsizebits="16" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg CrS</units>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.02197265625">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: ASMod_phiSOIRefRgn_MAP, function ASMod_Eng; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x259D" flags="0x0">
+    <title>Air Control Min Mass Deviation Map [AirCtl_mMinDvt_MAP] (6x6) [0x1B0D88]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0D7C" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <indexcount>6</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0D70" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>6</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0D88" mmedelementsizebits="16" mmedrowcount="6" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/Hub</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>Minimum permitted air mass deviation threshold as a function of engine speed and monitored injection quantity. (Bosch A2L: AirCtl_mMinDvt_MAP, function AirCtl_Mon; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x259F" flags="0x0">
+    <title>AirCtl_stPrioMon_CA (31x1) [0x1B1CC2]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>31</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <LABEL index="16" value="16" />
+      <LABEL index="17" value="17" />
+      <LABEL index="18" value="18" />
+      <LABEL index="19" value="19" />
+      <LABEL index="20" value="20" />
+      <LABEL index="21" value="21" />
+      <LABEL index="22" value="22" />
+      <LABEL index="23" value="23" />
+      <LABEL index="24" value="24" />
+      <LABEL index="25" value="25" />
+      <LABEL index="26" value="26" />
+      <LABEL index="27" value="27" />
+      <LABEL index="28" value="28" />
+      <LABEL index="29" value="29" />
+      <LABEL index="30" value="30" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B1CC2" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="31" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>0</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: AirCtl_stPrioMon_CA, function AirCtl_Mon; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25BC" flags="0x0">
+    <title>FMA_qAdapIni_GMAP (8x8) [0x1C1F2A] {shared axis not confirmed}</title>
+    <CATEGORYMEM index="0" category="105" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>8</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>8</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1F2A" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: FMA_qAdapIni_GMAP, function FMA_ErrMod; A2L text: "Initialisierungskennfeld"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25BF" flags="0x0">
+    <title>GlwCtl_tGlwEngRun_CUR (8x1) [0x1C2A56]</title>
+    <CATEGORYMEM index="0" category="112" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C2A46" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg C</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C2A56" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg C</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: GlwCtl_tGlwEngRun_CUR, function GlwCtl_tCtl; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25C1" flags="0x0">
+    <title>InjCrv_tiPoI2APSCorRgnX_AXIS (10x1) [0x1D3EF4] {shared axis}</title>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>10</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D3EF4" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: InjCrv_tiPoI2APSCorRgnX_AXIS, function InjCrv_PoI2EnvCorRgn; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25C5" flags="0x0">
+    <title>PCR_stDesMonEOMMsk_CA (2x1) [0x1E4240]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>2</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E4240" mmedelementsizebits="32" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>0</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: PCR_stDesMonEOMMsk_CA, function PCR_DesValCalc; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25C6" flags="0x0">
+    <title>PCR_stDesValEOMMsk_CA (2x1) [0x1E4248]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>2</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E4248" mmedelementsizebits="32" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>0</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: PCR_stDesValEOMMsk_CA, function PCR_DesValCalc; A2L text: "Bitmaske zum Selektieren der relevanten Regenerationsanforderungen für die Sollwertberechnung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25CE" flags="0x0">
+    <title>PCR_rGovMaxDynCorr_MAP (10x10) [0x1E5B78]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E5B64" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>10</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E5B50" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>hPa</units>
+      <indexcount>10</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E5B78" mmedelementsizebits="16" mmedrowcount="10" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>%</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01220703125">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: PCR_rGovMaxDynCorr_MAP, function PCR_Gov; A2L text: "Korrektur dynamisches Max-Stellgrößenlimit über Höhe"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25CF" flags="0x0">
+    <title>PCR_tiGovOffDelLP_CUR (4x1) [0x1E651A]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E6512" mmedelementsizebits="16" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>4</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E651A" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>s</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: PCR_tiGovOffDelLP_CUR, function PCR_GovLP; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25D0" flags="0x0">
+    <title>PFltRgn_tiLckRgn_CA (7x1) [0x1E8AFC] {copy order unconfirmed}</title>
+    <CATEGORYMEM index="0" category="149" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>7</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E8AFC" mmedelementsizebits="32" mmedrowcount="1" mmedcolcount="7" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>s</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: PFltRgn_tiLckRgn_CA, function PFltRgn_Co; A2L text: "Sperrzeit nach maximaler Regenerationsdauer überschritten, abhängig vom Regenerationszustand"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25D3" flags="0x0">
+    <title>Rail_pSetPointATSCorRgnY_AXIS (2x1) [0x1F1494] {copy order unconfirmed} {shared axis}</title>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>2</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F1494" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: Rail_pSetPointATSCorRgnY_AXIS, function Rail_SetPointEnvCorRgn; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25D4" flags="0x0">
+    <title>Rail_pSetPointETSCor1Rgn_GMAP (2x2) [0x1F14C0] {copy order unconfirmed} {shared axis not confirmed}</title>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>2</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F0ADA" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F14C0" mmedelementsizebits="16" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>bar</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: Rail_pSetPointETSCor1Rgn_GMAP, function Rail_SetPointEnvCorRgn; A2L text: "Motortemperaturabhängiger Basiswert für die Korrektur der Raildrucksollwertbildung für die Regenerationsstufe 2"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25D6" flags="0x0">
+    <title>Steering Pump Angle Torque Factor Map [StAPmp_facTrqPhiSTE_MAP] (2x2) [0x1F2412]</title>
+    <CATEGORYMEM index="0" category="164" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F240E" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg StWhl</units>
+      <indexcount>2</indexcount>
+      <decimalpl>4</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.03125">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F240A" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg StWhl/s</units>
+      <indexcount>2</indexcount>
+      <decimalpl>4</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.03125">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2412" mmedelementsizebits="16" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.000122070312">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>Power steering pump load torque factor map based on steering wheel angle and angular velocity. (Bosch A2L: StAPmp_facTrqPhiSTE_MAP, function StAPmp_TrqLoad; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25D9" flags="0x0">
+    <title>TCPrt_facChrgPmpP_MAP (2x2) [0x1F2E10] {copy order unconfirmed}</title>
+    <CATEGORYMEM index="0" category="169" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2E0C" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>hPa</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2E08" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2E10" mmedelementsizebits="16" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.0078125">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: TCPrt_facChrgPmpP_MAP, function TCPrt_ChrgPmpGov; A2L text: "Kennfeld für Adaptionsfaktor der P-Verstärkung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked); an identical copy exists nearby, order within the series is not confirmed. Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x25EB" flags="0x0">
+    <title>KL_OZTEMPKL (2x1) [0x1F882C]</title>
+    <CATEGORYMEM index="0" category="188" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8828" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <indexcount>2</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F882C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>°C</units>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: KL_OZTEMPKL, function ozgg; A2L text: "Für die Öltemperatur-Berechnung QLT"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x260B" flags="0x0">
+    <title>K_QVH2O_BT (16x1) [0x1F99CA]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>16</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <LABEL index="1" value="1" />
+      <LABEL index="2" value="2" />
+      <LABEL index="3" value="3" />
+      <LABEL index="4" value="4" />
+      <LABEL index="5" value="5" />
+      <LABEL index="6" value="6" />
+      <LABEL index="7" value="7" />
+      <LABEL index="8" value="8" />
+      <LABEL index="9" value="9" />
+      <LABEL index="10" value="10" />
+      <LABEL index="11" value="11" />
+      <LABEL index="12" value="12" />
+      <LABEL index="13" value="13" />
+      <LABEL index="14" value="14" />
+      <LABEL index="15" value="15" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units>Index</units>
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F99CA" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: K_QVH2O_BT, function qvch2o; A2L text: "Ermittlung des Batterietyps aus der Variablen Batt_class (Array)"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x260E" flags="0x0">
+    <title>MoFTEng_tiMinTempIni_CUR (2x1) [0x1FD7A3]</title>
+    <CATEGORYMEM index="0" category="3" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FD7A1" mmedelementsizebits="8" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg C</units>
+      <indexcount>2</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.8-48">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <units />
+      <indexcount>1</indexcount>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FD7A3" mmedelementsizebits="8" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>s</units>
+      <decimalpl>2</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*5.12">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: MoFTEng_tiMinTempIni_CUR, function MoFTEng_Co; A2L text: "Initialisierung für Motorlaufzeit aus der Motortemperatur in der Funktionsüberwachung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2610" flags="0x0">
+    <title>PFltLd_dmSotEGROff_MAP (2x2) [0x1E77A8]</title>
+    <CATEGORYMEM index="0" category="149" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E77A4" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <indexcount>2</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E77A0" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E77A8" mmedelementsizebits="16" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>mg/s</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <description>(Bosch A2L: PFltLd_dmSotEGROff_MAP, function PFltLd_SotSim; A2L text: "Emissionsgrundkennfeld Partikelmassenstrom stationär bei abgeschalteter Abgasrückführung"). [edc17_locator: verified (TriCore code RE match at 0x80066866). Verify before editing.]</description>
+  </XDFTABLE>
   <XDFCONSTANT uniqueid="0x1000">
     <title>VSwCtl_rCtlValNrm_mp_Bypass.Vector [0x180A5A]</title>
     <CATEGORYMEM index="0" category="1" />
@@ -54073,18 +55053,6 @@
     </MATH>
     <description>(Bosch A2L: EGRVlvLP_stPwrStgDiaDis_C, function EGRVlv_DD; A2L text: "Maske zur Auswahl der Sperrbedingungen von Endstufediagnose"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1332">
-    <title>EGRVlv_PwmOut.swtPsInv_C [0x1A9077]</title>
-    <CATEGORYMEM index="0" category="25" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A9077" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: EGRVlv_PwmOut.swtPsInv_C, function EGRVlv_DD; A2L text: "Devlib-Diagnose Parameterstruktur./"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1344">
     <title>AirCtl_rEGRClgOn_C [0x1B0034]</title>
     <CATEGORYMEM index="0" category="11" />
@@ -54900,18 +55868,6 @@
       <VAR id="X" />
     </MATH>
     <description>(Bosch A2L: AirSys_pMaxAirSysTst_C, function AirSys_SysTst; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x13A2">
-    <title>AirSys_stMskCoEOMOpModeAirSysTst_C [0x1B8E48]</title>
-    <CATEGORYMEM index="0" category="11" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B8E48" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: AirSys_stMskCoEOMOpModeAirSysTst_C, function AirSys_SysTst; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x13A3">
     <title>AirSys_tiLoopMeanVal_C [0x1B8E4C]</title>
@@ -56412,18 +57368,6 @@
       <VAR id="X" />
     </MATH>
     <description>(Bosch A2L: DStgy_numPosOxi_C, function DStgy_Main; A2L text: "Arrayindex OxiCat Temperatur"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x142D">
-    <title>Conv_trqLdGnFacHysDec_C [0x1BA07E]</title>
-    <CATEGORYMEM index="0" category="62" />
-    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BA07E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>Nm</units>
-    <decimalpl>1</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X*0.1">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: Conv_trqLdGnFacHysDec_C, function Conv_LdCalc; A2L text: "Offset für die Senkung der Momentenlast"). [edc17_locator: bracketed (between verified neighbours at the same offset shift). Verify before editing.]</description>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x142F">
     <title>Conv_rTrq_C [0x1BA2A4]</title>
@@ -60805,18 +61749,6 @@
     </MATH>
     <description>(Bosch A2L: Com_dTestSig_C, function EngECU_Can; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x15D0">
-    <title>Com_swtCrCtlSpeed_C [0x1C064B]</title>
-    <CATEGORYMEM index="0" category="12" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C064B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: Com_swtCrCtlSpeed_C, function EngECU_Can; A2L text: ""). [edc17_locator: bracketed (between verified neighbours at the same offset shift). Verify before editing.]</description>
-  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x15D1">
     <title>Com_swtEngineRpm_C [0x1C064C]</title>
     <CATEGORYMEM index="0" category="12" />
@@ -64297,18 +65229,6 @@
     </MATH>
     <description>(Bosch A2L: FMA_tiDynThres_C, function FMA_Monitor; A2L text: "Wartezeit bis der FMA-Einspritzmengendynamikstatus nach Ende der Einspritzmengenänderung zurückgesetzt wird"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1731">
-    <title>SCRChk_facEtaEstOfs2_C [0x1C1E0E]</title>
-    <CATEGORYMEM index="0" category="53" />
-    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1E0E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units />
-    <decimalpl>4</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X*0.01">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: SCRChk_facEtaEstOfs2_C, function SCRChk_NOxEff; A2L text: "Offset für die geschätzte Wirkungsgradschwelle im Temperaturbereich 2"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1734">
     <title>Com_RawMuxValId_C [0x1C1FCE]</title>
     <CATEGORYMEM index="0" category="12" />
@@ -64717,18 +65637,6 @@
     </MATH>
     <description>(Bosch A2L: FanCtl_tGbxOilDfl_C, function FanCtl_Spd; A2L text: "Getriebeöltemp. Ersatzwert"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x175C">
-    <title>FanCtl_tiDebRgnActv_C [0x1C226A]</title>
-    <CATEGORYMEM index="0" category="108" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C226A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>ms</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X*10">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: FanCtl_tiDebRgnActv_C, function FanCtl_Spd; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x175D">
     <title>FanCtl_tiMinAftRunOfs_C [0x1C226C]</title>
     <CATEGORYMEM index="0" category="108" />
@@ -64860,30 +65768,6 @@
       <VAR id="X" />
     </MATH>
     <description>(Bosch A2L: Fan_rPsDisbl_C, function Fan_DD; A2L text: "Ersatzwert für das Ausgangstastverhältnis bei abgeschalteten Lüftern"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1769">
-    <title>Fan_stPsDiaDisbl_C [0x1C22D2]</title>
-    <CATEGORYMEM index="0" category="109" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C22D2" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: Fan_stPsDiaDisbl_C, function Fan_DD; A2L text: "Maske zur Auswahl der Bedingungen, unter denen die Diagnose für Lüfter 1 gesperrt werden muss"). [edc17_locator: bracketed (between verified neighbours at the same offset shift). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x176A">
-    <title>Fan_stPsDisbl_C [0x1C22D3]</title>
-    <CATEGORYMEM index="0" category="109" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C22D3" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: Fan_stPsDisbl_C, function Fan_DD; A2L text: "Maske zur Auswahl der Sperrbedingungen der Endstufe für Lüfter 1"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x176B">
     <title>Fan_tiAfterrun_C [0x1C22D4]</title>
@@ -71101,18 +71985,6 @@
     </MATH>
     <description>(Bosch A2L: LSU_PwmOut.swtPsInv_C, function LSU_DDHtr; A2L text: "Struktur, welche die Kalibrierungsparameter für die Heizer-Endstufendiagnose enthält/"). [edc17_locator: bracketed (between verified neighbours at the same offset shift). Verify before editing.]</description>
   </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1A70">
-    <title>LSU_stHtrPwrStgSel_C [0x1D5C45]</title>
-    <CATEGORYMEM index="0" category="135" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1D5C45" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: LSU_stHtrPwrStgSel_C, function LSU_DDHtr; A2L text: "Statuswort"). [edc17_locator: bracketed (between verified neighbours at the same offset shift). Verify before editing.]</description>
-  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1A73">
     <title>LSU_uBattNominal_C [0x1D5C50]</title>
     <CATEGORYMEM index="0" category="135" />
@@ -73236,18 +74108,6 @@
       <VAR id="X" />
     </MATH>
     <description>(Bosch A2L: Exh_tPFltUsB2_C, function ASMod_Adapt; A2L text: "Vorgabewert für die Botschaft Exh_tPFltUsB2"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1B40">
-    <title>HCUn_dqDem_C [0x1D7BA0]</title>
-    <CATEGORYMEM index="0" category="140" />
-    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D7BA0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>mg/s</units>
-    <decimalpl>3</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X*0.1">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: HCUn_dqDem_C, function ASMod_Adapt; A2L text: "Applikationswert HC Gesamtmenge"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1B41">
     <title>InjCrv_phiMI1DesB1_C [0x1D7BA4]</title>
@@ -76441,18 +77301,6 @@
     </MATH>
     <description>(Bosch A2L: PCR_PT20CorKp_C, function PCR_DesValCalc; A2L text: ""). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1C94">
-    <title>Low Pressure Boost Desired Positive Rate Limit [PCR_dpDesValCalcLPLim.Pos_C] [0x1E428C]</title>
-    <CATEGORYMEM index="0" category="146" />
-    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E428C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>hPa/s</units>
-    <decimalpl>4</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X*0.015258789062">
-      <VAR id="X" />
-    </MATH>
-    <description>Positive rate limit for the low-pressure stage boost desired value calculation. (Bosch A2L: PCR_dpDesValCalcLPLim.Pos_C, function PCR_DesValCalcLP; A2L text: "/"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1C95">
     <title>Low Pressure Boost Desired Negative Rate Limit [PCR_dpDesValCalcLPLim.Neg_C] [0x1E4290]</title>
     <CATEGORYMEM index="0" category="146" />
@@ -78072,18 +78920,6 @@
       <VAR id="X" />
     </MATH>
     <description>(Bosch A2L: PCV_swtNoChkRefActrTst_C, function PCV_ActrTst; A2L text: "Schalter zur Deaktivierung von Überprüfungen bestimmter Betriebsbedingungen"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1D50">
-    <title>PCV_tiDelMeasActrTst_C [0x1E70C4]</title>
-    <CATEGORYMEM index="0" category="148" />
-    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E70C4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>ms</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X*10">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: PCV_tiDelMeasActrTst_C, function PCV_ActrTst; A2L text: "Verzögerungszeit für die Auswertung"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D51">
     <title>PCV_tiMaxActrTst_C [0x1E70C8]</title>
@@ -82668,30 +83504,6 @@
       <VAR id="X" />
     </MATH>
     <description>(Bosch A2L: Exh_SRCPPFltUs.uMax_C, function PPFltUs_DD; A2L text: "/"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1F25">
-    <title>ECBVlv_stPsDiaDisbl_C [0x1EA15A]</title>
-    <CATEGORYMEM index="0" category="22" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1EA15A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: ECBVlv_stPsDiaDisbl_C, function ECBVlv_DD; A2L text: "Applikationsparameter zur Sperrung der Diagnose der Endstufe für den AGR-Kühler-Bypassventilsteller unter bestimmten Batterie- und Motorbedingungen"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x1F26">
-    <title>ECBVlv_stPsDisbl_C [0x1EA15B]</title>
-    <CATEGORYMEM index="0" category="22" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1EA15B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>0</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: ECBVlv_stPsDisbl_C, function ECBVlv_DD; A2L text: "Applikationsparameter zur Sperrung der Endstufe für den AGR-Kühler-Bypassventilsteller unter bestimmten Batterie- und Motorbedingungen"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1F28">
     <title>Exh_numCntBckPPFltUs_C [0x1EA1A0]</title>
@@ -96781,18 +97593,6 @@
     </MATH>
     <description>(Bosch A2L: K_TQVCC, function aepsockor; A2L text: "Dauer der CC-Meldung infolge QVC"). [edc17_locator: bracketed (between verified neighbours at the same offset shift). Verify before editing.]</description>
   </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x24BE">
-    <title>S_ENERGYKLST [0x1F95BF]</title>
-    <CATEGORYMEM index="0" category="189" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F95BF" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>1</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: S_ENERGYKLST, function aepsockor; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x24BF">
     <title>S_PMTABSMN [0x1F95C0]</title>
     <CATEGORYMEM index="0" category="189" />
@@ -96876,18 +97676,6 @@
       <VAR id="X" />
     </MATH>
     <description>(Bosch A2L: K_BNSCTRINC, function aepspgw; A2L text: "Konstante Counter Bordnetzspannungsplausibilisierung"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x24CA">
-    <title>K_BNSMX [0x1F9635]</title>
-    <CATEGORYMEM index="0" category="178" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F9635" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>-</units>
-    <decimalpl>1</decimalpl>
-    <outputtype>1</outputtype>
-    <MATH equation="X">
-      <VAR id="X" />
-    </MATH>
-    <description>(Bosch A2L: K_BNSMX, function aepspgw; A2L text: "Schwelle Bordnetz instabil"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x24CB">
     <title>K_BNSUBMAX [0x1F9636]</title>
@@ -98580,5 +99368,1433 @@
       <VAR id="X" />
     </MATH>
     <description>PT1 filter time constant for negative fuel quantity gradient in the upper operating range. (Bosch A2L: InjCrv_tiUppNegPT1_C, function InjCrv_MIAddCor; A2L text: "dq filter time constant neg. slope high range"). [edc17_locator: verified (own evidence: code reference width, map structure and/or data). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2583">
+    <title>MoFInjDat_ctDebQntErr_C [0x180B41]</title>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x180B41" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: MoFInjDat_ctDebQntErr_C, function MoFInjDat_GetInj; A2L text: "Fehlerzählerendwert Menge der Ebene 1 unplausibel in der Funktionsüberwachung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2588">
+    <title>APP_GradCondDeb.tiHiLo_C [0x1A0E86]</title>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A0E86" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: APP_GradCondDeb.tiHiLo_C, function APP_PlausBrk; A2L text: "Entprellzeiten für Gradientenbedingung bei Fahrpedal/Bremse Plausibilisierung/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2589">
+    <title>EGRVlv_rActB2_C [0x1A2A68]</title>
+    <CATEGORYMEM index="0" category="25" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A2A68" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01220703125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EGRVlv_rActB2_C, function ASMod_Adapt; A2L text: "Vorgabewert für die Botschaft EGRVlv_rActB2"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x258B">
+    <title>ASMod_vscKinOfsSlw_C [0x1A5AFE]</title>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A5AFE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.00000001">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ASMod_vscKinOfsSlw_C, function ASMod_TempPipeSlw; A2L text: "Offsetwert für kinematische Viskosität"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x258C">
+    <title>ASMod_tiHPTrbnDynPT1_C [0x1A67A0]</title>
+    <CATEGORYMEM index="0" category="19" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A67A0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ASMod_tiHPTrbnDynPT1_C, function ASMod_TwinTrbn; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x258D">
+    <title>EMDmpPWM0_ATS.LowLim_C [0x1A8A4A]</title>
+    <CATEGORYMEM index="0" category="28" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A4A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01220703125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EMDmpPWM0_ATS.LowLim_C, function ATS_Std; A2L text: "/Untere Grenze für das Monitoring"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x258E">
+    <title>EMDmpPWM0_ATS.UpLim_C [0x1A8A4C]</title>
+    <CATEGORYMEM index="0" category="28" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A4C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01220703125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EMDmpPWM0_ATS.UpLim_C, function ATS_Std; A2L text: "/Obere Grenze für das Monitoring"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x258F">
+    <title>EMDmpPWM1_ATS.LowLim_C [0x1A8A5A]</title>
+    <CATEGORYMEM index="0" category="29" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A5A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01220703125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EMDmpPWM1_ATS.LowLim_C, function ATS_Std; A2L text: "/Untere Grenze für das Monitoring"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2590">
+    <title>EMDmpPWM1_ATS.UpLim_C [0x1A8A5C]</title>
+    <CATEGORYMEM index="0" category="29" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A5C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01220703125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EMDmpPWM1_ATS.UpLim_C, function ATS_Std; A2L text: "/Obere Grenze für das Monitoring"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2591">
+    <title>EMDmpPWM1_ATS.CnvOfs_C [0x1A8A64]</title>
+    <CATEGORYMEM index="0" category="29" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A64" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EMDmpPWM1_ATS.CnvOfs_C, function ATS_Std; A2L text: "/Offset für die Umrechnung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2592">
+    <title>EMDmpPWM1_ATS.DfltVal_C [0x1A8A66]</title>
+    <CATEGORYMEM index="0" category="29" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A66" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EMDmpPWM1_ATS.DfltVal_C, function ATS_Std; A2L text: "/Vorgabewert für standbytest"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2593">
+    <title>EngStA_ATS.LimitTypeMsk_C [0x1A8A68]</title>
+    <CATEGORYMEM index="0" category="42" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A8A68" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EngStA_ATS.LimitTypeMsk_C, function ATS_Std; A2L text: "/Tester Anforderungs Überwachungs Maske für Steller"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2594">
+    <title>EngStA_ATS.CnvNorm_C [0x1A8A69]</title>
+    <CATEGORYMEM index="0" category="42" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A8A69" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EngStA_ATS.CnvNorm_C, function ATS_Std; A2L text: "/Normierung für die Umrechnung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2595">
+    <title>EngStA_ATS.LowLim_C [0x1A8A6A]</title>
+    <CATEGORYMEM index="0" category="42" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A6A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EngStA_ATS.LowLim_C, function ATS_Std; A2L text: "/Untere Grenze für das Monitoring"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2596">
+    <title>EngStA_ATS.UpLim_C [0x1A8A6C]</title>
+    <CATEGORYMEM index="0" category="42" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A6C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EngStA_ATS.UpLim_C, function ATS_Std; A2L text: "/Obere Grenze für das Monitoring"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2597">
+    <title>EngStA_ATS.CnvFac_C [0x1A8A70]</title>
+    <CATEGORYMEM index="0" category="42" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8A70" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: EngStA_ATS.CnvFac_C, function ATS_Std; A2L text: "/Faktor für die Umrechnung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2598">
+    <title>ShtrPWM_ATS.LowLim_C [0x1A8ABA]</title>
+    <CATEGORYMEM index="0" category="38" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A8ABA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01220703125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ShtrPWM_ATS.LowLim_C, function ATS_Std; A2L text: "Steller Test ShtrPWM_ATS/Untere Grenze für das Monitoring"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2599">
+    <title>Adc_idxUCatUsTIA_C [0x1A9008]</title>
+    <CATEGORYMEM index="0" category="46" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A9008" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Adc_idxUCatUsTIA_C, function AdcHal; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x259A">
+    <title>Adc_idxUHtrPLDiaIA_C [0x1A900A]</title>
+    <CATEGORYMEM index="0" category="46" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A900A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Adc_idxUHtrPLDiaIA_C, function AdcHal; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x259B">
+    <title>Adc_idxUPmpPIA_C [0x1A900E]</title>
+    <CATEGORYMEM index="0" category="46" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A900E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Adc_idxUPmpPIA_C, function AdcHal; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x259C">
+    <title>AirCtl_rEGRPreCtlMin_C [0x1A9408]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1A9408" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01220703125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_rEGRPreCtlMin_C, function AirCtl_CtlValCalc; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x259E">
+    <title>AirCtl_nHealHi_C [0x1B0DD0]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B0DD0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.5">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_nHealHi_C, function AirCtl_Mon; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A0">
+    <title>AirCtl_tClntCldHi_C [0x1B1D10]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B1D10" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg C</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1-273.14">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_tClntCldHi_C, function AirCtl_Mon; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A1">
+    <title>AirCtl_tClntCldLo_C [0x1B1D12]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B1D12" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg C</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1-273.14">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_tClntCldLo_C, function AirCtl_Mon; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A2">
+    <title>AirCtl_tClntWrmHi_C [0x1B1D14]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B1D14" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg C</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1-273.14">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_tClntWrmHi_C, function AirCtl_Mon; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A3">
+    <title>AirCtl_tiHiQntDlyLoHiLP_C [0x1B1E86]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B1E86" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_tiHiQntDlyLoHiLP_C, function AirCtl_MonLP; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A4">
+    <title>AirCtl_stGovEOMMsk2_C [0x1B210C]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B210C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_stGovEOMMsk2_C, function AirCtl_Gov; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A5">
+    <title>AirCtl_tiGovLPDvtMaxDebDef_C [0x1B9070]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B9070" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_tiGovLPDvtMaxDebDef_C, function AirCtl_MonLP; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A6">
+    <title>AirCtl_tiGovLPDvtMaxDebOk_C [0x1B9072]</title>
+    <CATEGORYMEM index="0" category="11" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B9072" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: AirCtl_tiGovLPDvtMaxDebOk_C, function AirCtl_MonLP; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A7">
+    <title>CThmst_PwmOut.swtPsInv_C [0x1B95A1]</title>
+    <CATEGORYMEM index="0" category="24" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B95A1" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: CThmst_PwmOut.swtPsInv_C, function CThmst_DD; A2L text: "Struktur, die Parameter zur Fehlerbehandlung der PWM-Ausgangsendstufe für den Kühlmittelthermostatsteller enthält/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A8">
+    <title>CThmst_stPwrStgDiaDis_C [0x1B95E6]</title>
+    <CATEGORYMEM index="0" category="24" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B95E6" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: CThmst_stPwrStgDiaDis_C, function CThmst_DD; A2L text: "Applikationsparameter zur Sperrung der Diagnose der Endstufe für den Kühlmittelthermostatsteller unter bestimmten Batterie- und Motorbedingungen"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25A9">
+    <title>CEngDsT_qMinEnaDynTst_C [0x1B987A]</title>
+    <CATEGORYMEM index="0" category="52" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B987A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>mg/hub</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: CEngDsT_qMinEnaDynTst_C, function CEngDsT_VDDynTst; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25AA">
+    <title>SCRAd_mskAdapNgv1_C [0x1B9F52]</title>
+    <CATEGORYMEM index="0" category="53" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B9F52" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: SCRAd_mskAdapNgv1_C, function SCRAd_NOxAdap; A2L text: "Maske für die Verringerung von SCRAd_facUQtyAdapRaw_mp"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25AB">
+    <title>CoEng_vSoftShOffMax_C [0x1B9F54]</title>
+    <CATEGORYMEM index="0" category="61" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B9F54" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>km/h</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: CoEng_vSoftShOffMax_C, function CoEng_Mon; A2L text: "Schwelle für Fahrgeschwindigkeit um Soft shut off zu aktivieren"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25AC">
+    <title>DSM_tiDlyStandBy_C [0x1BA284]</title>
+    <CATEGORYMEM index="0" category="197" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BA284" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: DSM_tiDlyStandBy_C, function DSM_Conf; A2L text: "Verzögerung beim Zurücksetzen des Bits11 von DSM_DisblMode_mp"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25AD">
+    <title>K_MD_ELMOTENTL [0x1BB60E]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BB60E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Nm</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_MD_ELMOTENTL, function elmotentl; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25AE">
+    <title>ETClb_lDelta_C [0x1BBBA0]</title>
+    <CATEGORYMEM index="0" category="80" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BBBA0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>m</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ETClb_lDelta_C, function ETClb_Lib; A2L text: "Toleranz beim Streckenvergleich für Begrenzung der Lernhäufigkeit"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25AF">
+    <title>ETClb_lLrnDelta_C [0x1BBBA4]</title>
+    <CATEGORYMEM index="0" category="80" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1BBBA4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>m</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ETClb_lLrnDelta_C, function ETClb_Lib; A2L text: "Länge des Streckenintervalls zur Begrenzung der Lernhäufigkeit"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B0">
+    <title>ETCtl_numTempSensOutrLp_C [0x1C0290]</title>
+    <CATEGORYMEM index="0" category="81" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C0290" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ETCtl_numTempSensOutrLp_C, function ETCtl_OutrLp; A2L text: "Index zur Auswahl der Temperatur vor dem Partikelfilter aus dem Abgastemperaturfeld"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B1">
+    <title>Com_tEngLimHi_C [0x1C0732]</title>
+    <CATEGORYMEM index="0" category="12" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C0732" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg C</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1-273.14">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Com_tEngLimHi_C, function EngECU_co; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B2">
+    <title>ErrLmp_stPsMILDiaDisbl_C [0x1C17C8]</title>
+    <CATEGORYMEM index="0" category="100" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C17C8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ErrLmp_stPsMILDiaDisbl_C, function ErrLmp_DD; A2L text: "Statuswort für Endstufendiagnose-Deaktivierung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B3">
+    <title>ErrLmp_stPsMILDisbl_C [0x1C17C9]</title>
+    <CATEGORYMEM index="0" category="100" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C17C9" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ErrLmp_stPsMILDisbl_C, function ErrLmp_DD; A2L text: "Statuswort für Endstufen-Aktivierung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B4">
+    <title>ErrLmp_SVS.nThres_C [0x1C17CC]</title>
+    <CATEGORYMEM index="0" category="100" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C17CC" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.5">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ErrLmp_SVS.nThres_C, function ErrLmp_DD; A2L text: "Lampentest Parameterstruktur für SVS Lampe/Drehzahl zum Ausschalten des Fehlerlamptests"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B5">
+    <title>ErrLmp_SVS.tiBln_C [0x1C17D4]</title>
+    <CATEGORYMEM index="0" category="100" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C17D4" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ErrLmp_SVS.tiBln_C, function ErrLmp_DD; A2L text: "Lampentest Parameterstruktur für SVS Lampe/Blinkperiodendauer für Status-MIL-Blinken"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B6">
+    <title>FanCtl_swtBattCor_C [0x1C1D6A]</title>
+    <CATEGORYMEM index="0" category="108" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1D6A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: FanCtl_swtBattCor_C, function FanCtl_Spd; A2L text: "Schalter zur Aktivierung Ubatt Korrektur (0...aus / 1...ein)"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B7">
+    <title>FMA_swtIC_C [0x1C1D6D]</title>
+    <CATEGORYMEM index="0" category="105" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C1D6D" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: FMA_swtIC_C, function FMA_CtlCalc; A2L text: "Schalter für Betriebsartauswahl der FMA (Indirect Control - Direct Control)"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B8">
+    <title>Fan_4WinDiagDeb.ct4WinErr1DebDef_C [0x1C1D6E]</title>
+    <CATEGORYMEM index="0" category="109" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C1D6E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Fan_4WinDiagDeb.ct4WinErr1DebDef_C, function Fan_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25B9">
+    <title>Fan_4WinDiagDeb.ct4WinErr2DebDef_C [0x1C1D6F]</title>
+    <CATEGORYMEM index="0" category="109" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C1D6F" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Fan_4WinDiagDeb.ct4WinErr2DebDef_C, function Fan_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25BA">
+    <title>Fan_4WinDiagDeb.ct4WinErr3DebDef_C [0x1C1D70]</title>
+    <CATEGORYMEM index="0" category="109" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C1D70" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Fan_4WinDiagDeb.ct4WinErr3DebDef_C, function Fan_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25BB">
+    <title>Fan_4WinDiagDeb.ct4WinErr4DebDef_C [0x1C1D71]</title>
+    <CATEGORYMEM index="0" category="109" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1C1D71" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Fan_4WinDiagDeb.ct4WinErr4DebDef_C, function Fan_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25BD">
+    <title>FMA_tiSwtPar_C [0x1C1FE8]</title>
+    <CATEGORYMEM index="0" category="105" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1FE8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: FMA_tiSwtPar_C, function FMA_ErrMod; A2L text: "Betriebszeit der FMA, nach der von schnellem auf langsames Lernen umgeschaltet wird"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25BE">
+    <title>FlFltDsP_tiRecDeb_C [0x1C23EC]</title>
+    <CATEGORYMEM index="0" category="111" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C23EC" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: FlFltDsP_tiRecDeb_C, function FlFltDsP_DD; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25C0">
+    <title>SCRMod_rPPMNOxUs_TC [0x1C3CE6]</title>
+    <CATEGORYMEM index="0" category="53" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C3CE6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: SCRMod_rPPMNOxUs_TC, function SCRMod_Eff; A2L text: "Testlabel"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25C2">
+    <title>InjCtl_tiInjQntPT1_C [0x1D47DC]</title>
+    <CATEGORYMEM index="0" category="9" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D47DC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: InjCtl_tiInjQntPT1_C, function Injctl_qCo; A2L text: "Zeitkonstante des PT1-Filters der Menge"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25C3">
+    <title>MeUn_tiPerUBattHi_C [0x1D7CCE]</title>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D7CCE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: MeUn_tiPerUBattHi_C, function MeUn_DDCo; A2L text: "Periodendauer der MeUn-PWM-Endstufe bei erhöhter Batteriespannung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25C4">
+    <title>PCR_PTrbChKp_C [0x1E423C]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E423C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>hpa/_rpm</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.000003051758">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PCR_PTrbChKp_C, function PCR_DesValCalc; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25C7">
+    <title>PCR_tT20Lim_C [0x1E4270]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E4270" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg C</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1-273.14">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PCR_tT20Lim_C, function PCR_DesValCalc; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25C8">
+    <title>PCR_WrmDT1Win.T1_C [0x1E4274]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E4274" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PCR_WrmDT1Win.T1_C, function PCR_DesValCalc; A2L text: "Parameter für DT1-Glied bei warmem Motor/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25C9">
+    <title>PCR_WrmDT1Win.Kd_C [0x1E4278]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E4278" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>1/1</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.000015258789">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PCR_WrmDT1Win.Kd_C, function PCR_DesValCalc; A2L text: "Parameter für DT1-Glied bei warmem Motor/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25CA">
+    <title>PCR_WrmDT1Win.KdPos_C [0x1E427C]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E427C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>1/1</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.000015258789">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PCR_WrmDT1Win.KdPos_C, function PCR_DesValCalc; A2L text: "Parameter für DT1-Glied bei warmem Motor/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25CB">
+    <title>Warm Engine Boost DT1 Negative Gain [PCR_WrmDT1Win.KdNeg_C] [0x1E4280]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E4280" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>1/1</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.000015258789">
+      <VAR id="X" />
+    </MATH>
+    <description>Negative derivative gain for the boost pressure desired-value DT1 element when the engine is warm. (Bosch A2L: PCR_WrmDT1Win.KdNeg_C, function PCR_DesValCalc; A2L text: "Parameter für DT1-Glied bei warmem Motor/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25CC">
+    <title>Warm Engine Boost DT1 Positive Window [PCR_WrmDT1Win.WinPos_C] [0x1E4284]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E4284" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>hPa</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>Positive threshold window for the boost pressure desired-value DT1 element when the engine is warm. (Bosch A2L: PCR_WrmDT1Win.WinPos_C, function PCR_DesValCalc; A2L text: "Parameter für DT1-Glied bei warmem Motor/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25CD">
+    <title>Warm Engine Boost DT1 Negative Window [PCR_WrmDT1Win.WinNeg_C] [0x1E4288]</title>
+    <CATEGORYMEM index="0" category="146" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E4288" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>hPa</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>Negative threshold window for the boost pressure desired-value DT1 element when the engine is warm. (Bosch A2L: PCR_WrmDT1Win.WinNeg_C, function PCR_DesValCalc; A2L text: "Parameter für DT1-Glied bei warmem Motor/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25D1">
+    <title>PFlt_qPFltOvldHeal_C [0x1E9242]</title>
+    <CATEGORYMEM index="0" category="149" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E9242" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>mg/inj</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PFlt_qPFltOvldHeal_C, function pflt_monprj; A2L text: "Schwelle für die Einspritzmenge"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25D2">
+    <title>Exh_SRCPPFltDiff.uMin_C [0x1EA10C]</title>
+    <CATEGORYMEM index="0" category="104" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EA10C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>mV</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.2">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: Exh_SRCPPFltDiff.uMin_C, function PPFltDiff_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25D5">
+    <title>StAPmp_swtDflVal_C [0x1F1EEE]</title>
+    <CATEGORYMEM index="0" category="164" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F1EEE" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: StAPmp_swtDflVal_C, function StAPmp_TrqLoad; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25D7">
+    <title>TCPrt_facChrgPmpPWinNeg_C [0x1F2DFC]</title>
+    <CATEGORYMEM index="0" category="169" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2DFC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.0625">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: TCPrt_facChrgPmpPWinNeg_C, function TCPrt_ChrgPmpGov; A2L text: "Untere Kleinsignalgrenze für das P-Glied des AntiSurge-Reglers"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25D8">
+    <title>TCPrt_facChrgPmpPWinPos_C [0x1F2E00]</title>
+    <CATEGORYMEM index="0" category="169" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2E00" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.0625">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: TCPrt_facChrgPmpPWinPos_C, function TCPrt_ChrgPmpGov; A2L text: "Obere Kleinsignalgrenze für das P-Glied des AntiSurge-Reglers"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25DA">
+    <title>ThrVlv_4WinDiagDeb.ct4WinErr3DebDef_C [0x1F3814]</title>
+    <CATEGORYMEM index="0" category="43" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F3814" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ThrVlv_4WinDiagDeb.ct4WinErr3DebDef_C, function ThrVlv_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25DB">
+    <title>ThrVlv_4WinDiagDeb.ct4WinErr4DebDef_C [0x1F3815]</title>
+    <CATEGORYMEM index="0" category="43" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F3815" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: ThrVlv_4WinDiagDeb.ct4WinErr4DebDef_C, function ThrVlv_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25DC">
+    <title>UDC_tiSetPExt_C [0x1F41CE]</title>
+    <CATEGORYMEM index="0" category="173" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F41CE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: UDC_tiSetPExt_C, function UDC_Main; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25DD">
+    <title>BusDiag_tiNextInitNodeB_C [0x1F6AE8]</title>
+    <CATEGORYMEM index="0" category="190" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F6AE8" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: BusDiag_tiNextInitNodeB_C, function busdiag_busoff; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25DE">
+    <title>K_S_CLERRIBS [0x1F6BC8]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F6BC8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_S_CLERRIBS, function ibs_ctrl; A2L text: "IBS Fehlerlöschen schaltbar"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25DF">
+    <title>K_OZANFANZ [0x1F6F0A]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F6F0A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>km</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_OZANFANZ, function cbsoz; A2L text: "BOS-Startanzeigewert Restlaufstrecke"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E0">
+    <title>K_OZKVBOK16 [0x1F6F0C]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F6F0C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_OZKVBOK16, function cbsoz; A2L text: "Kraftstoffbonusmenge in [l] je 0,5l Ölnachfüllung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E1">
+    <title>K_OZLF2 [0x1F6F0F]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F6F0F" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_OZLF2, function cbsoz; A2L text: "Länderfaktor 2 Festwert"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E2">
+    <title>FuelT_swtTempSel_C [0x1F6F1B]</title>
+    <CATEGORYMEM index="0" category="115" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F6F1B" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: FuelT_swtTempSel_C, function fuelt_vd; A2L text: "Schalter zur Anzeige von dem Vorhandensein des Kraftstofftempertursensors"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E3">
+    <title>FuelT_tDflFlSys_C [0x1F6F1C]</title>
+    <CATEGORYMEM index="0" category="115" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F6F1C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>deg C</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1-273.14">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: FuelT_tDflFlSys_C, function fuelt_vd; A2L text: "Vorgabewert der Kraftstoffsystemtemperatur"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E4">
+    <title>K_MANAWNUMM [0x1F7DE8]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F7DE8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_MANAWNUMM, function imdgen; A2L text: "Manuelle Vorgabe Generatortyp"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E5">
+    <title>UDosVlv_PwmOut.tiBtwTstOT_C [0x1F830E]</title>
+    <CATEGORYMEM index="0" category="175" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F830E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: UDosVlv_PwmOut.tiBtwTstOT_C, function UDosVlv_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E6">
+    <title>UDC_mDosQntRstDesVal_C [0x1F8340]</title>
+    <CATEGORYMEM index="0" category="173" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8340" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>g</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.001">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: UDC_mDosQntRstDesVal_C, function UDC_DosQnt; A2L text: "Wahl Initialisierungswert bei Voll oder Teilbetankung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E7">
+    <title>UDC_mRdcAgDosTmpQnt_C [0x1F8344]</title>
+    <CATEGORYMEM index="0" category="173" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8344" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>g</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.001">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: UDC_mRdcAgDosTmpQnt_C, function UDC_DosQnt; A2L text: "Maximal eindosierte temporäre Menge an Reduktionsmittel (Threshold)"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E8">
+    <title>UDC_rDycAftrunEmpt_C [0x1F8346]</title>
+    <CATEGORYMEM index="0" category="173" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8346" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: UDC_rDycAftrunEmpt_C, function UDC_Main; A2L text: ""). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25E9">
+    <title>UHtrPL_DigOut.tiBtwTstSCB_C [0x1F851A]</title>
+    <CATEGORYMEM index="0" category="37" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F851A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: UHtrPL_DigOut.tiBtwTstSCB_C, function UHtrPL_DD; A2L text: "/"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25EA">
+    <title>K_DFHMKD [0x1F8628]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8628" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>mg/cyc</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_DFHMKD, function ndrm; A2L text: "Delta für Stabilitätskontrolle Mk_soll_omar"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25EC">
+    <title>K_FSPTKSTMIN [0x1F88AE]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F88AE" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>°C</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_FSPTKSTMIN, function ndrm; A2L text: "Minimale Kraftstofftemperatur für Diagnose Teil 2"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25ED">
+    <title>K_ABSTDLY [0x1F8F4C]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F4C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_ABSTDLY, function aepbattregen; A2L text: "Verzoegerungszeit fuer B_abstdelay"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25EE">
+    <title>K_DQELREGSTART [0x1F8F4E]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F4E" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units />
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.291262135922">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_DQELREGSTART, function aepbattregen; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25EF">
+    <title>K_BATTINDAPP [0x1F8F52]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F52" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_BATTINDAPP, function aepsoccalc; A2L text: "batt_index appl."). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F0">
+    <title>K_AVSOCNPL [0x1F8F63]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F63" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_AVSOCNPL, function aepmsa; A2L text: "Freischalten von AV in folge SOC nicht plausibel"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F1">
+    <title>K_DSOCDELTA2 [0x1F8F66]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8F66" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.003051757812">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_DSOCDELTA2, function aepbattmng; A2L text: "Hysterese Bestimmung Batt_m2l"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F2">
+    <title>K_PR_BAPPMX [0x1F8F6A]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F6A" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_PR_BAPPMX, function aepbattmng; A2L text: "Applikationswert für Prio Batt max"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F3">
+    <title>K_DFLLMIN [0x1F8F6E]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F6E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_DFLLMIN, function aepllctrl; A2L text: "DF unterhalb derer die LLDZanh. zurueckgenommen wird."). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F4">
+    <title>K_DFMAX [0x1F8F6F]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F6F" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.390625">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_DFMAX, function aepllctrl; A2L text: "Obere Schwelle DF Signal"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F5">
+    <title>K_DSOCLLANH [0x1F8F72]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8F72" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.003051757812">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_DSOCLLANH, function aepllctrl; A2L text: "Abstand zur Stfgrz, bei der die LLDZanh aktiviert wird."). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F6">
+    <title>K_LLPMFILTK [0x1F8F74]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F74" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.00390625">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_LLPMFILTK, function aepllctrl; A2L text: "Filterkonstante : Tiefpassfilter DF-Signal"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F7">
+    <title>K_NLLAPP [0x1F8F76]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8F76" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Upm</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_NLLAPP, function aepllctrl; A2L text: "Applikationsdrehzahl zum testen der LL-Anhebung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F8">
+    <title>K_NLLMIN [0x1F8F78]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F8F78" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>Upm</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_NLLMIN, function aepllctrl; A2L text: "Motordrehzahl unterhalb derer die LLDZanh. zurueckgenommen wird."). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25F9">
+    <title>K_UBTFILT [0x1F8F8E]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F8F8E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_UBTFILT, function aepmsadiag; A2L text: "Filterkonstante mit der neu hinzugekommene Spannungslage zur im Infospeicher vorhandenen hinzuaddiert wird"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25FA">
+    <title>PFlt_DebPFltOvldInhRgnDef_C [0x1F90A6]</title>
+    <CATEGORYMEM index="0" category="149" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F90A6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PFlt_DebPFltOvldInhRgnDef_C, function pflt_monprj; A2L text: "Defekt debounce Zeit für Dfp_PFltOvldInhRgn"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25FB">
+    <title>PFlt_DebPFltOvldTrqLimDef_C [0x1F90AA]</title>
+    <CATEGORYMEM index="0" category="149" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F90AA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>0</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: PFlt_DebPFltOvldTrqLimDef_C, function pflt_monprj; A2L text: "Defekt debounce Zeit fuer Dfp_PFltOvldTrqLim"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25FC">
+    <title>K_LADEFAKT [0x1F90B1]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F90B1" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.0078125">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_LADEFAKT, function aepbattregen; A2L text: "Ladefaktor Batterie"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25FD">
+    <title>K_TD_IFILT [0x1F90B8]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F90B8" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_TD_IFILT, function aepflashol; A2L text: "Verzögerungswert für TimerRetrigger"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25FE">
+    <title>S_BATTEMP [0x1F90B9]</title>
+    <CATEGORYMEM index="0" category="189" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F90B9" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: S_BATTEMP, function aepbattmng; A2L text: "Auswahlschalter für T_batt bzw. T_saison"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x25FF">
+    <title>K_UGRENZ [0x1F90BA]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F90BA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units />
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.00025+6">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_UGRENZ, function aepflashol; A2L text: "Parameter zum einstellen der minimalen Batteriespannung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2600">
+    <title>K_QGES [0x1F90D6]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F90D6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units />
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.291262135922">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_QGES, function aepsoccalc; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2601">
+    <title>K_IGR_DI2DT [0x1F9620]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F9620" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_IGR_DI2DT, function aepigr; A2L text: "Reglerzeittakt 2"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2602">
+    <title>K_PTCAPP [0x1F9678]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F9678" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.5">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_PTCAPP, function aepverbred; A2L text: "Wert Null der ausgegeben wird wenn Ottomotor da kein PTC verbaut"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2603">
+    <title>K_PTCOFFOTTO [0x1F9679]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F9679" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>%</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.5">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_PTCOFFOTTO, function aepverbred; A2L text: "Wert Null der ausgegeben wird wenn Ottomotor da kein PTC verbaut"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2604">
+    <title>K_LICHTAKT [0x1F967C]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F967C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_LICHTAKT, function aepkompanf; A2L text: "um Spannung und Prios zu testen"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2605">
+    <title>K_PWRCOSHT [0x1F96C0]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F96C0" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_PWRCOSHT, function aepverbred; A2L text: "ctrpwrcos-Wert bei Generator Hochtemperatur"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2606">
+    <title>K_PWRCOSULEV [0x1F96C2]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F96C2" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_PWRCOSULEV, function aepverbred; A2L text: "Bitcodierte ctrpwrcos Zuschaltung bei Sulev"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2607">
+    <title>K_PWRCOS_R [0x1F96C4]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F96C4" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_PWRCOS_R, function aepverbred; A2L text: "PowerCos Bitcodiert bei Kl.R"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2608">
+    <title>K_PWRCSGNDEF [0x1F96C6]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F96C6" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_PWRCSGNDEF, function aepverbred; A2L text: "ctrpwrcos-Wert bei Gen. mechn. el. Fehler"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2609">
+    <title>K_TSAISON [0x1F96CA]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F96CA" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>°C</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_TSAISON, function aepsockor; A2L text: "Hier koennte Ihr Langbezeichner stehen"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x260A">
+    <title>K_UGENOFFPM [0x1F96CC]</title>
+    <CATEGORYMEM index="0" category="178" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1F96CC" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>V</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: K_UGENOFFPM, function aepukomp; A2L text: "Spannung im Start Generator"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x260C">
+    <title>MoFTEng_nEngOff_C [0x1FD79E]</title>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FD79E" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*40">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: MoFTEng_nEngOff_C, function MoFTEng_Co; A2L text: "Drehzahlschwelle zur Motor-AUS Erkennung in der Funktionsüberwachung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x260D">
+    <title>MoFTEng_nStrtEnd_C [0x1FD79F]</title>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FD79F" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>rpm</units>
+    <decimalpl>1</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*40">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: MoFTEng_nStrtEnd_C, function MoFTEng_Co; A2L text: "Startabwurfdrehzahl in der Funktionsüberwachung"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x260F">
+    <title>MoFTEng_tiMinTempMax_C [0x1FD7B1]</title>
+    <CATEGORYMEM index="0" category="3" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FD7B1" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>2</decimalpl>
+    <outputtype>1</outputtype>
+    <MATH equation="X*5.12">
+      <VAR id="X" />
+    </MATH>
+    <description>(Bosch A2L: MoFTEng_tiMinTempMax_C, function MoFTEng_Co; A2L text: "Maximalwert der Motorlaufzeit"). [edc17_locator: sibling-matched (identical bytes and context found once in this build, copied from a sibling SW placement; structure and firmware load width checked). Verify before editing.]</description>
   </XDFCONSTANT>
 </XDFFORMAT>

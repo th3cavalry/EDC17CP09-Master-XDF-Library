@@ -1,21 +1,31 @@
-MIT License
+# Dual Copyleft License & Third-Party Copyright Notice
 
 Copyright (c) 2026 th3cavalry
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This repository is licensed under a **dual copyleft** scheme separating software tools from calibration definition data and documentation:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. **Software Tools (`tools/` directory — Python code):**
+   Licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+   See [`tools/LICENSE`](./tools/LICENSE) for the full license text.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. **XDF Calibration Definitions, English Translations, and Documentation (`SW*/`, `README.md`, `tools/a2l_translations_en.json`):**
+   Licensed under the **Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)**.
+   See [`LICENSE-DATA`](./LICENSE-DATA) for the full license text.
+
+---
+
+## Third-Party Copyright, Trademarks, and Non-Affiliation Notice
+
+The licenses above apply **only** to original works, code, tooling, documentation, and translations created by the contributors of this repository.
+
+- **Robert Bosch GmbH:** `Bosch`, `EDC17`, `EDC17CP09`, Bosch ASAP2/A2L parameter identifiers (symbol names), and any quoted German Bosch A2L descriptions referenced for technical identification remain the copyright and/or trademarks of **Robert Bosch GmbH**. They are **not** covered by the GPL-3.0 or CC BY-SA 4.0 licenses granted above.
+- **BMW AG:** `BMW`, `DDE73`, `DDE73a`, chassis designations (`E70`, `E90`, `F01`, `F07`, etc.), engine designations (`M57`, `N57`), and vehicle model names are trademarks of **Bayerische Motoren Werke AG (BMW AG)**.
+- **TunerPro:** `TunerPro` and the `.xdf` definition format belong to their respective owners.
+
+This project is an independent, community-maintained open-source effort and is not affiliated with, endorsed by, or sponsored by Robert Bosch GmbH or BMW AG.
+
+---
+
+## No Warranty / Use at Your Own Risk
+
+All files in this repository are provided **"AS IS"**, without warranty of any kind, express or implied. We assume no liability for any damage to your ECU, engine, drivetrain, or vehicle. Verify all addresses, axes, scaling, and Bosch checksums against your own stock flash read before flashing.

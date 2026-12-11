@@ -44,7 +44,7 @@ def build(loc, res, notes, out_path, tr=None, sw='?', epk='?', anchors=None, xls
                 d['desc'], tr.get(n, {}).get('desc', '')]
     st = notes.get('status', {})
     located = [row(n, r, st.get(n, '')) for n, r in sorted(res.items(), key=lambda kv: kv[1]['addr']) if r['tier'] in TIERS]
-    cand = [row(n, r, '') for n, r in sorted(res.items(), key=lambda kv: kv[1]['addr']) if r['tier'] in ('one-sided', 'gap-candidate')]
+    cand = [row(n, r, '') for n, r in sorted(res.items(), key=lambda kv: kv[1]['addr']) if r['tier'] in ('one-sided', 'gap-candidate', 'sibling-candidate')]
     conf = [[n, loc.by[n]['kind'], r['tier'], f"0x{data_addr(loc, loc.by[n], r['addr']):X}", st.get(n, '')]
             for n, r in res.items() if r['tier'] in TIERS and (st.get(n, '').startswith('CONFLICT') or (st.get(n, '').startswith('not added: overlaps') and f'[{n}]' not in st.get(n, '')))]
     named = [[t, f'0x{za:X}', n, tr.get(n, {}).get('title', ''), tier, loc.by[n]['desc']] for t, za, n, tier in notes.get('named', [])]
@@ -57,7 +57,7 @@ def build(loc, res, notes, out_path, tr=None, sw='?', epk='?', anchors=None, xls
         if r['tier'] in TIERS:
             k = bisect.bisect_right(loc.pp, r['addr']) - 1
             if k >= 0 and loc.by[n].get('fn'): pfn[k][loc.by[n]['fn']] += 1
-    cand_at = {r['addr']: n for n, r in res.items() if r['tier'] in ('one-sided', 'gap-candidate')}
+    cand_at = {r['addr']: n for n, r in res.items() if r['tier'] in ('one-sided', 'gap-candidate', 'sibling-candidate')}
     unk = []
     for kind, nx, ny, a, e, xs, ys in loc.unidentified(claimed):
         k = bisect.bisect_right(loc.pp, a) - 1
@@ -79,6 +79,7 @@ def build(loc, res, notes, out_path, tr=None, sw='?', epk='?', anchors=None, xls
     tiers = collections.Counter(r[12] for r in located)
     summary = [('Target', f'SW {sw}  EPK {epk}'), ('Located (high confidence)', len(located)), ('  verified', tiers['verified']),
                ('  bracketed', tiers['bracketed']), ('  gap-aligned', tiers['gap-aligned']),
+               ('  sibling-matched', tiers['sibling-matched']),
                ('  identical copy nearby', sum(1 for r in located if r[13])), ('Candidates (verify)', len(cand)),
                ('Conflicts with base XDF', len(conf)), ('Hand-named base entries identified', len(named)),
                ('Unidentified 16-bit tables', len(unk)), ('Not located', len(nl)),
@@ -105,7 +106,8 @@ def build(loc, res, notes, out_path, tr=None, sw='?', epk='?', anchors=None, xls
         s0.cell(row=i, column=1, value=k).font = BF; s0.cell(row=i, column=2, value=v).font = BF
     r0 = len(summary) + 5
     for i, t in enumerate(['Tiers: verified = own evidence at the address (code load width, valid map header/axes, or identical data);',
-                           'bracketed = between verified neighbours at the same offset shift; gap-aligned = fitted inside a changed struct and data-confirmed.',
+                           'bracketed = between verified neighbours at the same offset shift; gap-aligned = fitted inside a changed struct and data-confirmed;',
+                           'sibling-matched = identical bytes and context of a sibling SW placement found exactly once in this build, then structure/load-width checked.',
                            'Candidates are lower confidence (roughly 75-83% on SW1037550612) - check each before use.',
                            'Run with --evaluate to measure accuracy on your own read.']):
         s0.cell(row=r0 + i, column=1, value=t).font = BF
