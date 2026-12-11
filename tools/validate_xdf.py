@@ -61,10 +61,20 @@ def validate_xdf(
     else:
         raise ValueError(f"Expected 2 MB (0x200000) or 4 MB (0x400000) flash binary, got {len(raw):,} bytes.")
 
-    root = ET.parse(xdf_path).getroot()
+    xdf_bytes = xdf_path.read_bytes()
+    schema_issues: list[str] = []
+    if xdf_bytes.lstrip().startswith(b"<?xml"):
+        schema_issues.append("XML declaration <?xml ...?> present (TunerPro V5 expects <!-- Written ... --> + <XDFFORMAT>)")
+    if any(b > 0x7F for b in xdf_bytes):
+        schema_issues.append("Raw non-ASCII UTF-8 bytes present (use XML numeric character references &#nnn; for TunerPro V5 ANSI compatibility)")
+    root = ET.fromstring(xdf_bytes.decode("utf-8", errors="replace"))
     hdr = root.find("XDFHEADER")
     if hdr is None:
         raise ValueError("Missing XDFHEADER element in XDF.")
+    if hdr.find("baseoffset") is not None:
+        schema_issues.append("Lowercase <baseoffset> in XDFHEADER (use uppercase <BASEOFFSET> for TunerPro V5 1.60/1.70)")
+    if hdr.find("BASEOFFSET") is None:
+        schema_issues.append("Missing <BASEOFFSET> in XDFHEADER")
 
     valid_cats = {str(int(c.get("index"), 16) + 1): c.get("name") for c in hdr.findall("CATEGORY")}
     used_cats: set[str] = set()
@@ -91,6 +101,7 @@ def validate_xdf(
         "bad_categories": 0,
         "unused_categories": 0,
         "dup_uids": 0,
+        "schema_issues": schema_issues,
     }
 
     for t in root.findall(".//XDFTABLE"):
@@ -129,7 +140,19 @@ def validate_xdf(
             except Exception as exc:
                 report["bad_equations"].append((ttl, aid, eq, str(exc)))
 
+            ei = ax.find("embedinfo")
+            if ed is None or not ed.get("mmedaddress"):
+                if aid in ("x", "y") and ei is not None and ei.get("type") == "1":
+                    report["schema_issues"].append(f"{ttl} [{aid}]: <embedinfo type='1'/> on label-only axis (no mmedaddress)")
             if ed is not None and ed.get("mmedaddress"):
+                bits_s = ed.get("mmedelementsizebits") or "16"
+                tflags_s = ed.get("mmedtypeflags")
+                if tflags_s is None:
+                    report["schema_issues"].append(f"{ttl} [{aid}]: missing mmedtypeflags on ROM-embedded data")
+                elif int(bits_s) >= 16 and not (int(tflags_s, 16) & 2):
+                    report["schema_issues"].append(f"{ttl} [{aid}]: Big-Endian flags {tflags_s} on {bits_s}-bit TC1796 data")
+                if aid in ("x", "y") and ed.get("mmedmajorstridebits") != bits_s:
+                    report["schema_issues"].append(f"{ttl} [{aid}]: ROM axis mmedmajorstridebits={ed.get('mmedmajorstridebits')} != {bits_s}")
                 addr = int(ed.get("mmedaddress"), 16)
                 cols = int(ed.get("mmedcolcount") or 1)
                 rows = int(ed.get("mmedrowcount") or 1)
@@ -226,6 +249,12 @@ def validate_xdf(
 
         ed = c.find("EMBEDDEDDATA")
         if ed is not None and ed.get("mmedaddress"):
+            tflags_s = ed.get("mmedtypeflags")
+            bits_s = ed.get("mmedelementsizebits") or "16"
+            if tflags_s is None:
+                report["schema_issues"].append(f"{ttl} [const]: missing mmedtypeflags")
+            elif int(bits_s) >= 16 and not (int(tflags_s, 16) & 2):
+                report["schema_issues"].append(f"{ttl} [const]: Big-Endian flags {tflags_s} on {bits_s}-bit TC1796 constant")
             addr = int(ed.get("mmedaddress"), 16)
             bits = int(ed.get("mmedelementsizebits") or 16)
             n_bytes = max(1, bits // 8)
@@ -262,6 +291,7 @@ def validate_xdf(
         + report["bad_categories"]
         + report["unused_categories"]
         + report["dup_uids"]
+        + len(report["schema_issues"])
     )
     report["fail_count"] = fail_count
     return report
@@ -283,11 +313,11 @@ def main() -> int:
         f"  OOB={len(r['oob'])} Overlaps={len(r['overlaps'])} AxisZOvlp={len(r['axis_z_overlaps'])} "
         f"Misaligned={len(r['misaligned'])} DupSym={len(r['dup_symbols'])} HdrMismatch={len(r['hdr_mismatches'])} "
         f"NonMono={len(r['non_monotonic'])} ConstAxis={len(r['const_axes'])} SciEq={len(r['sci_equations'])} "
-        f"BadEq={len(r['bad_equations'])} BadCat={r['bad_categories']} UnusedCat={r['unused_categories']} DupUID={r['dup_uids']}\n"
+        f"BadEq={len(r['bad_equations'])} BadCat={r['bad_categories']} UnusedCat={r['unused_categories']} DupUID={r['dup_uids']} Schema={len(r['schema_issues'])}\n"
         f"  RESULT: {status}"
     )
     if r["fail_count"] > 0:
-        for key in ("oob", "overlaps", "axis_z_overlaps", "misaligned", "dup_symbols", "hdr_mismatches", "non_monotonic", "const_axes", "sci_equations", "bad_equations"):
+        for key in ("oob", "overlaps", "axis_z_overlaps", "misaligned", "dup_symbols", "hdr_mismatches", "non_monotonic", "const_axes", "sci_equations", "bad_equations", "schema_issues"):
             if r[key]:
                 print(f"  Sample {key}: {r[key][:5]}")
         return 1
