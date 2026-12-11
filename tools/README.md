@@ -1,121 +1,35 @@
-# EDC17CP09 XDF Generator Tools
+# EDC17CP09 XDF Generator & Validator Tools
 
-Standalone Python tools to generate and validate a TunerPro `.xdf` definition for any BMW Bosch EDC17CP09 (Infineon TC1796, DDE73 / DDE73a) software version that is not yet listed in this repository, using your own 2 MB internal flash read and your own paired Bosch A2L + HEX reference files.
+Standalone, generic Python 3.10+ tools for generating and validating TunerPro `.xdf` calibration definitions for any BMW Bosch **EDC17CP09** (Infineon TC1796, DDE73 / DDE73a) 2 MB internal flash binary using your own Bosch A2L + HEX reference.
 
-## Disclaimer and Policy
+> **Disclaimer:** Work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Always verify addresses, axes, scaling, and Bosch checksums before flashing. No tuning or emissions removal support is provided.
+> **No proprietary files:** Proprietary Bosch A2L/HEX reference files and ECU binaries are not included in this repository — supply your own via `--a2l-zip` or `--a2l` + `--hex`.
 
-- **Work in progress:** Auto-generated XDF definitions are a starting point and must be verified before use.
-- **No liability / use at your own risk:** We assume no liability for any damage to your ECU, engine, drivetrain, or vehicle.
-- **Verify before flashing:** Always check table addresses, axis values, units, and decoded physical values in TunerPro against your own stock read, and ensure valid Bosch checksums before flashing.
-- **No tuning or emissions removal support:** We will not help with any tuning or emissions removal.
+## Contents
 
-## Requirements
-
-- **Python 3.10 or newer** (Windows, macOS, or Linux)
-- **Optional (recommended):** `capstone >= 5.0.0` for Stage 3 TriCore `A9` calibration module code-reference matching (recovers additional maps, curves, and key-module scalar constants). Without `capstone`, Stages 1 and 2 still run using Python standard library only.
-- **Your own stock ECU flash read:**
-  - 2 MB TC1796 internal PFlash (`2,097,152` bytes, `0x000000` - `0x1FFFFF`), or
-  - 4 MB combined internal + external bench read (`4,194,304` bytes; the tool automatically uses the first 2 MB internal PFlash).
-- **Your own paired Bosch A2L + HEX reference:**
-  - Pass a paired `.a2l` and `.hex` (or raw 2 MB `.bin`) via `--a2l` and `--hex`, or a `.zip` containing both via `--a2l-zip`. No proprietary Bosch A2L or HEX files are hosted in this repository.
-
-## Installation
-
-Clone the repository and install the optional `capstone` dependency:
-
-```bash
-git clone https://github.com/th3cavalry/EDC17CP09-Master-XDF-Library.git
-cd EDC17CP09-Master-XDF-Library
-python3 -m pip install -r tools/requirements.txt
-```
-
-If you prefer zero external dependencies, skip `pip install` — the generator automatically detects whether `capstone` is installed and falls back cleanly to Stages 1 and 2.
-
-## Usage
-
-### 1. Generate an XDF for an unsupported SW version
-
-Run from the repository root:
-
-```bash
-python3 tools/generate_xdf.py /path/to/your_ecu_2mb_flash.bin --a2l /path/to/ref.a2l --hex /path/to/ref.hex
-```
-
-By default, this:
-1. Detects your binary's Bosch SW ID (`1037xxxxxx`) and EPK string.
-2. Parses your supplied Bosch `.a2l` + `.hex` (or `--a2l-zip`) reference files.
-3. Matches inline maps/curves, shared-axis (`MapG`/`CurG`) maps, TriCore `A9` module code-referenced maps, and key-module scalar constants inside the calibration region (`0x180000` - `0x1FE900`).
-4. Applies plain English names and descriptions from `tools/a2l_translations_en.json` (retaining original Bosch A2L symbols in brackets).
-5. Writes `BMW_EDC17CP09_SW<sw>_generated.xdf` and automatically runs `validate_xdf.py` against your binary.
-
-Specify a custom output path:
-
-```bash
-python3 tools/generate_xdf.py my_read.bin --a2l ref.a2l --hex ref.hex -o my_sw_definition.xdf
-```
-
-### 2. Pass a zip archive containing `.a2l` and `.hex`
-
-If you have another Bosch EDC17 `.a2l` + `.hex` (or raw 2 MB `.bin`) pair:
-
-```bash
-python3 tools/generate_xdf.py my_read.bin --a2l path/to/factory.a2l --hex path/to/factory.hex
-```
-
-Or pass a custom zip archive containing one `.a2l` and one `.hex`/`.bin`:
-
-```bash
-python3 tools/generate_xdf.py my_read.bin --a2l-zip path/to/custom_a2l_hex.zip
-```
-
-### 3. Additional options
-
-| Flag | Description |
+| Path | Purpose |
 | :--- | :--- |
-| `-o`, `--output PATH` | Output `.xdf` path (default: `BMW_EDC17CP09_SW<sw>_generated.xdf`) |
-| `--a2l-zip PATH` | Path to `.zip` containing paired `.a2l` and `.hex` |
-| `--a2l PATH --hex PATH` | Separate `.a2l` and `.hex`/`.bin` reference files |
-| `--translations PATH` | Custom JSON symbol translation dictionary |
-| `--no-a9` | Disable Stage 3 TriCore `A9` disassembly matching (pure Python stdlib) |
-| `--no-validate` | Skip automatic post-generation validation |
-| `--cal-start HEX` | Target calibration region start offset (default: `0x180000`) |
-| `--cal-end HEX` | Target calibration region end offset (default: `0x1FE900`) |
-| `--code-start HEX` | Target TriCore code region start offset (default: `0x020000`) |
-| `--code-end HEX` | Target TriCore code region end offset (default: `0x17FF00`) |
+| [`edc17_locator/`](./edc17_locator/) | Stdlib seed-and-extend A2L parameter locator (`locate.py`) with built-in TriCore TC1.3 decoder, DP struct matcher, findings workbook generator, and `--evaluate` accuracy self-checks |
+| [`validate_xdf.py`](./validate_xdf.py) | Strict XDF-vs-binary validator (AST-safe equation checker, calibration bounds, zero Z-data overlaps, zero real axis-vs-Z collisions, natural 16/32-bit alignment, Bosch header & monotonic-axis checks, duplicate symbol & unused category checks) |
+| `a2l_translations_en.json` | Verified English titles and descriptions for Bosch A2L symbols |
+| `requirements.txt` | Optional dependencies (`openpyxl` for `.xlsx` reports; core tools require Python 3.10+ stdlib only) |
 
-### 4. Validate any XDF against a binary
+## Quick Start
 
-Run the standalone validator on any generated or library `.xdf`:
+### 1. Generate a fresh XDF for an unlisted EDC17CP09 SW binary
 
 ```bash
-python3 tools/validate_xdf.py path/to/definition.xdf path/to/your_ecu_2mb_flash.bin
+python3 tools/edc17_locator/locate.py /path/to/my_2mb_flash.bin \
+    --a2l-zip /path/to/bosch_reference_a2l_hex.zip \
+    -o out/ --evaluate
 ```
 
-The validator checks:
-- Calibration region bounds (`0x180000` - `0x1FE900`)
-- Zero byte overlaps across all table Z-data, X/Y axes, and scalar constants, plus natural 16/32-bit alignment and zero duplicate Bosch symbols
-- Bosch inline dimension headers (`<HH` / `<H` / `<BB` / `<B`) ahead of inline axes
-- Axis monotonicity (ascending or descending)
-- Valid TunerPro fixed-decimal `<MATH>` equations (no scientific notation)
-- Unique `uniqueid` attributes and valid category assignments
+*(You can also pass `--a2l /path/to/ref.a2l --hex /path/to/ref.hex`, or `--xdf path/to/existing.xdf` to extend an existing XDF for the same SW. See [`edc17_locator/README.md`](./edc17_locator/README.md) for all options.)*
 
-## Files in This Folder
+### 2. Validate any XDF against its 2 MB flash binary
 
-| File | Purpose |
-| :--- | :--- |
-| `generate_xdf.py` | Main CLI tool to generate and validate an XDF from a 2 MB flash read |
-| `validate_xdf.py` | Standalone XDF validator CLI against a target flash binary |
-| `a2l_parser.py` | Generic Bosch ASAP2 (`.a2l`) and Intel HEX (`.hex`) parser |
-| `match_engine.py` | Stage 1 monotonic landmark, Bosch header, and Z-correlation inline matcher |
-| `match_ext.py` | Stage 2 shared-axis (`AXIS_PTS` / `MapG` / `CurG`) and context scalar matcher |
-| `tricore_a9_engine.py` | Stage 3 TriCore `A9` module pointer table and optional Capstone `[a9]` code-reference matcher |
-| `xdf_builder.py` | TunerPro XML builders and Bosch module category mapping |
-| `a2l_translations_en.json` | Plain English titles and descriptions for 1,179 Bosch EDC17CP09 A2L symbols |
-| `requirements.txt` | Optional Python dependencies (`capstone`) |
+```bash
+python3 tools/validate_xdf.py out/SW1037XXXXXX_located.xdf /path/to/my_2mb_flash.bin
+```
 
-## How Matching Works
-
-1. **Stage 1 (Inline Landmarks and Z-Correlation):** Locates unique Bosch inline map/curve signatures in the target calibration region, builds a monotonic landmark anchor chain (longest increasing subsequence), and resolves shifted inline maps/curves between landmarks using exact Bosch headers and Z-surface correlation.
-2. **Stage 2 (Shared Axes and Scalar Context):** Matches standalone Bosch `AXIS_PTS` tables, resolves shared-axis `MapG`/`CurG` tables anchored by those axes and landmarks, and matches key-module `VALUE` scalars via surrounding context windows (12 bytes before + value + 12 bytes after; `VAL_BLK` arrays and `FLOAT32_IEEE` tables are currently skipped).
-3. **Stage 3 (TriCore `A9` Module Alignment, optional):** Locates the Bosch `A9` calibration module pointer table in both reference and target flash images, disassembles TriCore `ld.a aX, [a9]#off` + `lea`/`ld.*` instructions with Capstone, aligns calibration modules between builds, and recovers additional maps, curves, and scalars whose byte layout changed.
-4. **Stage 4 (Assembly and Validation):** Filters unused filler stubs, reserves every claimed byte span across tables and constants to prevent overlaps, formats TunerPro-safe fixed-decimal `<MATH>` equations, and verifies the resulting `.xdf` against the target binary.
+`validate_xdf.py` returns exit code `0` only when every check passes (`0` out-of-bounds, `0` Z-data overlaps, `0` real axis-vs-Z collisions, `0` misaligned 16/32-bit entries, `0` duplicate Bosch symbols, `0` header mismatches, `0` non-monotonic/constant axes, `0` bad/scientific equations, `0` bad/unused categories, `0` duplicate UIDs). Shared `AXIS_PTS` tables (`{shared axis}`) referencing the same bytes as their consumer maps' X/Y axes are counted separately as `SharedAxisRefs`.

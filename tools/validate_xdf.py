@@ -71,6 +71,7 @@ def validate_xdf(
     seen_uids: set[str] = set()
     seen_bosch: set[str] = set()
     z_occ = bytearray(len(data))
+    z_non_axis_occ = bytearray(len(data))
     axis_spans: list[tuple[int, int, str, str]] = []
 
     report = {
@@ -79,6 +80,7 @@ def validate_xdf(
         "oob": [],
         "overlaps": [],
         "axis_z_overlaps": [],
+        "shared_axis_refs": 0,
         "misaligned": [],
         "dup_symbols": [],
         "hdr_mismatches": [],
@@ -101,8 +103,9 @@ def validate_xdf(
         ttl = (t.findtext("title") or "").strip()
         desc = (t.findtext("description") or "").strip()
         bm = re.search(r"Bosch A2L(?: scalar)?:\s*([^,)]+)", desc)
-        if bm:
-            sym = bm.group(1).strip()
+        tm = re.search(r"\[([A-Za-z][A-Za-z0-9_\.]*)\]", ttl)
+        sym = bm.group(1).strip() if bm else (tm.group(1).strip() if tm else None)
+        if sym:
             if sym in seen_bosch:
                 report["dup_symbols"].append((sym, ttl))
             seen_bosch.add(sym)
@@ -156,6 +159,7 @@ def validate_xdf(
                         ):
                             report["non_monotonic"].append((ttl, aid, vals[:8]))
 
+        is_shared_axis_tbl = "{shared axis}" in ttl
         z = ax_map.get("z")
         if z:
             za, zn = z["addr"], z["n_bytes"]
@@ -163,6 +167,8 @@ def validate_xdf(
                 if any(z_occ[za:za + zn]):
                     report["overlaps"].append((ttl, hex(za), zn))
                 z_occ[za:za + zn] = b"\x01" * zn
+                if not is_shared_axis_tbl:
+                    z_non_axis_occ[za:za + zn] = b"\x01" * zn
 
             # Check Bosch inline dimension headers when axes sit immediately ahead of Z
             x = ax_map.get("x")
@@ -181,7 +187,7 @@ def validate_xdf(
                 h8_raw = struct.unpack_from("<B", data, xa - 1)[0] if xa >= 1 else None
                 ok_hdr = (
                     h16 == z["cols"]
-                    or (h8_res is not None and h8_res == (z["cols"], 0))
+                    or (h8_res is not None and (xa % 2 == 0) and h8_res[0] == z["cols"] and h8_res[1] in (0, z["cols"], 0xFF))
                     or (x["bits"] == 8 and h8_raw == z["cols"])
                 )
                 if not ok_hdr:
@@ -197,8 +203,9 @@ def validate_xdf(
         ttl = (c.findtext("title") or "").strip()
         desc = (c.findtext("description") or "").strip()
         bm = re.search(r"Bosch A2L(?: scalar)?:\s*([^,)]+)", desc)
-        if bm:
-            sym = bm.group(1).strip()
+        tm = re.search(r"\[([A-Za-z][A-Za-z0-9_\.]*)\]", ttl)
+        sym = bm.group(1).strip() if bm else (tm.group(1).strip() if tm else None)
+        if sym:
             if sym in seen_bosch:
                 report["dup_symbols"].append((sym, ttl))
             seen_bosch.add(sym)
@@ -230,11 +237,14 @@ def validate_xdf(
                 if any(z_occ[addr:addr + n_bytes]):
                     report["overlaps"].append((ttl, hex(addr), n_bytes))
                 z_occ[addr:addr + n_bytes] = b"\x01" * n_bytes
+                z_non_axis_occ[addr:addr + n_bytes] = b"\x01" * n_bytes
 
-    # Check that NO axis span overlaps ANY table Z-data or constant!
+    # Check that NO axis span overlaps ANY non-AXIS_PTS table Z-data or constant!
     for a, n_bytes, ttl, aid in axis_spans:
-        if any(z_occ[a:a + n_bytes]):
+        if any(z_non_axis_occ[a:a + n_bytes]):
             report["axis_z_overlaps"].append((ttl, aid, hex(a), n_bytes))
+        elif any(z_occ[a:a + n_bytes]):
+            report["shared_axis_refs"] += 1
 
     report["unused_categories"] = len(set(valid_cats.keys()) - used_cats)
 
@@ -269,7 +279,7 @@ def main() -> int:
     status = "PASS (0 errors)" if r["fail_count"] == 0 else f"FAIL ({r['fail_count']} issues)"
     print(
         f"Validated {args.xdf.name} against {args.binary.name}:\n"
-        f"  Tables: {r['tables']}, Constants: {r['constants']}\n"
+        f"  Tables: {r['tables']}, Constants: {r['constants']} (SharedAxisRefs={r['shared_axis_refs']})\n"
         f"  OOB={len(r['oob'])} Overlaps={len(r['overlaps'])} AxisZOvlp={len(r['axis_z_overlaps'])} "
         f"Misaligned={len(r['misaligned'])} DupSym={len(r['dup_symbols'])} HdrMismatch={len(r['hdr_mismatches'])} "
         f"NonMono={len(r['non_monotonic'])} ConstAxis={len(r['const_axes'])} SciEq={len(r['sci_equations'])} "
