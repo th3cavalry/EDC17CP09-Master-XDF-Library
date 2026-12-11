@@ -19,6 +19,7 @@ Open TunerPro XDF definition library for BMW Bosch EDC17CP09 (Infineon TC1796, D
 The repository root contains:
 
 - `README.md` - library overview, policy, and SW compatibility index
+- [`LICENSE`](./LICENSE) - MIT license
 - [`tools/`](./tools/) - standalone Python generator and validator (`generate_xdf.py`, `validate_xdf.py`) to build an XDF for an unlisted EDC17CP09 SW binary using your own Bosch A2L + HEX reference
 - One folder per supported software version, containing:
   - The TunerPro definition file (`BMW_EDC17CP09_SW<sw>_<chassis>_<engine>_v1.6.xdf`)
