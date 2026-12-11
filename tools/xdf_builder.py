@@ -9,6 +9,10 @@ DEFAULT_TR_PATH = Path(__file__).with_name("a2l_translations_en.json")
 
 BOSCH_CAT_MAP = {
     "AccPed": "Engine torque request",
+    "APP": "Accelerator pedal",
+    "Brk": "Brake switch / plausibility",
+    "BrkP": "Brake pressure",
+    "Com": "CAN communication",
     "AirCtl": "Air control",
     "AFS": "Air control",
     "Air": "Air control",

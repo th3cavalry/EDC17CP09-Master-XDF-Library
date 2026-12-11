@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 KEY_SCALAR_MODULES = {
-    "AccPed", "AirCtl", "AFS", "CoEng", "CoTemp", "Conv", "EngPrt", "EngM",
+    "AccPed", "APP", "AirCtl", "AFS", "Brk", "BrkP", "CoEng", "Com", "CoTemp", "CoVeh", "Conv", "EngPrt", "EngM",
     "Glw", "HLSDem", "InjCrv", "InjCtl", "InjVlv", "PCR", "PFlt", "Rail",
     "RailP", "SCR", "SmkLim", "TCPrt", "Tra", "VehV",
 }

@@ -242,6 +242,25 @@ def align_and_match_modules(
                     used_tm.add(best_c[1])
                     last_tm = best_c[1]
 
+    # Step A2: Extend alignment by +1 neighbor when rel=0 scalar ld.* matches AND rel=2 holds a monotonic curve of same type
+    used_tms = set(aligned.values())
+    for pm, tm in list(sorted(aligned.items())):
+        pm2, tm2 = pm + 1, tm + 1
+        if pm2 in aligned or tm2 in used_tms or pm2 >= len(p574_ptrs) or tm2 >= len(tgt_ptrs):
+            continue
+        p0 = p574_refs.get(pm2, {}).get(0, set())
+        t0 = tgt_refs.get(tm2, {}).get(0, set())
+        if not (p0 & t0):
+            continue
+        p_inls2 = p574_mods[pm2]["inline"]
+        if len(p_inls2) == 1 and (p_inls2[0]["p574_off"] - p574_ptrs[pm2]) == 2:
+            tb2 = tgt_ptrs[tm2]
+            te2 = tb2 + mod_size(tgt_ptrs, tm2, CAL_END)
+            prb2 = probe_inline_at(tgt_bin, tb2 + 2, te2)
+            if prb2 is not None and prb2[0] == p_inls2[0]["type"] and _axes_monotonic_ok(tgt_bin, tb2 + 2, prb2[1], prb2[2], prb2[3], prb2[4], p_inls2[0]):
+                aligned[pm2] = tm2
+                used_tms.add(tm2)
+
     # Step B: Inside every aligned (pm -> tm) module, recover missing inline MAP/CURVEs and VALUE scalars!
     already_p574_names = {m["name"] for m in already_inline}
     new_inline = []
@@ -281,7 +300,8 @@ def align_and_match_modules(
                     kind, nx, ny, xr, yr, zr = prb
                     same_dims = (nx == it["nx"] and ny == it["ny"])
                     has_lea = (rel in t_mod_refs and "lea" in t_mod_refs[rel])
-                    if ((psz == tsz and same_dims) or (has_lea and same_dims) or (psz == tsz and has_lea)) and _axes_monotonic_ok(tgt_bin, cand_off, nx, ny, xr, yr, it):
+                    rel0_ok = (rel == 2 and len(p_inls) == 1 and bool(p_mod_refs.get(0, set()) & t_mod_refs.get(0, set())))
+                    if ((psz == tsz and same_dims) or (has_lea and same_dims) or (psz == tsz and has_lea) or rel0_ok) and _axes_monotonic_ok(tgt_bin, cand_off, nx, ny, xr, yr, it):
                         m = dict(it)
                         m["tgt_off"] = cand_off
                         m["nx"], m["ny"] = nx, ny
@@ -329,7 +349,7 @@ def align_and_match_modules(
         }
         for sc in p574_mods[pm]["scalars"]:
             rel = sc["p574_off"] - p_base
-            if not (0 <= rel < tsz - sc["bits"] // 8):
+            if not (0 <= rel <= tsz - sc["bits"] // 8):
                 continue
             want_mns = width_mn.get((sc["bits"], sc["signed"]), set())
             t_mns = t_mod_refs.get(rel, set())

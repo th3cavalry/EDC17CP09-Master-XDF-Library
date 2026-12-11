@@ -55,13 +55,113 @@
     "desc": "Scalar constant specifying the PT1 low-pass filter time constant in ms for measured air mass flow in the airflow sensor driver module (AFS_DD).",
     "title": "Airflow Rate Low Pass PT1 Time Constant"
   },
+  "AFS_tiPerHFM6_C": {
+    "desc": "Reference signal period in milliseconds for intake air temperature measurement on the HFM6 hot-film air mass sensor.",
+    "title": "HFM6 Air Mass Sensor Reference Period"
+  },
+  "APP_AliveDeb.tiHiLo_C": {
+    "desc": "Sets the high-to-low debounce time in ms for accelerator pedal alive detection in the signal check module.",
+    "title": "Accelerator Pedal Alive High-to-Low Debounce Time"
+  },
+  "APP_AliveDeb.tiLoHi_C": {
+    "desc": "Sets the low-to-high debounce time in ms for accelerator pedal alive detection in the signal check module.",
+    "title": "Accelerator Pedal Alive Low-to-High Debounce Time"
+  },
+  "APP_PlaBrkDetDeb.tiHiLo_C": {
+    "desc": "Sets the high-to-low debounce time in ms for detecting an accelerator pedal and brake plausibility fault.",
+    "title": "Accelerator Brake Plausibility High-to-Low Debounce Time"
+  },
+  "APP_dRawSigFac_C": {
+    "desc": "Defines the scaling factor between the raw voltage signals of accelerator pedal sensors 1 and 2.",
+    "title": "Pedal Dual Sensor Raw Signal Ratio"
+  },
+  "APP_drLim.Neg_C": {
+    "desc": "Defines the negative ramp rate in %/s for the substitute accelerator pedal value during a pedal-brake plausibility violation.",
+    "title": "Accelerator Brake Plausibility Negative Substitute Ramp Rate"
+  },
+  "APP_drLim.Pos_C": {
+    "desc": "Defines the positive ramp rate in %/s for the substitute accelerator pedal value during a pedal-brake plausibility violation.",
+    "title": "Accelerator Brake Plausibility Positive Substitute Ramp Rate"
+  },
+  "APP_drLimpMax_C": {
+    "desc": "Limits the maximum accelerator pedal position rate of change in %/s during limp-home substitute operation.",
+    "title": "Accelerator Pedal Limp-Home Gradient Limit"
+  },
+  "APP_rLimpMax_C": {
+    "desc": "Limits the maximum accelerator pedal position in % permitted during limp-home substitute operation.",
+    "title": "Accelerator Pedal Limp-Home Position Limit"
+  },
+  "APP_rLinAPP_CUR": {
+    "desc": "Converts raw accelerator pedal sensor voltage into a linearized accelerator pedal position percentage.",
+    "title": "Accelerator Pedal Voltage Linearization Curve"
+  },
   "APP_rPlaMaxVal_CUR": {
     "desc": "1D curve defining the brake-pressure-dependent substitute accelerator pedal position in % as a function of brake torque (Com_trqBrkDVCH) in APP_ChkSig.",
     "title": "Accelerator Pedal Plausibility Substitute Value vs Brake"
   },
+  "APP_rThresAliveDet_C": {
+    "desc": "Sets the accelerator pedal position threshold in % used to confirm active pedal signal variation for alive detection.",
+    "title": "Accelerator Pedal Alive Detection Threshold"
+  },
+  "APP_swtAliveDetEna_C": {
+    "desc": "Enables or disables the accelerator pedal alive detection check in the pedal signal check module.",
+    "title": "Accelerator Pedal Alive Detection Enable Switch"
+  },
+  "APP_swtPlaChkEna_C": {
+    "desc": "Enables or disables the plausibility check between the accelerator pedal and brake signals.",
+    "title": "Accelerator Brake Plausibility Check Enable Switch"
+  },
+  "APP_trqBrkHigh_C": {
+    "desc": "Defines the upper engine torque threshold in Nm for triggering the accelerator pedal and brake plausibility check.",
+    "title": "Accelerator Brake Plausibility Upper Torque Threshold"
+  },
+  "APP_trqBrkLow_C": {
+    "desc": "Defines the lower engine torque threshold in Nm for releasing the accelerator pedal and brake plausibility condition.",
+    "title": "Accelerator Brake Plausibility Lower Torque Threshold"
+  },
+  "APP_uAPPDef_C": {
+    "desc": "Sets the default accelerator pedal substitute voltage in mV used when both pedal position sensors fail.",
+    "title": "Dual Pedal Sensor Fault Substitute Voltage"
+  },
+  "APP_uKDHighAPP_C": {
+    "desc": "Sets the upper voltage hysteresis threshold in mV for activating accelerator pedal kickdown detection.",
+    "title": "Kickdown Detection Upper Voltage Hysteresis Threshold"
+  },
+  "APP_uKDLowAPP_C": {
+    "desc": "Sets the lower voltage hysteresis threshold in mV for deactivating accelerator pedal kickdown detection.",
+    "title": "Kickdown Detection Lower Voltage Hysteresis Threshold"
+  },
+  "APP_uRaw1SRCHigh_C": {
+    "desc": "Sets the upper signal range check voltage threshold in mV for diagnosing a high fault on accelerator pedal sensor 1.",
+    "title": "Pedal Sensor 1 Signal Range High Threshold"
+  },
+  "APP_uRaw1SRCLow_C": {
+    "desc": "Sets the lower signal range check voltage threshold in mV for diagnosing a low fault on accelerator pedal sensor 1.",
+    "title": "Pedal Sensor 1 Signal Range Low Threshold"
+  },
+  "APP_uRaw2Offset_C": {
+    "desc": "Defines the voltage offset in mV applied to accelerator pedal sensor 2 raw signal evaluation.",
+    "title": "Pedal Sensor 2 Signal Voltage Offset"
+  },
+  "APP_uRaw2SRCHigh_C": {
+    "desc": "Sets the upper signal range check voltage threshold in mV for diagnosing a high fault on accelerator pedal sensor 2.",
+    "title": "Pedal Sensor 2 Signal Range High Threshold"
+  },
+  "APP_uRaw2SRCLow_C": {
+    "desc": "Sets the lower signal range check voltage threshold in mV for diagnosing a low fault on accelerator pedal sensor 2.",
+    "title": "Pedal Sensor 2 Signal Range Low Threshold"
+  },
+  "APP_uSyncMin_C": {
+    "desc": "Sets the minimum voltage threshold in mV for running the synchronization plausibility check between pedal sensors 1 and 2.",
+    "title": "Pedal Sensor Pair Synchronization Minimum Voltage"
+  },
   "APP_uSync_CUR": {
     "desc": "Maximum permissible voltage deviation between accelerator pedal position sensor 1 and sensor 2.",
     "title": "Accelerator Pedal - Dual Sensor Sync Threshold"
+  },
+  "APP_vLim_C": {
+    "desc": "Sets the minimum vehicle speed threshold in km/h required to enable the accelerator pedal and brake plausibility check.",
+    "title": "Accelerator Brake Plausibility Minimum Speed Threshold"
   },
   "ASMod_dmIntMnfDsRef_MAP": {
     "desc": "Reference gas mass flow downstream of the intake manifold over engine speed and burned fuel quantity.",
@@ -146,6 +246,10 @@
   "ASMod_phiSOIRef_MAP": {
     "desc": "Reference start-of-injection map for main injection 1 over engine speed and burned fuel quantity.",
     "title": "Air System Model - Reference Main Injection Timing"
+  },
+  "ASMod_phiSOIRef_MAP (Reference start-of-injection map for main injection 1 over engine speed and burned fuel quantity.": {
+    "desc": "Maps the reference start-of-injection angle for main injection 1 as a function of engine speed and burned fuel quantity.",
+    "title": "Main Injection 1 Reference Start Angle Map"
   },
   "ASMod_rECBLPLin_CUR": {
     "desc": "Linearization curve for the low-pressure exhaust gas recirculation cooler bypass actuator.",
@@ -243,9 +347,17 @@
     "desc": "Maximum driver-demand engine torque map over engine speed and accelerator pedal position.",
     "title": "Accelerator Pedal - Upper Driveability Torque Map"
   },
+  "AccPed_trqEngHigh_MAP (Maximum driver-demand engine torque map over engine speed and accelerator pedal position.": {
+    "desc": "Maps the maximum driver-demanded engine torque as a function of engine speed and accelerator pedal position.",
+    "title": "Maximum Driver Demand Engine Torque Map"
+  },
   "AccPed_trqEngLow_MAP": {
     "desc": "Minimum driver-demand engine torque map over engine speed and accelerator pedal position.",
     "title": "Accelerator Pedal - Lower Driveability Torque Map"
+  },
+  "AccPed_trqLimMax_C": {
+    "desc": "Maximum permitted wheel torque in Nm enforced by the engine controller during an active accelerator pedal fault.",
+    "title": "Pedal Fault Maximum Wheel Torque Limit"
   },
   "AirCtl_AirTempCorBas_MAP": {
     "desc": "Base air mass setpoint correction for intake air temperature over engine speed and fuel quantity.",
@@ -322,6 +434,10 @@
   "AirCtl_mDesBasHiAltdEOMQnt1_MAP": {
     "desc": "High-altitude base desired air mass per stroke map for engine operating mode quantity 1.",
     "title": "Air Control - Mode One High Altitude Air Mass"
+  },
+  "AirCtl_mDesBasHiAltdEOMQnt1_MAP (High-altitude base desired air mass per stroke map for engine operating mode quantity 1.": {
+    "desc": "Maps the high-altitude base desired air mass per stroke for engine operating mode quantity 1.",
+    "title": "High-Altitude Base Desired Air Mass Map"
   },
   "AirCtl_mDesBasHiAltdEOMQnt3_MAP": {
     "desc": "High-altitude base desired air mass per stroke map for engine operating mode quantity 3.",
@@ -411,6 +527,10 @@
     "desc": "Transfer curve converting raw sensor voltage into pressure upstream of the intake throttle valve.",
     "title": "Air Sensor - Upstream Intake Pressure Conversion"
   },
+  "Air_pTransfPIntkVUs_CUR (Transfer curve converting raw sensor voltage into pressure upstream of the intake throttle valve.": {
+    "desc": "Converts raw sensor voltage into physical intake pressure upstream of the intake throttle valve.",
+    "title": "Intake Throttle Upstream Pressure Transfer Curve"
+  },
   "Air_tTransfTAFS_CUR": {
     "desc": "Transfer curve converting raw resistance or duty signal into intake air temperature at the air flow sensor.",
     "title": "Air Sensor - MAF Air Temp Conversion"
@@ -419,17 +539,57 @@
     "desc": "Transfer curve converting raw input voltage into air temperature downstream of the charge air cooler.",
     "title": "Air Sensor - Intercooler Outlet Temp Conversion"
   },
+  "Air_tTransfTCACDs_CUR (Transfer curve converting raw input voltage into air temperature downstream of the charge air cooler.": {
+    "desc": "Converts raw input voltage into physical air temperature downstream of the charge air cooler.",
+    "title": "Charge Air Cooler Downstream Temperature Curve"
+  },
   "BattU_uTransf_CUR": {
     "desc": "Transfer curve converting raw ADC input into physical battery supply voltage.",
     "title": "Battery Voltage - Signal Conversion Curve"
+  },
+  "BrkP_SRC.uMax_C": {
+    "desc": "Sets the upper signal range check voltage threshold in mV for diagnosing a high fault on the brake pressure sensor.",
+    "title": "Brake Pressure Sensor Signal Range Maximum Voltage"
+  },
+  "BrkP_TransStg.Dfl_C": {
+    "desc": "Defines the default brake pressure value in bar used for the brake pressure transition stage during fault handling.",
+    "title": "Brake Pressure Transition Stage Default Value"
+  },
+  "BrkP_ctPlausErr_C": {
+    "desc": "Sets the fault counter threshold used to qualify a brake pressure sensor plausibility error.",
+    "title": "Brake Pressure Plausibility Fault Counter Limit"
+  },
+  "BrkP_pDfl_C": {
+    "desc": "Sets the default substitute brake pressure value in bar applied when the brake pressure sensor signal is invalid.",
+    "title": "Brake Pressure Sensor Default Substitute Pressure"
+  },
+  "BrkP_pDiffMin_C": {
+    "desc": "Defines the minimum brake pressure difference threshold in bar used by the brake pressure signal plausibility check.",
+    "title": "Brake Pressure Minimum Difference Threshold"
   },
   "BrkP_pTransf_CUR": {
     "desc": "Transfer curve converting raw brake pressure sensor voltage into physical hydraulic pressure.",
     "title": "Brake Pressure - Signal Conversion Curve"
   },
+  "BrkP_swtRecDeAct_C": {
+    "desc": "Configures whether automatic fault recovery is deactivated for brake pressure sensor diagnostics.",
+    "title": "Brake Pressure Fault Recovery Deactivation Switch"
+  },
+  "BrkP_swtSensPrs_C": {
+    "desc": "Configures whether a physical brake pressure sensor is fitted and evaluated by brake pressure signal processing.",
+    "title": "Brake Pressure Sensor Presence Configuration Switch"
+  },
+  "BrkP_tiRecDeb_C": {
+    "desc": "Debounce duration in milliseconds required before a brake pressure signal fault is cleared and normal operation resumes.",
+    "title": "Brake Pressure Signal Recovery Debounce Time"
+  },
   "CEngDsT_tTransf_CUR": {
     "desc": "Transfer curve converting raw coolant temperature sensor voltage into physical temperature.",
     "title": "Coolant Temperature - Sensor Conversion Curve"
+  },
+  "CEngDsT_tTransf_CUR (Transfer curve converting raw coolant temperature sensor voltage into physical temperature.": {
+    "desc": "Converts raw engine coolant temperature sensor voltage into physical coolant temperature.",
+    "title": "Coolant Temperature Sensor Transfer Curve"
   },
   "CEngDsT_tiMaxDynTst_CUR": {
     "desc": "Maximum permissible time for the coolant temperature sensor dynamic plausibility test based on start temperature.",
@@ -519,6 +679,150 @@
     "desc": "Wheel speed slip correction factor curve as a function of raw steering wheel angle.",
     "title": "Vehicle Motion - Steering Wheel Angle Factor"
   },
+  "Com_aSideMax_C": {
+    "desc": "Defines the upper lateral acceleration limit in m/s^2 for brake ECU CAN signal validation.",
+    "title": "Maximum Lateral Acceleration Plausibility Limit"
+  },
+  "Com_aSideMin_C": {
+    "desc": "Defines the lower lateral acceleration limit in m/s^2 for brake ECU CAN signal validation.",
+    "title": "Minimum Lateral Acceleration Plausibility Limit"
+  },
+  "Com_swtACDemand_FA_C": {
+    "desc": "Configures CAN message and signal processing for the air conditioning demand signal from the climate control ECU.",
+    "title": "CAN Air Conditioning Demand Signal Switch"
+  },
+  "Com_swtAngAcpd_FA_C": {
+    "desc": "Configures CAN message and signal processing for the accelerator pedal angle signal in the powertrain interface.",
+    "title": "CAN Accelerator Pedal Angle Signal Switch"
+  },
+  "Com_swtBNVltg_FA_C": {
+    "desc": "Configures CAN message and signal processing for the vehicle electrical system voltage signal in the powertrain interface.",
+    "title": "CAN Vehicle Electrical System Voltage Switch"
+  },
+  "Com_swtCalcVehVBd_C": {
+    "desc": "Configures CAN signal processing for the bounded calculated vehicle speed signal in the brake ECU interface.",
+    "title": "CAN Calculated Vehicle Speed Bound Switch"
+  },
+  "Com_swtCalcVehV_C": {
+    "desc": "Configures CAN signal processing for calculating vehicle speed from brake ECU wheel speed signals.",
+    "title": "CAN Calculated Vehicle Speed Switch"
+  },
+  "Com_swtDiaOBDGbx_A_C": {
+    "desc": "Configures CAN message and signal processing for transmission on-board diagnostics data from the gearbox ECU.",
+    "title": "CAN Transmission OBD Diagnostics Signal Switch"
+  },
+  "Com_swtDispRpmPt_FA_C": {
+    "desc": "Configures CAN message and signal processing for the displayed powertrain engine speed signal.",
+    "title": "CAN Displayed Engine Speed Signal Switch"
+  },
+  "Com_swtDriveTrainData1_FA_C": {
+    "desc": "Configures CAN message and signal processing for the drivetrain data 1 powertrain message.",
+    "title": "CAN Drivetrain Data 1 Signal Switch"
+  },
+  "Com_swtDriveTrainData2_FA_C": {
+    "desc": "Configures CAN message and signal processing for the drivetrain data 2 powertrain message.",
+    "title": "CAN Drivetrain Data 2 Signal Switch"
+  },
+  "Com_swtElektrMOelMess_FA_C": {
+    "desc": "Configures CAN message and signal processing for the electronic engine oil level measurement signal.",
+    "title": "CAN Electronic Oil Level Measurement Switch"
+  },
+  "Com_swtEngine1_FA_C": {
+    "desc": "Configures CAN message and signal processing for the primary engine status message in the powertrain interface.",
+    "title": "CAN Engine Status 1 Signal Switch"
+  },
+  "Com_swtGbxData_A_C": {
+    "desc": "Configures CAN message and signal processing for gearbox data received from the transmission control unit.",
+    "title": "CAN Gearbox Data Signal Switch"
+  },
+  "Com_swtHtMgtEngCtr_FA_C": {
+    "desc": "Configures CAN message and signal processing for the engine thermal management control signal.",
+    "title": "CAN Engine Thermal Management Signal Switch"
+  },
+  "Com_swtLenkradwinkel_C": {
+    "desc": "Configures CAN message and signal processing for the steering wheel angle signal from the chassis brake ECU.",
+    "title": "CAN Steering Wheel Angle Signal Switch"
+  },
+  "Com_swtPwrmngCtrCos_FA_C": {
+    "desc": "Configures CAN message and signal processing for the electrical power management control signal.",
+    "title": "CAN Power Management Control Signal Switch"
+  },
+  "Com_swtSensNOxDewDet_C": {
+    "desc": "Configures CAN signal processing for the NOx sensor dewpoint detection status signal.",
+    "title": "CAN NOx Sensor Dewpoint Detection Switch"
+  },
+  "Com_swtSensNOxGnd_C": {
+    "desc": "Configures CAN signal processing for the NOx sensor ground connection status signal.",
+    "title": "CAN NOx Sensor Ground Fault Switch"
+  },
+  "Com_swtSensNOxUbatt_C": {
+    "desc": "Configures CAN signal processing for the NOx sensor supply voltage status signal.",
+    "title": "CAN NOx Sensor Battery Voltage Switch"
+  },
+  "Com_swtStCospFuEng_FA_C": {
+    "desc": "Configures CAN message and signal processing for the engine fuel consumption status signal.",
+    "title": "CAN Fuel Consumption Status Signal Switch"
+  },
+  "Com_swtStEnergGen_FA_C": {
+    "desc": "Configures CAN message and signal processing for the alternator energy generation status signal.",
+    "title": "CAN Alternator Energy Generation Status Switch"
+  },
+  "Com_swtStateDsc_C": {
+    "desc": "Configures CAN message and signal processing for the dynamic stability control system state signal.",
+    "title": "CAN Stability Control State Signal Switch"
+  },
+  "Com_swtStatusBatterie_FA_C": {
+    "desc": "Configures CAN message and signal processing for the vehicle battery status signal in the powertrain interface.",
+    "title": "CAN Battery Status Signal Switch"
+  },
+  "Com_swtTrqCrsh1_FA_C": {
+    "desc": "Configures CAN message and signal processing for the crankshaft torque 1 powertrain signal.",
+    "title": "CAN Crankshaft Torque 1 Signal Switch"
+  },
+  "Com_swtTrqCrsh2_FA_C": {
+    "desc": "Configures CAN message and signal processing for the crankshaft torque 2 powertrain signal.",
+    "title": "CAN Crankshaft Torque 2 Signal Switch"
+  },
+  "Com_swtTrqCrsh3_FA_C": {
+    "desc": "Configures CAN message and signal processing for the crankshaft torque 3 powertrain signal.",
+    "title": "CAN Crankshaft Torque 3 Signal Switch"
+  },
+  "Com_swtTrqDemandDsc_C": {
+    "desc": "Configures CAN message and signal processing for the torque intervention demand from dynamic stability control.",
+    "title": "CAN Stability Control Torque Demand Switch"
+  },
+  "Com_swtVelocity_C": {
+    "desc": "Configures CAN message and signal processing for the vehicle velocity signal from the brake ECU.",
+    "title": "CAN Vehicle Velocity Signal Switch"
+  },
+  "Com_swtWheelSpeed_C": {
+    "desc": "Configures CAN message and signal processing for wheel speed signals from the brake ECU.",
+    "title": "CAN Wheel Speed Signal Switch"
+  },
+  "Com_swtWhlTrqPT4_FA_C": {
+    "desc": "Configures CAN message and signal processing for powertrain wheel torque signal 4.",
+    "title": "CAN Powertrain Wheel Torque 4 Switch"
+  },
+  "Com_swtWhlTrqPT5_FA_C": {
+    "desc": "Configures CAN message and signal processing for powertrain wheel torque signal 5.",
+    "title": "CAN Powertrain Wheel Torque 5 Switch"
+  },
+  "Com_tiFltADirect_C": {
+    "desc": "Sets the filter time constant in s for the direct acceleration signal in the brake ECU coordination module.",
+    "title": "Direct Acceleration Signal Filter Time Constant"
+  },
+  "Com_tiSysTimeOk_C": {
+    "desc": "Sets the time threshold in ms for validating the system time signal received from the display ECU.",
+    "title": "System Time Validity Timeout Threshold"
+  },
+  "Com_tiSysTimeOut_C": {
+    "desc": "System-level CAN message timeout threshold in milliseconds before declaring a communication timeout condition.",
+    "title": "CAN System Communication Timeout"
+  },
+  "Com_vVehFAS_C": {
+    "desc": "Vehicle speed reference value in km/h used by the CAN communication interface for driver assistance functions.",
+    "title": "CAN Driver Assistance Vehicle Speed Threshold"
+  },
   "Conv_trqGbx_MAP": {
     "desc": "Torque converter load torque transmitted to the gearbox over engine speed and turbine speed.",
     "title": "Torque Converter - Gearbox Load Torque Map"
@@ -607,9 +911,17 @@
     "desc": "Limiting torque curve over engine speed active during engine system faults.",
     "title": "Engine Demand - System Fault Torque Limit"
   },
+  "EngDem_trqLimErr_CUR (Limiting torque curve over engine speed active during engine system faults.": {
+    "desc": "Limits permissible engine torque over engine speed when active engine system faults require torque reduction.",
+    "title": "Fault Mode Limiting Torque Curve"
+  },
   "EngDem_trqLimPDiff1_CUR": {
     "desc": "Limp-home torque limit curve as a function of adapted particulate filter differential pressure.",
     "title": "Engine Demand - DPF Limp-Home Torque Limit"
+  },
+  "EngDem_trqLimPDiff1_CUR (Limp-home torque limit curve as a function of adapted particulate filter differential pressure.": {
+    "desc": "Limits limp-home engine torque as a function of adapted diesel particulate filter differential pressure.",
+    "title": "Particulate Filter Differential Pressure Torque Limit"
   },
   "EngPrt_ITrqLimKiNeg_C": {
     "desc": "Integral controller gain for negative temperature error signals in the overheat protection torque limiter.",
@@ -666,6 +978,10 @@
   "EngPrt_facOvhtPrvTrailer_MAP": {
     "desc": "Coolant temperature overheat protection derating factor map when trailer towing is detected.",
     "title": "Engine Protection - Trailer Overheat Prevention Factor"
+  },
+  "EngPrt_facOvhtPrvTrailer_MAP (Coolant temperature overheat protection derating factor map when trailer towing is detected.": {
+    "desc": "Maps the coolant temperature overheat protection torque derating factor when trailer towing is detected.",
+    "title": "Trailer Towing Overheat Protection Derating Map"
   },
   "EngPrt_facOvhtPrv_MAP": {
     "desc": "Coolant temperature overheat protection derating factor map over engine temperature and vehicle speed.",
@@ -831,6 +1147,10 @@
     "desc": "Transfer curve converting raw sensor voltage into exhaust temperature upstream of the oxidation catalyst.",
     "title": "Exhaust Sensor - Pre-OxiCat Temp Conversion"
   },
+  "Exh_tTransfTOxiCatUs_CUR (Transfer curve converting raw sensor voltage into exhaust temperature upstream of the oxidation catalyst.": {
+    "desc": "Converts raw sensor voltage into physical exhaust gas temperature upstream of the diesel oxidation catalyst.",
+    "title": "Oxidation Catalyst Upstream Temperature Transfer Curve"
+  },
   "FBC_BPFac1NumG_CUR": {
     "desc": "Gear-ratio-dependent numerator coefficients providing variable bandpass filter gain for cylinder balancing.",
     "title": "Fuel Balancing - Bandpass Filter Numerator Gain"
@@ -867,13 +1187,25 @@
     "desc": "Target fan speed map based on vehicle speed and gearbox oil temperature.",
     "title": "Fan Target Speed Gearbox Oil Map"
   },
+  "FanCtl_nSetGbxOil_MAP (Target fan speed map based on vehicle speed and gearbox oil temperature.": {
+    "desc": "Maps the target cooling fan speed as a function of vehicle speed and gearbox oil temperature.",
+    "title": "Transmission Oil Cooling Target Fan Map"
+  },
   "FanCtl_nSetPntTrailer_MAP": {
     "desc": "Target fan speed map for trailer operation based on vehicle speed and coolant temperature.",
     "title": "Fan Target Speed Trailer Towing Map"
   },
+  "FanCtl_nSetPntTrailer_MAP (Target fan speed map for trailer operation based on vehicle speed and coolant temperature.": {
+    "desc": "Maps the target cooling fan speed for trailer operation based on vehicle speed and engine coolant temperature.",
+    "title": "Trailer Operation Target Fan Speed Map"
+  },
   "FanCtl_nSetPnt_MAP": {
     "desc": "Target fan speed map based on vehicle speed and coolant temperature.",
     "title": "Fan Target Speed Coolant Map"
+  },
+  "FanCtl_nSetPnt_MAP (Target fan speed map based on vehicle speed and coolant temperature.": {
+    "desc": "Maps the base target cooling fan speed as a function of vehicle speed and engine coolant temperature.",
+    "title": "Base Target Cooling Fan Speed Map"
   },
   "Fan_rCnv_CUR": {
     "desc": "Conversion curve translating target request ratio into duty cycle for fan 1.",
@@ -899,6 +1231,10 @@
     "desc": "Coolant-temperature-dependent base weighting factor for glow plug operation while the engine is running.",
     "title": "Engine Running Glow Base Factor Curve"
   },
+  "GlwCtl_facGlwEngRunBase_CUR (Coolant-temperature-dependent base weighting factor for glow plug operation while the engine is running.": {
+    "desc": "Defines the coolant-temperature-dependent base weighting factor for glow plug operation while the engine is running.",
+    "title": "Running Engine Glow Plug Weighting Curve"
+  },
   "GlwCtl_tAftGlw_MAP": {
     "desc": "2D map defining the afterglow control temperature in deg C as a function of coolant temperature (GlwCtl_tClnt) and modeled field temperature (GlwCtl_tFld_mp) in GlwCtl_tCtl.",
     "title": "Afterglow Control Target Temperature Map"
@@ -906,6 +1242,10 @@
   "GlwCtl_tGlwBaseDes_MAP": {
     "desc": "Base desired glow plug temperature map based on engine temperature and glow operating state.",
     "title": "Glow Plug Base Target Temperature Map"
+  },
+  "GlwCtl_tGlwBaseDes_MAP (Base desired glow plug temperature map based on engine temperature and glow operating state.": {
+    "desc": "Maps the base target glow plug temperature based on engine temperature and current glow operating state.",
+    "title": "Base Desired Glow Plug Temperature Map"
   },
   "GlwCtl_tGlwEngRunBase_MAP": {
     "desc": "Base desired glow plug temperature map during engine operation based on speed and torque.",
@@ -1031,9 +1371,17 @@
     "desc": "Secondary map for raising initial engine idle speed based on coolant temperature and ambient pressure.",
     "title": "Idle Speed Raise Initial Map 2"
   },
+  "HLSDem_nSetPLoInit2_MAP (Secondary map for raising initial engine idle speed based on coolant temperature and ambient pressure.": {
+    "desc": "Maps the secondary raised initial engine idle speed setpoint based on coolant temperature and ambient pressure.",
+    "title": "Secondary Initial Idle Speed Boost Map"
+  },
   "HLSDem_nSetPLoInit_MAP": {
     "desc": "Primary map for raising initial engine idle speed based on coolant temperature and ambient pressure.",
     "title": "Idle Speed Raise Initial Map"
+  },
+  "HLSDem_nSetPLoInit_MAP (Primary map for raising initial engine idle speed based on coolant temperature and ambient pressure.": {
+    "desc": "Maps the primary raised initial engine idle speed setpoint based on coolant temperature and ambient pressure.",
+    "title": "Primary Initial Idle Speed Boost Map"
   },
   "HLSDem_nSetPLoTrm_C": {
     "desc": "Trimmed lower idle speed setpoint value.",
@@ -1098,6 +1446,10 @@
   "HLSDem_trqReqStrtMSA_MAP": {
     "desc": "Engine start torque demand map for auto start-stop operation based on temperature and ambient pressure.",
     "title": "MSA Start Torque Request Map"
+  },
+  "HLSDem_trqReqStrtMSA_MAP (Engine start torque demand map for auto start-stop operation based on temperature and ambient pressure.": {
+    "desc": "Maps the engine start torque demand during auto start-stop operation based on temperature and ambient pressure.",
+    "title": "Auto Start-Stop Engine Start Torque Map"
   },
   "HPUn_etaPmpFlTemp_CUR": {
     "desc": "High-pressure fuel pump volumetric efficiency curve as a function of fuel temperature.",
@@ -1707,9 +2059,17 @@
     "desc": "Primary base start of energizing angle map for main injection 1.",
     "title": "Main Injection 1 SOI Base Map 1"
   },
+  "InjCrv_phiMI1Bas1_MAP (Primary base start of energizing angle map for main injection 1.": {
+    "desc": "Maps the primary base start-of-energizing crank angle for main injection 1.",
+    "title": "Main Injection 1 Primary Timing Map"
+  },
   "InjCrv_phiMI1Bas2_MAP": {
     "desc": "Secondary base start of energizing angle map for main injection 1.",
     "title": "Main Injection 1 SOI Base Map 2"
+  },
+  "InjCrv_phiMI1Bas2_MAP (Secondary base start of energizing angle map for main injection 1.": {
+    "desc": "Maps the secondary base start-of-energizing crank angle for main injection 1.",
+    "title": "Main Injection 1 Secondary Timing Map"
   },
   "InjCrv_phiMI1BasStrt_MAP": {
     "desc": "Base start of energizing angle map for main injection 1 during engine starting.",
@@ -1722,6 +2082,10 @@
   "InjCrv_phiMI1MaxRgn_MAP": {
     "desc": "Map determining the maximum start of energizing angle for main injection 1 during regeneration.",
     "title": "Main Injection 1 Max Regen SOI Map"
+  },
+  "InjCrv_phiMI1MaxRgn_MAP (Map determining the maximum start of energizing angle for main injection 1 during regeneration.": {
+    "desc": "Limits the maximum start-of-energizing crank angle for main injection 1 during particulate filter regeneration.",
+    "title": "Regeneration Main Injection 1 Max Angle"
   },
   "InjCrv_phiMIAPSCorStrt_MAP": {
     "desc": "Base start of energizing angle correction map to be weighted by atmospheric pressure during start.",
@@ -1983,6 +2347,10 @@
     "desc": "Switch enabling the remote override value for post injection 1 fuel quantity.",
     "title": "Post Injection 1 Quantity Override Switch"
   },
+  "InjCrv_swtShOffTst_C": {
+    "desc": "Enable switch permitting diagnostic cylinder-selective fuel injection shutoff testing.",
+    "title": "Cylinder Selective Injection Cutoff Test Switch"
+  },
   "InjCrv_swtTiPiI1Des_C": {
     "desc": "Switch enabling the remote override value for the time component of pilot injection 1 start of energizing.",
     "title": "Pilot Injection 1 Time Override Switch"
@@ -2022,6 +2390,10 @@
   "InjCrv_tOxiPoILimMax_C": {
     "desc": "Scalar constant defining the maximum oxidation catalyst temperature threshold in deg C for post injection overrun limiting in InjCrv_PoIOvrLim.",
     "title": "Oxidation Catalyst Maximum Post Injection Temperature"
+  },
+  "InjCrv_tPFltUsPoILimMax_C": {
+    "desc": "Upper exhaust gas temperature limit upstream of the particulate filter in deg C for post-injection limiting.",
+    "title": "Upstream DPF Post-Injection Max Temperature Limit"
   },
   "InjCrv_tiLowNegPT1_C": {
     "desc": "PT1 filter time constant for negative fuel quantity gradient in the low operating range.",
@@ -2167,6 +2539,10 @@
     "desc": "Scalar constant defining the lower vehicle speed threshold in km/h for pilot injection release in neutral or no-gear state within InjCrv_CoPiIRlsAddCor.",
     "title": "Pilot Release Neutral Lower Vehicle Speed"
   },
+  "InjCrv_vThreshLoR_C": {
+    "desc": "Vehicle speed threshold in km/h controlling injection load-response calibration activation.",
+    "title": "Load Response Vehicle Speed Threshold"
+  },
   "InjCtl_dAdjQntCSMax_C": {
     "desc": "Dimensionless scalar constant defining the maximum quantity adjustment step limit in the injection quantity coordinator (Injctl_qCo).",
     "title": "Injection Quantity Control Maximum Adjustment Delta"
@@ -2223,6 +2599,10 @@
     "desc": "Release factor map for applying additive cylinder balancing quantity corrections.",
     "title": "Injector Balancing Quantity Release Map"
   },
+  "InjVlv_facBalMax_C": {
+    "desc": "Maximum allowable dimensionless injector correction factor for cylinder-to-cylinder fuel balance control.",
+    "title": "Fuel Balance Control Maximum Correction Factor"
+  },
   "InjVlv_nETMaxLim_C": {
     "desc": "Scalar constant in module InjVlv_CalcMI1ET setting the maximum engine speed in rpm for limiting the main injection energizing duration.",
     "title": "Main Injection Energizing Time Speed Limit"
@@ -2254,6 +2634,10 @@
   "InjVlv_pwrDCDCOvrLdMax_CUR": {
     "desc": "Battery-voltage-dependent curve specifying the maximum permissible DC-DC converter output power during overload.",
     "title": "DC-DC Converter Max Overload Power Curve"
+  },
+  "InjVlv_qPoI1Min_C": {
+    "desc": "Minimum permissible fuel injection quantity in mg/hub for post-injection event 1.",
+    "title": "Post-Injection 1 Minimum Fuel Quantity"
   },
   "InjVlv_stInjCharComp_C": {
     "desc": "Status value for characteristic compensation of released injections.",
@@ -2331,6 +2715,10 @@
     "desc": "Scalar constant in module InjVlv_CalcMI1ET defining the maximum main injection energizing duration in us.",
     "title": "Main Injection Maximum Energizing Time"
   },
+  "InjVlv_tiETMinLow_C": {
+    "desc": "Minimum allowable electrical energizing duration in microseconds for injector actuation.",
+    "title": "Injector Minimum Energizing Duration"
+  },
   "InjVlv_tiETPrep_CUR": {
     "desc": "Temperature-dependent energizing duration curve for injector preparation.",
     "title": "Injector Preparation Energizing Time Curve"
@@ -2339,9 +2727,29 @@
     "desc": "Primary injector energizing duration map converting rail pressure and target fuel volume into actuation time.",
     "title": "Injector Energizing Time Calibration Map"
   },
+  "InjVlv_tiMI1ET_C": {
+    "desc": "Calibration override value in microseconds for main injection 1 electrical energizing duration.",
+    "title": "Main Injection 1 Remote Energizing Time"
+  },
+  "InjVlv_tiPause_C": {
+    "desc": "Physically required minimum dwell pause time in microseconds between two consecutive fuel injection pulses.",
+    "title": "Minimum Pause Time Between Injections"
+  },
   "InjVlv_tiPiI1ET_C": {
     "desc": "Remote override value for pilot injection 1 energizing duration.",
     "title": "Pilot Injection 1 Energizing Time Override"
+  },
+  "InjVlv_tiPiI2ET_C": {
+    "desc": "Calibration override value in microseconds for pilot injection 2 electrical energizing duration.",
+    "title": "Pilot Injection 2 Remote Energizing Time"
+  },
+  "InjVlv_tiPoI1ET_C": {
+    "desc": "Calibration override value in microseconds for post-injection 1 electrical energizing duration.",
+    "title": "Post-Injection 1 Remote Energizing Time"
+  },
+  "InjVlv_tiPoI2ET_C": {
+    "desc": "Calibration override value in microseconds for post-injection 2 electrical energizing duration.",
+    "title": "Post-Injection 2 Remote Energizing Time"
   },
   "InjVlv_tiWaitActv_C": {
     "desc": "Scalar constant in module InjVlv_ChrgBalInjLim defining the minimum wait time in s from the first function call until the injector overload function is enabled.",
@@ -3015,29 +3423,57 @@
     "desc": "Base desired boost pressure at high altitude when air mass control is deactivated by engine speed and fuel quantity.",
     "title": "Boost Setpoint Base High Altitude Air Off Map"
   },
+  "PCR_pDesBasAirCtlOffHiAltd_MAP (Base desired boost pressure at high altitude when air mass control is deactivated by engine speed and fuel quantity.": {
+    "desc": "Maps the high-altitude base desired boost pressure by engine speed and fuel quantity when air mass control is deactivated.",
+    "title": "High-Altitude Open-Loop Base Boost Pressure Map"
+  },
   "PCR_pDesBasAirCtlOff_MAP": {
     "desc": "Base desired boost pressure when air mass control is deactivated by engine speed and fuel quantity.",
     "title": "Boost Setpoint Base Air Control Off Map"
+  },
+  "PCR_pDesBasAirCtlOff_MAP (Base desired boost pressure when air mass control is deactivated by engine speed and fuel quantity.": {
+    "desc": "Maps the base desired boost pressure by engine speed and fuel quantity when air mass control is deactivated.",
+    "title": "Open-Loop Base Desired Boost Pressure Map"
   },
   "PCR_pDesBasEOMQnt2_MAP": {
     "desc": "Base desired boost pressure map for the second injection quantity based engine operating mode.",
     "title": "Boost Setpoint Base EOM Qnt2 Map"
   },
+  "PCR_pDesBasEOMQnt2_MAP (Base desired boost pressure map for the second injection quantity based engine operating mode.": {
+    "desc": "Maps the base desired boost pressure for the second injection-quantity-based engine operating mode.",
+    "title": "Mode 2 Base Desired Boost Pressure"
+  },
   "PCR_pDesBasHiAltdEOMQnt1_MAP": {
     "desc": "High altitude base desired boost pressure map for the first injection quantity based operating mode.",
     "title": "Boost Setpoint High Altitude EOM Qnt1 Map"
+  },
+  "PCR_pDesBasHiAltdEOMQnt1_MAP (High altitude base desired boost pressure map for the first injection quantity based operating mode.": {
+    "desc": "Maps the high-altitude base desired boost pressure for the first injection-quantity-based operating mode.",
+    "title": "High-Altitude Mode 1 Base Boost Map"
   },
   "PCR_pDesBasHiAltdEOMQnt2_MAP": {
     "desc": "High altitude base desired boost pressure map for the second injection quantity based operating mode.",
     "title": "Boost Setpoint High Altitude EOM Qnt2 Map"
   },
+  "PCR_pDesBasHiAltdEOMQnt2_MAP (High altitude base desired boost pressure map for the second injection quantity based operating mode.": {
+    "desc": "Maps the high-altitude base desired boost pressure for the second injection-quantity-based operating mode.",
+    "title": "High-Altitude Mode 2 Base Boost Map"
+  },
   "PCR_pDesBasHiAltd_MAP": {
     "desc": "High altitude base desired boost pressure map as a function of engine speed and fuel quantity.",
     "title": "Boost Setpoint Base High Altitude Map"
   },
+  "PCR_pDesBasHiAltd_MAP (High altitude base desired boost pressure map as a function of engine speed and fuel quantity.": {
+    "desc": "Maps the high-altitude base desired boost pressure as a function of engine speed and fuel quantity.",
+    "title": "High-Altitude Base Desired Boost Pressure Map"
+  },
   "PCR_pDesBasLPEOMQnt2_MAP": {
     "desc": "Base desired low pressure boost map for the second injection quantity based engine operating mode.",
     "title": "Low Pressure Boost Setpoint EOM Qnt2 Map"
+  },
+  "PCR_pDesBasLPEOMQnt2_MAP (Base desired low pressure boost map for the second injection quantity based engine operating mode.": {
+    "desc": "Maps the base desired low-pressure boost pressure for the second injection-quantity-based engine operating mode.",
+    "title": "Low-Pressure Mode 2 Desired Boost Map"
   },
   "PCR_pDesBasLPHiAltdEOMQnt1_MAP": {
     "desc": "High altitude base desired low pressure boost map for the first injection quantity based operating mode.",
@@ -3046,6 +3482,10 @@
   "PCR_pDesBasLPHiAltdEOMQnt2_MAP": {
     "desc": "High altitude base desired low pressure boost map for the second injection quantity based operating mode.",
     "title": "Low Pressure Boost High Altitude EOM Qnt2 Map"
+  },
+  "PCR_pDesBasLPHiAltdEOMQnt2_MAP (High altitude base desired low pressure boost map for the second injection quantity based operating mode.": {
+    "desc": "Maps the high-altitude base desired low-pressure boost pressure for the second injection-quantity-based operating mode.",
+    "title": "High-Altitude Low-Pressure Mode 2 Boost Map"
   },
   "PCR_pDesBasLP_MAP": {
     "desc": "Base desired low pressure boost map as a function of engine speed and fuel quantity.",
@@ -3103,9 +3543,17 @@
     "desc": "Base boost pressure feedforward duty cycle map when air mass control is deactivated.",
     "title": "Boost Control Base Air Control Off Map"
   },
+  "PCR_rCtlBasAirCtlOff_MAP (Base boost pressure feedforward duty cycle map when air mass control is deactivated.": {
+    "desc": "Maps the base boost pressure feedforward control duty cycle when air mass control is deactivated.",
+    "title": "Open-Loop Boost Feedforward Duty Cycle Map"
+  },
   "PCR_rCtlBasAutLPEOMQnt1_MAP": {
     "desc": "Base low pressure boost feedforward duty cycle map in automatic mode for the first quantity based operating mode.",
     "title": "Low Pressure Boost Control Base Auto Qnt1 Map"
+  },
+  "PCR_rCtlBasAutLPEOMQnt1_MAP (Base low pressure boost feedforward duty cycle map in automatic mode for the first quantity based operating mode.": {
+    "desc": "Maps the automatic-mode base low-pressure boost feedforward duty cycle for the first quantity-based operating mode.",
+    "title": "Automatic Low-Pressure Mode 1 Boost Feedforward"
   },
   "PCR_rCtlBasAutLP_MAP": {
     "desc": "Base low pressure boost feedforward duty cycle map in automatic mode by engine speed and fuel quantity.",
@@ -3119,6 +3567,10 @@
     "desc": "Base boost pressure feedforward control duty cycle map for the second injection quantity based operating mode.",
     "title": "Boost Control Base EOM Qnt2 Map"
   },
+  "PCR_rCtlBasEOMQnt2_MAP (Base boost pressure feedforward control duty cycle map for the second injection quantity based operating mode.": {
+    "desc": "Maps the base boost pressure feedforward control duty cycle for the second injection-quantity-based operating mode.",
+    "title": "Mode 2 Boost Feedforward Duty Cycle"
+  },
   "PCR_rCtlBasHiAltd_MAP": {
     "desc": "High altitude base boost pressure feedforward control duty cycle map by engine speed and fuel quantity.",
     "title": "Boost Control Base High Altitude Map"
@@ -3127,9 +3579,17 @@
     "desc": "Base low pressure boost feedforward control duty cycle map for the first injection quantity based operating mode.",
     "title": "Low Pressure Boost Control Base Qnt1 Map"
   },
+  "PCR_rCtlBasLPEOMQnt1_MAP (Base low pressure boost feedforward control duty cycle map for the first injection quantity based operating mode.": {
+    "desc": "Maps the base low-pressure boost feedforward control duty cycle for the first injection-quantity-based operating mode.",
+    "title": "Low-Pressure Mode 1 Boost Feedforward Map"
+  },
   "PCR_rCtlBas_MAP": {
     "desc": "Base feedforward control duty cycle map for boost pressure by engine speed and fuel quantity.",
     "title": "Boost Pressure Control Base Map"
+  },
+  "PCR_rCtlBas_MAP (Base feedforward control duty cycle map for boost pressure by engine speed and fuel quantity.": {
+    "desc": "Maps the base boost pressure feedforward control duty cycle as a function of engine speed and fuel quantity.",
+    "title": "Base Boost Feedforward Duty Cycle Map"
   },
   "PCR_rDistOfsCalc1_C": {
     "desc": "Scalar constant in module PCR_OfsCalc specifying the first duty-cycle distance ratio threshold in % for boost control offset learning.",
@@ -3439,13 +3899,25 @@
     "desc": "Base engine map 0 converting engine speed and inner torque setpoint to fuel injection quantity.",
     "title": "Engine Base Torque-to-Fuel Map 0"
   },
+  "PhyMod_trq2qBas0_MAP (Base engine map 0 converting engine speed and inner torque setpoint to fuel injection quantity.": {
+    "desc": "Converts engine speed and inner torque setpoint into fuel injection quantity using base engine map 0.",
+    "title": "Torque-to-Fuel Conversion Base Map 0"
+  },
   "PhyMod_trq2qBas2_MAP": {
     "desc": "Base engine map 2 converting engine speed and inner torque setpoint to fuel injection quantity.",
     "title": "Engine Base Torque-to-Fuel Map 2"
   },
+  "PhyMod_trq2qBas2_MAP (Base engine map 2 converting engine speed and inner torque setpoint to fuel injection quantity.": {
+    "desc": "Converts engine speed and inner torque setpoint into fuel injection quantity using base engine map 2.",
+    "title": "Torque-to-Fuel Conversion Base Map 2"
+  },
   "PhyMod_trq2qBas3_MAP": {
     "desc": "Base engine map 3 converting engine speed and inner torque setpoint to fuel injection quantity.",
     "title": "Engine Base Torque-to-Fuel Map 3"
+  },
+  "PhyMod_trq2qBas3_MAP (Base engine map 3 converting engine speed and inner torque setpoint to fuel injection quantity.": {
+    "desc": "Converts engine speed and inner torque setpoint into fuel injection quantity using base engine map 3.",
+    "title": "Torque-to-Fuel Conversion Base Map 3"
   },
   "PthSet_dtrqRmpDwn_CUR": {
     "desc": "Torque ramp-down slope curve during overrun fuel cut-off with engaged driveline.",
@@ -3482,6 +3954,10 @@
   "QWC_tCor_MAP": {
     "desc": "Map for determining the effective input temperature used in pressure wave quantity correction.",
     "title": "Pressure Wave Correction Input Temperature Map"
+  },
+  "QWC_tiDiffHyd_MAP": {
+    "desc": "Two-dimensional map in microseconds defining the time delay between electrical end of energizing and hydraulic needle closure.",
+    "title": "Injector Hydraulic vs Electrical Closing Delay Map"
   },
   "RailP_AdcMaxVal_C": {
     "desc": "Scalar constant in module RailP_DDCo defining the ADC voltage threshold in mV for switching to the maximum rail pressure substitute value.",
@@ -3931,6 +4407,10 @@
     "desc": "Integral component initialization map for the pressure control valve controller when switching from the metering unit.",
     "title": "PCV Controller Integral Initialization Map"
   },
+  "Rail_pPCVInitI_MAP (Integral component initialization map for the pressure control valve controller when switching from the metering unit.": {
+    "desc": "Initializes the integral component of the rail pressure control valve controller when switching from the metering unit.",
+    "title": "Rail Pressure Valve Integrator Initialization Map"
+  },
   "Rail_pPCVRedOfs_CUR": {
     "desc": "Feedforward reduction curve for faster rail pressure decay via the pressure control valve.",
     "title": "PCV Feedforward Pressure Reduction Offset"
@@ -3986,6 +4466,10 @@
   "Rail_pSetPointBase_MAP": {
     "desc": "Base target common-rail fuel pressure map by engine speed and injection quantity.",
     "title": "Base Rail Pressure Setpoint Map"
+  },
+  "Rail_pSetPointBase_MAP (Base target common-rail fuel pressure map by engine speed and injection quantity.": {
+    "desc": "Maps the base target common-rail fuel pressure as a function of engine speed and fuel injection quantity.",
+    "title": "Base Common-Rail Target Fuel Pressure Map"
   },
   "Rail_pSetPointBattMin_CUR": {
     "desc": "Characteristic curve in bar specifying the battery-voltage-dependent rail pressure setpoint as a function of battery voltage.",
@@ -4131,6 +4615,10 @@
     "desc": "Scalar constant in degrees Celsius defining the upper temperature hysteresis threshold for locking out pressure control valve regulation during coupled pressure control switchover.",
     "title": "Coupled Pressure Control Upper Temperature Threshold"
   },
+  "Rail_tSwtCPCLo_C": {
+    "desc": "Lower temperature hysteresis threshold in deg C for locking out pressure control valve rail regulation.",
+    "title": "PCV Rail Control Lockout Lower Temperature"
+  },
   "Rail_tiDvtPressRedOfsPT1_C": {
     "desc": "PT1 filter time constant for switching over to the reduced precontrol offset value based on rail pressure deviation.",
     "title": "Rail Deviation Reduced Offset PT1 Time"
@@ -4179,12 +4667,24 @@
     "desc": "Scalar constant in ms defining the waiting delay after the rail pressure drop phase of the high-pressure test.",
     "title": "High Pressure Test Post-Drop Wait Time"
   },
+  "Rail_tiWaitLoHpTst_C": {
+    "desc": "Waiting delay in milliseconds before rail pressure buildup begins during the high-pressure diagnostic test.",
+    "title": "High Pressure Test Pre-Build Wait Time"
+  },
+  "Rail_vVehSpdLim_C": {
+    "desc": "Maximum vehicle speed in km/h permitted during rail pressure sensor substitute-value operation.",
+    "title": "Rail Pressure Substitution Max Vehicle Speed"
+  },
   "Rail_volInjVlvCtl_C": {
     "desc": "Control leakage volume consumed per injection by the fuel injectors.",
     "title": "Injector Control Volume"
   },
   "RngMod_trqFrc_MAP": {
     "desc": "Engine motoring drag and internal friction torque map by engine speed and temperature.",
+    "title": "Engine Friction and Drag Torque Map"
+  },
+  "RngMod_trqFrc_MAP (Engine motoring drag and internal friction torque map by engine speed and temperature.": {
+    "desc": "Maps engine motoring drag and internal friction torque as a function of engine speed and operating temperature.",
     "title": "Engine Friction and Drag Torque Map"
   },
   "RngMod_trqSpd_MAP": {
@@ -4223,6 +4723,10 @@
     "desc": "Characteristic curve converting raw sensor voltage into physical temperature upstream of the SCR catalyst.",
     "title": "SCR Upstream Catalyst Temperature Linearization Curve"
   },
+  "SCR_tTransfUCatUsT_CUR (Characteristic curve converting raw sensor voltage into physical temperature upstream of the SCR catalyst.": {
+    "desc": "Converts raw sensor voltage into physical exhaust gas temperature upstream of the selective catalytic reduction catalyst.",
+    "title": "SCR Catalyst Upstream Temperature Transfer Curve"
+  },
   "SmkLim_facEnvPCorNeg_CUR": {
     "desc": "Ambient pressure correction factor curve for negative air mass flow transients in the smoke limiter.",
     "title": "Smoke Limiter Ambient Pressure Negative Factor"
@@ -4251,6 +4755,10 @@
     "desc": "Secondary minimum lambda smoke limitation map for engine operating mode 2.",
     "title": "Secondary Smoke Lambda Limit Mode 2"
   },
+  "SmkLim_rLamSmk2EOM2_MAP (Secondary minimum lambda smoke limitation map for engine operating mode 2.": {
+    "desc": "Defines the secondary minimum air-fuel lambda threshold for smoke limitation in engine operating mode 2.",
+    "title": "Mode 2 Secondary Minimum Lambda Smoke Map"
+  },
   "SmkLim_rLamSmk2UpperGbx_MAP": {
     "desc": "Secondary minimum lambda smoke limitation map applied in upper transmission gears.",
     "title": "Secondary Smoke Lambda Limit Upper Gears"
@@ -4259,6 +4767,10 @@
     "desc": "Minimum lambda smoke limitation map for engine operating mode 2 by engine speed and air mass.",
     "title": "Smoke Lambda Limit Map Mode 2"
   },
+  "SmkLim_rLamSmkEOM2_MAP (Minimum lambda smoke limitation map for engine operating mode 2 by engine speed and air mass.": {
+    "desc": "Maps the minimum air-fuel lambda smoke limitation threshold by engine speed and air mass in engine operating mode 2.",
+    "title": "Mode 2 Minimum Lambda Smoke Limit Map"
+  },
   "SmkLim_rLamSmkMin_MAP": {
     "desc": "Minimum allowable lambda limit map for diesel smoke limitation by engine speed and cylinder air mass.",
     "title": "Minimum Smoke Lambda Limit Map"
@@ -4266,6 +4778,10 @@
   "SmkLim_rLamSmkUpperGbxEOM2_MAP": {
     "desc": "Minimum lambda smoke limitation map for upper transmission gears in engine operating mode 2.",
     "title": "Upper Gear Smoke Lambda Limit Mode 2"
+  },
+  "SmkLim_rLamSmkUpperGbxEOM2_MAP (Minimum lambda smoke limitation map for upper transmission gears in engine operating mode 2.": {
+    "desc": "Defines the minimum air-fuel lambda smoke limitation threshold for upper transmission gears in engine operating mode 2.",
+    "title": "Upper Gears Mode 2 Lambda Smoke Map"
   },
   "SmkLim_rLamSmkUpperGbx_MAP": {
     "desc": "Minimum lambda smoke limitation map applied in upper transmission gears by engine speed and air mass.",
@@ -4299,6 +4815,10 @@
     "desc": "Starter motor disengagement engine speed threshold map by start temperature and ambient pressure.",
     "title": "Starter Cut-Out Engine Speed Map"
   },
+  "StSys_nStrtCutOut_MAP (Starter motor disengagement engine speed threshold map by start temperature and ambient pressure.": {
+    "desc": "Maps the starter motor disengagement engine speed threshold based on start temperature and ambient pressure.",
+    "title": "Starter Motor Disengagement Speed Threshold Map"
+  },
   "StSys_nStrtTipMaxMSA_MAP": {
     "desc": "Maximum engine speed threshold map for automatic start-stop tip-start cranking.",
     "title": "Auto Start-Stop Tip-Start Max Speed"
@@ -4307,6 +4827,10 @@
     "desc": "Maximum engine speed threshold map for tip-start cranking by engine temperature and ambient pressure.",
     "title": "Tip-Start Maximum Engine Speed Map"
   },
+  "StSys_nStrtTipMax_MAP (Maximum engine speed threshold map for tip-start cranking by engine temperature and ambient pressure.": {
+    "desc": "Maps the maximum permissible engine speed threshold for tip-start cranking based on engine temperature and ambient pressure.",
+    "title": "Tip-Start Cranking Maximum Engine Speed Map"
+  },
   "StSys_trqStrtAPSCor_MAP": {
     "desc": "Base correction map for engine starting torque by engine speed and start temperature.",
     "title": "Starting Torque Ambient Correction Map"
@@ -4314,6 +4838,10 @@
   "StSys_trqStrtBas_MAP": {
     "desc": "Base requested engine torque map during cranking and engine start.",
     "title": "Base Starting Torque Map"
+  },
+  "StSys_trqStrtBas_MAP (Base requested engine torque map during cranking and engine start.": {
+    "desc": "Maps the base requested engine torque during cranking and engine start.",
+    "title": "Cranking and Start Base Torque Map"
   },
   "TCPrt_DkdChrgPmpDetMDT1_C": {
     "desc": "Scalar constant in kg/h specifying the derivative gain parameter for the modified DT1 filter in turbocharger compressor surge detection.",
@@ -4595,6 +5123,10 @@
     "desc": "Maximum permissible engine torque curve as a function of engine speed in first gear.",
     "title": "First Gear Maximum Torque Limit Curve"
   },
+  "Tra_trqMaxGear1_CUR (Maximum permissible engine torque curve as a function of engine speed in first gear.": {
+    "desc": "Limits the maximum permissible engine torque as a function of engine speed while operating in first gear.",
+    "title": "First Gear Maximum Engine Torque Curve"
+  },
   "Tra_trqMaxGear2_CUR": {
     "desc": "Characteristic curve in Nm limiting the maximum permissible torque in second gear as a function of engine speed for transmission protection.",
     "title": "Second Gear Maximum Torque Curve"
@@ -4646,6 +5178,10 @@
   "VMD_rEng_MAP": {
     "desc": "Inverse accelerator pedal map converting engine speed and torque into pedal percentage in conventional mode.",
     "title": "Inverse Accelerator Pedal Map Conventional Mode"
+  },
+  "VMD_rEng_MAP (Inverse accelerator pedal map converting engine speed and torque into pedal percentage in conventional mode.": {
+    "desc": "Converts engine speed and torque into accelerator pedal percentage in conventional vehicle motion mode.",
+    "title": "Conventional Mode Inverse Pedal Map"
   },
   "VSwCtl_facRmpValCtlCor_CUR": {
     "desc": "Correction curve for the engine operating mode transition ramp value in swirl flap control.",
