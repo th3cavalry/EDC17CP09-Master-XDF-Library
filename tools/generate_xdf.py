@@ -146,7 +146,7 @@ def main() -> int:
     print(f"[Stage 1] Inline landmark/correlation matched: {len(matched_inline)} maps/curves ({n_lm} landmarks)")
 
     # Stage 2: Shared-axis AXIS_PTS + MapG/CurG + 26-byte context scalar matching
-    matched_axes, matched_shared, matched_scalars = match_shared_and_scalars(ext_db, matched_inline, tgt_bin)
+    matched_axes, matched_shared, matched_scalars = match_shared_and_scalars(ext_db, matched_inline, tgt_bin, cal_start=cal_start, cal_end=cal_end)
     print(
         f"[Stage 2] Shared-axis & context matched: {len(matched_axes)} axes, "
         f"{len(matched_shared)} shared maps/curves, {len(matched_scalars)} scalars"
@@ -174,6 +174,7 @@ def main() -> int:
                 ref_bin, ref_ptrs, ref_refs, inline_items, ext_db,
                 tgt_bin, tgt_ptrs, tgt_refs, matched_inline,
                 extra_seeds=seeds, matched_axes=matched_axes,
+                ref_cal_end=ref_cal_hi - 0x80000000, tgt_cal_end=cal_end,
             )
             print(
                 f"[Stage 3] TriCore A9 code-reference matched: {len(aligned)}/{len(ref_ptrs)} modules aligned, "
@@ -223,15 +224,38 @@ def main() -> int:
             cat_map[name] = len(cat_map) + 1
         return cat_map[name]
 
-    occ_bytes = bytearray(cal_end - cal_start)
+    z_occ = bytearray(cal_end - cal_start)
+    ax_occ = bytearray(cal_end - cal_start)
 
-    def claim(addr: int, n_bytes: int) -> bool:
+    def aligned_ok(addr: int, bits: int) -> bool:
+        eb = max(1, bits // 8)
+        return eb < 2 or (addr % eb) == 0
+
+    def claim_table(z_addr: int, z_bytes: int, ax_spans: list[tuple[int, int]]) -> bool:
+        zrel = z_addr - cal_start
+        if zrel < 0 or zrel + z_bytes > len(z_occ):
+            return False
+        if any(z_occ[zrel:zrel + z_bytes]) or any(ax_occ[zrel:zrel + z_bytes]):
+            return False
+        for aa, ab in ax_spans:
+            arel = aa - cal_start
+            if arel < 0 or arel + ab > len(z_occ):
+                return False
+            if any(z_occ[arel:arel + ab]):
+                return False
+        z_occ[zrel:zrel + z_bytes] = b"\x01" * z_bytes
+        for aa, ab in ax_spans:
+            arel = aa - cal_start
+            ax_occ[arel:arel + ab] = b"\x01" * ab
+        return True
+
+    def claim_const(addr: int, n_bytes: int) -> bool:
         rel = addr - cal_start
-        if rel < 0 or rel + n_bytes > len(occ_bytes):
+        if rel < 0 or rel + n_bytes > len(z_occ):
             return False
-        if any(occ_bytes[rel:rel + n_bytes]):
+        if any(z_occ[rel:rel + n_bytes]) or any(ax_occ[rel:rel + n_bytes]):
             return False
-        occ_bytes[rel:rel + n_bytes] = b"\x01" * n_bytes
+        z_occ[rel:rel + n_bytes] = b"\x01" * n_bytes
         return True
 
     table_els: list[ET.Element] = []
@@ -249,16 +273,24 @@ def main() -> int:
         if not z_is_valid_nonfiller(tgt_bin, z_addr, n_el, m["z_bits"], m["z_signed"], cal_start, cal_end):
             continue
         # Double-check axis monotonicity
-        x_addr = m["tgt_off"] + m["x_rel"]
-        xv = unpack_vals(tgt_bin, x_addr, m["nx"], m["x_bits"], m["x_signed"])
-        if not is_monotonic(xv):
+        if not aligned_ok(z_addr, m["z_bits"]):
             continue
+        x_addr = m["tgt_off"] + m["x_rel"]
+        if not aligned_ok(x_addr, m["x_bits"]):
+            continue
+        xv = unpack_vals(tgt_bin, x_addr, m["nx"], m["x_bits"], m["x_signed"])
+        if len(set(xv)) <= 1 or not is_monotonic(xv):
+            continue
+        ax_spans = [(x_addr, m["nx"] * max(1, m["x_bits"] // 8))]
         if m["type"] == "MAP":
             y_addr = m["tgt_off"] + m["y_rel"]
-            yv = unpack_vals(tgt_bin, y_addr, m["ny"], m["y_bits"], m["y_signed"])
-            if not is_monotonic(yv):
+            if not aligned_ok(y_addr, m["y_bits"]):
                 continue
-        if not claim(z_addr, z_blen):
+            yv = unpack_vals(tgt_bin, y_addr, m["ny"], m["y_bits"], m["y_signed"])
+            if len(set(yv)) <= 1 or not is_monotonic(yv):
+                continue
+            ax_spans.append((y_addr, m["ny"] * max(1, m["y_bits"] // 8)))
+        if not claim_table(z_addr, z_blen, ax_spans):
             continue
         cid = get_cat(bosch_category(m["name"], m.get("fn", "")))
         table_els.append(make_inline_xdftable(uid, cid, m, tr_map))
@@ -274,16 +306,24 @@ def main() -> int:
         z_blen = n_el * max(1, m["z_bits"] // 8)
         if not z_is_valid_nonfiller(tgt_bin, z_addr, n_el, m["z_bits"], m["z_signed"], cal_start, cal_end):
             continue
-        ax0 = m["ax0"]
-        xv = unpack_vals(tgt_bin, m["ax0_pts_addr"], ax0["nx"], ax0["bits"], ax0["signed"])
-        if not is_monotonic(xv):
+        if not aligned_ok(z_addr, m["z_bits"]):
             continue
+        ax0 = m["ax0"]
+        if not aligned_ok(m["ax0_pts_addr"], ax0["bits"]):
+            continue
+        xv = unpack_vals(tgt_bin, m["ax0_pts_addr"], ax0["nx"], ax0["bits"], ax0["signed"])
+        if len(set(xv)) <= 1 or not is_monotonic(xv):
+            continue
+        ax_spans = [(m["ax0_pts_addr"], ax0["nx"] * max(1, ax0["bits"] // 8))]
         if m["type"] == "MAP":
             ax1 = m["ax1"]
-            yv = unpack_vals(tgt_bin, m["ax1_pts_addr"], ax1["nx"], ax1["bits"], ax1["signed"])
-            if not is_monotonic(yv):
+            if not aligned_ok(m["ax1_pts_addr"], ax1["bits"]):
                 continue
-        if not claim(z_addr, z_blen):
+            yv = unpack_vals(tgt_bin, m["ax1_pts_addr"], ax1["nx"], ax1["bits"], ax1["signed"])
+            if len(set(yv)) <= 1 or not is_monotonic(yv):
+                continue
+            ax_spans.append((m["ax1_pts_addr"], ax1["nx"] * max(1, ax1["bits"] // 8)))
+        if not claim_table(z_addr, z_blen, ax_spans):
             continue
         cid = get_cat(bosch_category(m["name"], m.get("fn", "")))
         table_els.append(make_shared_xdftable(uid, cid, m, tr_map))
@@ -292,13 +332,16 @@ def main() -> int:
 
     # Emit key-module scalar constants
     for sc in matched_scalars:
+        if sc["name"] in seen_names:
+            continue
         addr = sc["tgt_addr"]
         sz = max(1, sc["bits"] // 8)
-        if not claim(addr, sz):
+        if not aligned_ok(addr, sc["bits"]) or not claim_const(addr, sz):
             continue
         cid = get_cat(bosch_category(sc["name"], sc.get("fn", "")))
         const_els.append(make_scalar_xdfconstant(uid, cid, sc, tr_map))
         uid += 1
+        seen_names.add(sc["name"])
 
     for cname, cid in sorted(cat_map.items(), key=lambda kv: kv[1]):
         ET.SubElement(hdr, "CATEGORY", index=f"0x{cid - 1:X}", name=cname)

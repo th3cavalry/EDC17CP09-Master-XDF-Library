@@ -10,9 +10,9 @@ from match_engine import (
 )
 
 
-def build_window_fn(inline_matches: list[dict], cal_len: int, pad: int = 0x8000):
+def build_window_fn(inline_matches: list[dict], cal_len: int, pad: int = 0x8000, cal_start: int = CAL_START):
     lm_raw = [
-        (m["ref_off"], m["tgt_off"] - CAL_START)
+        (m["ref_off"], m["tgt_off"] - cal_start)
         for m in inline_matches
         if m.get("match_tier") in ("A_EXACT_FULL", "B_EXACT_AXIS")
     ]
@@ -154,7 +154,8 @@ def match_shared_and_scalars(ext_db: dict, inline_a2l_matches: list[dict], tgt_b
             idx = p + 1
         if len(hits) == 1:
             addr = cal_start + hits[0]
-            if addr not in seen_s_addr:
+            align = max(1, sc["bits"] // 8)
+            if (addr % align) == 0 and addr not in seen_s_addr:
                 seen_s_addr.add(addr)
                 m = dict(sc)
                 m["tgt_addr"] = addr

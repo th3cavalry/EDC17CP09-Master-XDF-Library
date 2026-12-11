@@ -70,7 +70,7 @@ def lis_pairs(pairs: list[tuple[int, int]]) -> list[tuple[int, int]]:
     return res
 
 
-def find_all(haystack: bytes, needle: bytes, lo: int, hi: int) -> list[int]:
+def find_all(haystack: bytes, needle: bytes, lo: int, hi: int, align: int = 2) -> list[int]:
     hits = []
     idx = max(0, lo)
     end = min(len(haystack), hi)
@@ -78,9 +78,9 @@ def find_all(haystack: bytes, needle: bytes, lo: int, hi: int) -> list[int]:
         p = haystack.find(needle, idx, end)
         if p == -1:
             break
-        if (p & 1) == 0:  # Bosch 16-bit maps are 2-byte aligned
+        if align <= 1 or (p % align) == 0:
             hits.append(p)
-        idx = p + 2
+        idx = p + 1
     return hits
 
 

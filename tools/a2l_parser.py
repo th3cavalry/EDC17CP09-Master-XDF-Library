@@ -131,9 +131,9 @@ def parse_compu_methods(text: str) -> dict:
 def parse_record_layouts(text: str) -> dict:
     rls = {}
     type_map = {
-        "UBYTE": (8, False), "SBYTE": (8, True),
-        "UWORD": (16, False), "SWORD": (16, True),
-        "ULONG": (32, False), "SLONG": (32, True),
+        "BYTE": (8, False), "UBYTE": (8, False), "SBYTE": (8, True),
+        "WORD": (16, False), "UWORD": (16, False), "SWORD": (16, True),
+        "LONG": (32, False), "ULONG": (32, False), "SLONG": (32, True),
         "FLOAT32_IEEE": (32, True),
     }
     for m in re.finditer(r"/begin RECORD_LAYOUT\s+(\S+)(.*?)/end RECORD_LAYOUT", text, re.S):
@@ -146,6 +146,11 @@ def parse_record_layouts(text: str) -> dict:
                 dt = fm.group(2)
                 bits, signed = type_map.get(dt, (16, True))
                 fields[key] = {"pos": pos, "dtype": dt, "bits": bits, "signed": signed}
+        for ri, rm in enumerate(re.finditer(r"\bRESERVED\s+(\d+)\s+(\w+)", body)):
+            rpos = int(rm.group(1))
+            rdt = rm.group(2)
+            rbits, rsigned = type_map.get(rdt, (8, False))
+            fields[f"RESERVED_{ri}"] = {"pos": rpos, "dtype": rdt, "bits": rbits, "signed": rsigned}
         rls[name] = fields
     return rls
 
@@ -241,7 +246,7 @@ def parse_a2l_database(
         # Inline 2D MAP
         if typ == "MAP" and all(k in rl for k in ("NO_AXIS_PTS_X", "NO_AXIS_PTS_Y", "AXIS_PTS_X", "AXIS_PTS_Y")):
             seq = sorted(
-                [(rl[k]["pos"], k, rl[k]) for k in ("NO_AXIS_PTS_X", "NO_AXIS_PTS_Y", "AXIS_PTS_X", "AXIS_PTS_Y", "FNC_VALUES")],
+                [(rl[k]["pos"], k, rl[k]) for k in rl if k in ("NO_AXIS_PTS_X", "NO_AXIS_PTS_Y", "AXIS_PTS_X", "AXIS_PTS_Y", "FNC_VALUES") or k.startswith("RESERVED_")],
                 key=lambda x: x[0],
             )
             cur = off
@@ -253,7 +258,9 @@ def parse_a2l_database(
             for _, k, info in seq:
                 sz = info["bits"] // 8
                 fmt = {1: "B", 2: "H", 4: "I"}[sz]
-                if k == "NO_AXIS_PTS_X":
+                if k.startswith("RESERVED_"):
+                    cur += sz
+                elif k == "NO_AXIS_PTS_X":
                     nx = struct.unpack_from("<" + fmt, ref_bin, cur)[0]
                     cur += sz
                 elif k == "NO_AXIS_PTS_Y":
@@ -295,7 +302,7 @@ def parse_a2l_database(
         # Inline 1D CURVE
         elif typ == "CURVE" and all(k in rl for k in ("NO_AXIS_PTS_X", "AXIS_PTS_X")):
             seq = sorted(
-                [(rl[k]["pos"], k, rl[k]) for k in ("NO_AXIS_PTS_X", "AXIS_PTS_X", "FNC_VALUES")],
+                [(rl[k]["pos"], k, rl[k]) for k in rl if k in ("NO_AXIS_PTS_X", "AXIS_PTS_X", "FNC_VALUES") or k.startswith("RESERVED_")],
                 key=lambda x: x[0],
             )
             cur = off
@@ -306,7 +313,9 @@ def parse_a2l_database(
             for _, k, info in seq:
                 sz = info["bits"] // 8
                 fmt = {1: "B", 2: "H", 4: "I"}[sz]
-                if k == "NO_AXIS_PTS_X":
+                if k.startswith("RESERVED_"):
+                    cur += sz
+                elif k == "NO_AXIS_PTS_X":
                     nx = struct.unpack_from("<" + fmt, ref_bin, cur)[0]
                     cur += sz
                 elif k == "AXIS_PTS_X":

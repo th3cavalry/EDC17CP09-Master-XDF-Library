@@ -2,20 +2,48 @@
 """Standalone validator for TunerPro XDF definitions against a 2 MB Bosch EDC17CP09 internal flash binary."""
 from __future__ import annotations
 import argparse
+import ast
+import operator
 import re
 import struct
-import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+
+_BIN_OPS = {
+    ast.Add: operator.add,
+    ast.Sub: operator.sub,
+    ast.Mult: operator.mul,
+    ast.Div: operator.truediv,
+}
+_UNARY_OPS = {
+    ast.UAdd: operator.pos,
+    ast.USub: operator.neg,
+}
+
+
+def safe_eval_eq(eq: str, x: float) -> float:
+    """Safely evaluate a TunerPro arithmetic MATH equation without using eval()."""
+    tree = ast.parse(eq.strip(), mode="eval")
+
+    def _walk(node: ast.AST) -> float:
+        if isinstance(node, ast.Expression):
+            return _walk(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)) and not isinstance(node.value, bool):
+            return float(node.value)
+        if isinstance(node, ast.Name) and node.id in ("X", "x"):
+            return float(x)
+        if isinstance(node, ast.UnaryOp) and type(node.op) in _UNARY_OPS:
+            return _UNARY_OPS[type(node.op)](_walk(node.operand))
+        if isinstance(node, ast.BinOp) and type(node.op) in _BIN_OPS:
+            return _BIN_OPS[type(node.op)](_walk(node.left), _walk(node.right))
+        raise ValueError(f"Disallowed expression node in MATH equation: {type(node).__name__}")
+
+    return _walk(tree)
 
 
 def _read_vals(data: bytes, addr: int, n: int, bits: int, signed: bool) -> list[int]:
     fmt = {8: ("b" if signed else "B"), 16: ("h" if signed else "H"), 32: ("i" if signed else "I")}[bits]
     return list(struct.unpack_from("<" + fmt * n, data, addr))
-
-
-def _eval_eq(eq: str, x: float) -> float:
-    return float(eval(eq, {"__builtins__": {}}, {"X": float(x)}))
 
 
 def validate_xdf(
@@ -38,20 +66,28 @@ def validate_xdf(
     if hdr is None:
         raise ValueError("Missing XDFHEADER element in XDF.")
 
-    valid_cats = {str(int(c.get("index"), 16) + 1) for c in hdr.findall("CATEGORY")}
+    valid_cats = {str(int(c.get("index"), 16) + 1): c.get("name") for c in hdr.findall("CATEGORY")}
+    used_cats: set[str] = set()
     seen_uids: set[str] = set()
-    occ = bytearray(len(data))
+    seen_bosch: set[str] = set()
+    z_occ = bytearray(len(data))
+    axis_spans: list[tuple[int, int, str, str]] = []
 
     report = {
         "tables": 0,
         "constants": 0,
         "oob": [],
         "overlaps": [],
+        "axis_z_overlaps": [],
+        "misaligned": [],
+        "dup_symbols": [],
         "hdr_mismatches": [],
         "non_monotonic": [],
+        "const_axes": [],
         "sci_equations": [],
         "bad_equations": [],
         "bad_categories": 0,
+        "unused_categories": 0,
         "dup_uids": 0,
     }
 
@@ -63,9 +99,19 @@ def validate_xdf(
         seen_uids.add(uid)
 
         ttl = (t.findtext("title") or "").strip()
+        desc = (t.findtext("description") or "").strip()
+        bm = re.search(r"Bosch A2L(?: scalar)?:\s*([^,)]+)", desc)
+        if bm:
+            sym = bm.group(1).strip()
+            if sym in seen_bosch:
+                report["dup_symbols"].append((sym, ttl))
+            seen_bosch.add(sym)
+
         cm = t.find("CATEGORYMEM")
         if cm is None or cm.get("category") not in valid_cats:
             report["bad_categories"] += 1
+        else:
+            used_cats.add(cm.get("category"))
 
         ax_map = {}
         for ax in t.findall("XDFAXIS"):
@@ -76,7 +122,7 @@ def validate_xdf(
             if re.search(r"\d[eE][+-]?\d", eq):
                 report["sci_equations"].append((ttl, aid, eq))
             try:
-                _eval_eq(eq, 100.0)
+                safe_eval_eq(eq, 100.0)
             except Exception as exc:
                 report["bad_equations"].append((ttl, aid, eq, str(exc)))
 
@@ -87,7 +133,10 @@ def validate_xdf(
                 bits = int(ed.get("mmedelementsizebits") or 16)
                 flags = int(ed.get("mmedtypeflags") or "0x02", 16)
                 signed = bool(flags & 1)
-                n_bytes = cols * rows * max(1, bits // 8)
+                elem_sz = max(1, bits // 8)
+                n_bytes = cols * rows * elem_sz
+                if elem_sz >= 2 and (addr % elem_sz) != 0:
+                    report["misaligned"].append((ttl, aid, hex(addr), bits))
                 ax_map[aid] = {
                     "addr": addr, "cols": cols, "rows": rows,
                     "bits": bits, "signed": signed, "n_bytes": n_bytes,
@@ -95,19 +144,25 @@ def validate_xdf(
                 if not (cal_start <= addr and addr + n_bytes <= cal_end):
                     report["oob"].append((ttl, aid, hex(addr)))
                 elif aid in ("x", "y"):
+                    axis_spans.append((addr, n_bytes, ttl, aid))
                     cnt = cols if cols > 1 else rows
                     if cnt > 1:
                         vals = _read_vals(data, addr, cnt, bits, signed)
-                        if not (all(vals[i] <= vals[i + 1] for i in range(len(vals) - 1)) or all(vals[i] >= vals[i + 1] for i in range(len(vals) - 1))):
+                        if len(set(vals)) == 1:
+                            report["const_axes"].append((ttl, aid, vals[:4]))
+                        elif not (
+                            all(vals[i] <= vals[i + 1] for i in range(len(vals) - 1))
+                            or all(vals[i] >= vals[i + 1] for i in range(len(vals) - 1))
+                        ):
                             report["non_monotonic"].append((ttl, aid, vals[:8]))
 
         z = ax_map.get("z")
         if z:
             za, zn = z["addr"], z["n_bytes"]
-            if 0 <= za and za + zn <= len(occ):
-                if any(occ[za:za + zn]):
+            if 0 <= za and za + zn <= len(z_occ):
+                if any(z_occ[za:za + zn]):
                     report["overlaps"].append((ttl, hex(za), zn))
-                occ[za:za + zn] = b"\x01" * zn
+                z_occ[za:za + zn] = b"\x01" * zn
 
             # Check Bosch inline dimension headers when axes sit immediately ahead of Z
             x = ax_map.get("x")
@@ -122,9 +177,15 @@ def validate_xdf(
             elif x and not y and z["rows"] == 1 and x["addr"] + x["n_bytes"] == za:
                 xa = x["addr"]
                 h16 = struct.unpack_from("<H", data, xa - 2)[0] if xa >= 2 else None
-                h8 = struct.unpack_from("<B", data, xa - 1)[0] if xa >= 1 else None
-                if h16 != z["cols"] and h8 != z["cols"]:
-                    report["hdr_mismatches"].append((ttl, hex(xa), z["cols"], h16, h8))
+                h8_res = struct.unpack_from("<BB", data, xa - 2) if xa >= 2 else None
+                h8_raw = struct.unpack_from("<B", data, xa - 1)[0] if xa >= 1 else None
+                ok_hdr = (
+                    h16 == z["cols"]
+                    or (h8_res is not None and h8_res == (z["cols"], 0))
+                    or (x["bits"] == 8 and h8_raw == z["cols"])
+                )
+                if not ok_hdr:
+                    report["hdr_mismatches"].append((ttl, hex(xa), z["cols"], h16, h8_res))
 
     for c in root.findall(".//XDFCONSTANT"):
         report["constants"] += 1
@@ -134,15 +195,25 @@ def validate_xdf(
         seen_uids.add(uid)
 
         ttl = (c.findtext("title") or "").strip()
+        desc = (c.findtext("description") or "").strip()
+        bm = re.search(r"Bosch A2L(?: scalar)?:\s*([^,)]+)", desc)
+        if bm:
+            sym = bm.group(1).strip()
+            if sym in seen_bosch:
+                report["dup_symbols"].append((sym, ttl))
+            seen_bosch.add(sym)
+
         cm = c.find("CATEGORYMEM")
         if cm is None or cm.get("category") not in valid_cats:
             report["bad_categories"] += 1
+        else:
+            used_cats.add(cm.get("category"))
         m_el = c.find("MATH")
         eq = (m_el.get("equation") if m_el is not None else "X") or "X"
         if re.search(r"\d[eE][+-]?\d", eq):
             report["sci_equations"].append((ttl, "const", eq))
         try:
-            _eval_eq(eq, 100.0)
+            safe_eval_eq(eq, 100.0)
         except Exception as exc:
             report["bad_equations"].append((ttl, "const", eq, str(exc)))
 
@@ -151,21 +222,35 @@ def validate_xdf(
             addr = int(ed.get("mmedaddress"), 16)
             bits = int(ed.get("mmedelementsizebits") or 16)
             n_bytes = max(1, bits // 8)
+            if n_bytes >= 2 and (addr % n_bytes) != 0:
+                report["misaligned"].append((ttl, "const", hex(addr), bits))
             if not (cal_start <= addr and addr + n_bytes <= cal_end):
                 report["oob"].append((ttl, "const", hex(addr)))
             else:
-                if any(occ[addr:addr + n_bytes]):
+                if any(z_occ[addr:addr + n_bytes]):
                     report["overlaps"].append((ttl, hex(addr), n_bytes))
-                occ[addr:addr + n_bytes] = b"\x01" * n_bytes
+                z_occ[addr:addr + n_bytes] = b"\x01" * n_bytes
+
+    # Check that NO axis span overlaps ANY table Z-data or constant!
+    for a, n_bytes, ttl, aid in axis_spans:
+        if any(z_occ[a:a + n_bytes]):
+            report["axis_z_overlaps"].append((ttl, aid, hex(a), n_bytes))
+
+    report["unused_categories"] = len(set(valid_cats.keys()) - used_cats)
 
     fail_count = (
         len(report["oob"])
         + len(report["overlaps"])
+        + len(report["axis_z_overlaps"])
+        + len(report["misaligned"])
+        + len(report["dup_symbols"])
         + len(report["hdr_mismatches"])
         + len(report["non_monotonic"])
+        + len(report["const_axes"])
         + len(report["sci_equations"])
         + len(report["bad_equations"])
         + report["bad_categories"]
+        + report["unused_categories"]
         + report["dup_uids"]
     )
     report["fail_count"] = fail_count
@@ -181,16 +266,18 @@ def main() -> int:
     args = ap.parse_args()
 
     r = validate_xdf(args.xdf, args.binary, cal_start=args.cal_start, cal_end=args.cal_end)
+    status = "PASS (0 errors)" if r["fail_count"] == 0 else f"FAIL ({r['fail_count']} issues)"
     print(
         f"Validated {args.xdf.name} against {args.binary.name}:\n"
         f"  Tables: {r['tables']}, Constants: {r['constants']}\n"
-        f"  OOB={len(r['oob'])} Overlaps={len(r['overlaps'])} HdrMismatch={len(r['hdr_mismatches'])} "
-        f"NonMono={len(r['non_monotonic'])} SciEq={len(r['sci_equations'])} BadEq={len(r['bad_equations'])} "
-        f"BadCat={r['bad_categories']} DupUID={r['dup_uids']}\n"
-        + "  RESULT: " + ("PASS (0 errors)" if r["fail_count"] == 0 else f"FAIL ({r['fail_count']} issues)")
+        f"  OOB={len(r['oob'])} Overlaps={len(r['overlaps'])} AxisZOvlp={len(r['axis_z_overlaps'])} "
+        f"Misaligned={len(r['misaligned'])} DupSym={len(r['dup_symbols'])} HdrMismatch={len(r['hdr_mismatches'])} "
+        f"NonMono={len(r['non_monotonic'])} ConstAxis={len(r['const_axes'])} SciEq={len(r['sci_equations'])} "
+        f"BadEq={len(r['bad_equations'])} BadCat={r['bad_categories']} UnusedCat={r['unused_categories']} DupUID={r['dup_uids']}\n"
+        f"  RESULT: {status}"
     )
     if r["fail_count"] > 0:
-        for key in ("oob", "overlaps", "hdr_mismatches", "non_monotonic", "sci_equations", "bad_equations"):
+        for key in ("oob", "overlaps", "axis_z_overlaps", "misaligned", "dup_symbols", "hdr_mismatches", "non_monotonic", "const_axes", "sci_equations", "bad_equations"):
             if r[key]:
                 print(f"  Sample {key}: {r[key][:5]}")
         return 1

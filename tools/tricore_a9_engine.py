@@ -35,7 +35,7 @@ def find_a9_table(buf: bytes, cal_lo: int, cal_hi: int) -> tuple[int, list[int]]
                     bad = 0
                 else:
                     bad += 1
-                    if bad > 4:
+                    if bad > 0:
                         break
                 j += 4
             end = j - bad * 4
@@ -160,6 +160,8 @@ def align_and_match_modules(
     already_inline: list[dict],
     extra_seeds: list[tuple[int, int]] | None = None,
     matched_axes: dict | None = None,
+    ref_cal_end: int = 0x7FE78,
+    tgt_cal_end: int = CAL_END,
 ):
     """Align P574 A9 modules to target SW A9 modules, then recover additional maps/curves/scalars inside matched modules!"""
     def mod_of(off, ptrs):
@@ -210,8 +212,8 @@ def align_and_match_modules(
             for d in range(1, p_gap + 1):
                 pm = pm_l + d
                 tm = tm_l + d
-                psz = mod_size(p574_ptrs, pm, 0x7FE78)
-                tsz = mod_size(tgt_ptrs, tm, CAL_END)
+                psz = mod_size(p574_ptrs, pm, ref_cal_end)
+                tsz = mod_size(tgt_ptrs, tm, tgt_cal_end)
                 pr = set(p574_refs.get(pm, {}).keys())
                 tr = set(tgt_refs.get(tm, {}).keys())
                 overlap = len(pr & tr)
@@ -222,7 +224,7 @@ def align_and_match_modules(
             used_tm = set()
             last_tm = tm_l
             for pm in range(pm_l + 1, pm_r):
-                psz = mod_size(p574_ptrs, pm, 0x7FE78)
+                psz = mod_size(p574_ptrs, pm, ref_cal_end)
                 pr = set(p574_refs.get(pm, {}).keys())
                 if len(pr) < 2:
                     continue
@@ -230,7 +232,7 @@ def align_and_match_modules(
                 for tm in range(last_tm + 1, tm_r):
                     if tm in used_tm:
                         continue
-                    tsz = mod_size(tgt_ptrs, tm, CAL_END)
+                    tsz = mod_size(tgt_ptrs, tm, tgt_cal_end)
                     tr = set(tgt_refs.get(tm, {}).keys())
                     ov = len(pr & tr)
                     jacc = ov / max(1, len(pr | tr))
@@ -255,7 +257,7 @@ def align_and_match_modules(
         p_inls2 = p574_mods[pm2]["inline"]
         if len(p_inls2) == 1 and (p_inls2[0]["p574_off"] - p574_ptrs[pm2]) == 2:
             tb2 = tgt_ptrs[tm2]
-            te2 = tb2 + mod_size(tgt_ptrs, tm2, CAL_END)
+            te2 = tb2 + mod_size(tgt_ptrs, tm2, tgt_cal_end)
             prb2 = probe_inline_at(tgt_bin, tb2 + 2, te2)
             if prb2 is not None and prb2[0] == p_inls2[0]["type"] and _axes_monotonic_ok(tgt_bin, tb2 + 2, prb2[1], prb2[2], prb2[3], prb2[4], p_inls2[0]):
                 aligned[pm2] = tm2
@@ -268,9 +270,9 @@ def align_and_match_modules(
 
     for pm, tm in sorted(aligned.items()):
         p_base = p574_ptrs[pm]
-        p_end = p574_ptrs[pm + 1] if pm + 1 < len(p574_ptrs) else 0x7FE78
+        p_end = p574_ptrs[pm + 1] if pm + 1 < len(p574_ptrs) else ref_cal_end
         t_base = tgt_ptrs[tm]
-        t_end = tgt_ptrs[tm + 1] if tm + 1 < len(tgt_ptrs) else CAL_END
+        t_end = tgt_ptrs[tm + 1] if tm + 1 < len(tgt_ptrs) else tgt_cal_end
         psz = p_end - p_base
         tsz = t_end - t_base
         p_mod_refs = p574_refs.get(pm, {})
@@ -357,6 +359,8 @@ def align_and_match_modules(
             # Require either exact identical module size + confirmed ld.* OR both P574 and target execute exact matching ld.* at rel!
             if (psz == tsz and (t_mns & want_mns)) or ((p_mns & want_mns) and (t_mns & want_mns)):
                 m = dict(sc)
+                if ((t_base + rel) % max(1, sc["bits"] // 8)) != 0:
+                    continue
                 m["tgt_addr"] = t_base + rel
                 m["match_tier"] = "A9_CODE_REF"
                 new_scalars.append(m)
@@ -366,9 +370,9 @@ def align_and_match_modules(
     if matched_axes:
         for pm, tm in sorted(aligned.items()):
             p_base = p574_ptrs[pm]
-            p_end = p574_ptrs[pm + 1] if pm + 1 < len(p574_ptrs) else 0x7FE78
+            p_end = p574_ptrs[pm + 1] if pm + 1 < len(p574_ptrs) else ref_cal_end
             t_base = tgt_ptrs[tm]
-            t_end = tgt_ptrs[tm + 1] if tm + 1 < len(tgt_ptrs) else CAL_END
+            t_end = tgt_ptrs[tm + 1] if tm + 1 < len(tgt_ptrs) else tgt_cal_end
             psz = p_end - p_base; tsz = t_end - t_base
             t_mod_refs = tgt_refs.get(tm, {})
             p_mod_refs = p574_refs.get(pm, {})
