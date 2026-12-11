@@ -2,7 +2,7 @@
 
 **Definition File:** [`BMW_EDC17CP09_SW1037397456_E90_N57_v2.1.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_v2.1.xdf)
 
-**Editions (v2.5):** [`BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf) - **start here**, 488 tables + 3750 constants that pass checks against the stock calibration | [`BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf) - full / research edition, everything we located (1175 tables + 4468 constants), friendly folders | the original unsorted file is kept alongside for reference.
+**Editions (v2.5):** [`BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf) - **start here**, 492 tables + 3750 constants that pass checks against the stock calibration | [`BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf) - full / research edition, everything we located (1176 tables + 4468 constants), friendly folders | the original unsorted file is kept alongside for reference.
 
 > **Disclaimer:** This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.
 
@@ -12,8 +12,8 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 
 | Edition | File | Tables | Constants | Total | Folders |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| CORE v2.5 (start here) | [`BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf) | 488 | 3,750 | 4,238 | 30 |
-| Full v2.5 (regrouped, all located entries) | [`BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf) | 1,175 | 4,468 | 5,643 | 30 |
+| CORE v2.5 (start here) | [`BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_CORE_v2.5.xdf) | 492 | 3,750 | 4,242 | 30 |
+| Full v2.5 (regrouped, all located entries) | [`BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_v2.5.xdf) | 1,176 | 4,468 | 5,644 | 30 |
 | Original release (unsorted folders) | [`BMW_EDC17CP09_SW1037397456_E90_N57_v2.1.xdf`](./BMW_EDC17CP09_SW1037397456_E90_N57_v2.1.xdf) | 1,165 | 4,468 | 5,633 | 196 |
 
 ## Compatibility
@@ -37,18 +37,19 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 
 ## Definition Summary (`v2.5`, full edition)
 
-- **Tables (Maps, Curves, Arrays, Shared Axes, Legacy):** 1175
+- **Tables (Maps, Curves, Arrays, Shared Axes, Legacy):** 1176
 - **Scalar Constants:** 4468
-- **Total Definitions:** 5643
+- **Total Definitions:** 5644
 - **Bosch A2L Placement Breakdown:** `4834` verified, `430` bracketed, `219` gap-aligned, `141` sibling-matched (TriCore A9 modules: `788`, traced code loads: `9387`)
 - **Non-overlapping Non-A2L Legacy / DFES Tables Preserved:** 8 tables, 0 constants
-- **CORE edition (`_CORE_v2.5.xdf`):** 488 tables + 3750 constants pass the stock-bin checks; the other 687 tables + 718 constants are research-only (reasons in [`evidence/evidence_SW1037397456_E90_N57.csv`](../evidence/evidence_SW1037397456_E90_N57.csv))
+- **CORE edition (`_CORE_v2.5.xdf`):** 492 tables + 3750 constants pass the stock-bin checks; the other 684 tables + 718 constants are research-only (reasons in [`evidence/evidence_SW1037397456_E90_N57.csv`](../evidence/evidence_SW1037397456_E90_N57.csv))
 - **Validator Status (`tools/validate_xdf.py`):** the `v2.1` file passes with 0 errors; the v2.5 files keep the same addresses and data definitions (only names, descriptions and folders differ) and were re-checked for schema, unique IDs and category references. The tier breakdown above is from the `v2.1` locator run.
 
 ## Changelog
 
 - **v2.5 (2026-12-11):** Friendlier layout and evidence-based editions. New **full** file (`*_v2.5.xdf`): same definitions as v2.1, regrouped into 30 function-based folders with readable titles; the Bosch symbol, function and confidence tier moved into the description; entries larger than the Bosch A2L allows carry a `Size check: SUSPECT` note. New **CORE** file (`*_CORE_v2.5.xdf`): only entries that pass checks against this SW's stock calibration (verified placement, values inside the A2L limits, not blank/flat, axes in order) - **474 tables + 3750 constants** of 1165 + 4468; every decision and its reason is listed in [`evidence/evidence_SW1037397456_E90_N57.csv`](../evidence/evidence_SW1037397456_E90_N57.csv). Data addresses and scaling are unchanged except where noted.
 - **v2.5 addendum (2026-12-11):** 10 map(s) added whose address and size were confirmed in the stock bin (axes ascending) and by an independent map finder or by a confirmed sibling SW (`Confidence: confirmed-external` / `confirmed-sibling`; scaling copied from a same-kind map, unverified). Added maps are in both the full and the CORE file.
+- **v2.5 addendum 2 (2026-12-11):** second independent map list cross-checked (address, size and kind only; 78 of its 79 entries read with ascending axes in the stock bins of the four E90 N57 builds). 1 more map(s) added to this SW (Main Injection Timing, Boost Actuator Pilot Duty, Lambda Smoke Limit, Torque Limit by Exhaust Temperature), 0 overlapping research entries removed; listed maps already present were kept and, where independently confirmed, promoted to CORE. Scaling on added maps is copied from a same-kind map and unverified.
 - **v2.1 (2026-12-10):** Added 141 sibling-matched Bosch A2L definitions (stage 2 of `edc17_locator`: unique byte-context match from sibling SW placements, verified for structure, alignment and firmware load width). TriCore RE audit: removed 16 constant(s) contradicted by TriCore firmware load widths; confirmed copy order on 6 identical-copy tables via TriCore code analysis; recovered 1 missing Bosch A2L table(s) via TriCore code matching.
 - **v2.0 (2026-12-10):** Rebuilt with the patched `edc17_locator` engine (verified 0-mismatch TC1.3 TriCore decoder + A9 struct-chain DP alignment + gap alignment), expanding coverage ~4x-5x per SW with confidence tiers (`verified`, `bracketed`, `gap-aligned`). Resolved legacy symbol conflicts and mislabels (including `Rail_MeUnCtlPKp*` and `Tra_trqMaxGear*`), enforced full record+axis non-overlap and duplicate-symbol guards, and cleanly separated non-overlapping non-A2L/DFES tables. Validated with hardened `tools/validate_xdf.py` (`0` errors).
 - **v1.6 (2026-12-10):** Final `v1.x` audit cleanup — removed emissions/DTC-disable text, fixed DFES descriptions, standardized signedness/scaling on mismatched maps, and validated with AST-safe validator.
@@ -59,7 +60,7 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 - **v1.1 (2026-12-10):** Added English translations to Bosch A2L tables and deep binary validation.
 - **v1.0 (2026-12-10):** Initial release.
 
-## Complete Table List (1175 Tables)
+## Complete Table List (1176 Tables)
 
 | Table Name | Category | Location (Z / Axes) | Size | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1229,6 +1230,7 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 | Smoke Limit: Ratio Lam Smk2 Map (16x16) [0x1FBB76] | Smoke limitation | `0x1FBB76` X:`0x1FBB56` Y:`0x1FBB36` | 16x16 | Symbol: SmkLim_rLamSmk2_MAP / Function: smklim_injmasslim / Confidence: verified / name auto-expanded from symbol -- Verify before editing. |
 | Smoke Limit: Ratio Lam Smk EOM1 Map (16x15) [0x1FBDB8] | Smoke limitation | `0x1FBDB8` X:`0x1FBD98` Y:`0x1FBD7A` | 16x15 | Symbol: SmkLim_rLamSmkEOM1_MAP / Function: smklim_injmasslim / Confidence: verified / name auto-expanded from symbol -- Verify before editing. |
 | Lambda Smoke Limit Map 8 (16x14) [0x1FBFFA] | Smoke limitation | `0x1FBFFA` X:`0x1FBFDA` Y:`0x1FBFBE` | 16x14 | Confidence: confirmed-sibling / Placement and size confirmed: same axis bytes as the confirmed map at 0x1F2178 in SW1037504249_E90_N57. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037504249_E90_N57 - unverified, check units and factors against your stock read. Verify before editing. |
+| Lambda Smoke Limit Map (16x16) [0x1FC486] | Smoke limitation | `0x1FC486` X:`0x1FC466` Y:`0x1FC446` | 16x16 | Confidence: confirmed-sibling / Placement and size confirmed: same axis bytes as the confirmed map at 0x1F2604 in SW1037504249_E90_N57. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037504249_E90_N57 - unverified, check units and factors against your stock read. Verify before editing. |
 | Minimum Smoke Lambda Limit Map (10x10) [0x1FC6B2] | Smoke limitation | `0x1FC6B2` X:`0x1FC69E` Y:`0x1FC68A` | 10x10 | Symbol: SmkLim_rLamSmkMin_MAP / Function: smklim_injmasslim / Confidence: verified -- Minimum allowable lambda limit map for diesel smoke limitation by engine speed and cylinder air mass. Verify before editing. |
 | Lambda Smoke Limit Map 9 (16x15) [0x1FC7BC] | Smoke limitation | `0x1FC7BC` X:`0x1FC79C` Y:`0x1FC77E` | 16x15 | Confidence: confirmed-sibling / Placement and size confirmed: same axis bytes as the confirmed map at 0x1F293A in SW1037504249_E90_N57. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037504249_E90_N57 - unverified, check units and factors against your stock read. Verify before editing. |
 | Smoke Limit: Ratio Lam Smk Upper Gbx EOM1 Map (16x15) [0x1FCA00] | Smoke limitation | `0x1FCA00` X:`0x1FC9E0` Y:`0x1FC9C2` | 16x15 | Symbol: SmkLim_rLamSmkUpperGbxEOM1_MAP / Function: smklim_injmasslim / Confidence: verified / order within identical copies unconfirmed / name auto-expanded from symbol -- Verify before editing. |

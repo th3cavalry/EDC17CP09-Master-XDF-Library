@@ -1,9 +1,9 @@
-<!-- Written 12/11/2026 16:35:04 -->
+<!-- Written 12/11/2026 17:02:39 -->
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
     <deftitle>BMW EDC17CP09 O_78T8-00000BA7-026 (F07 N57OL EU3) CORE v2.5</deftitle>
-    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for BMW F-series Bosch EDC17CP09 (DDE73a) V8T8 (O_78T8-00000BA7-026, SWFL_0000063D 001_020_008, EPK 33/1/EDC17_CP09/11/P_574//V8T8///). This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 3889 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
+    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for BMW F-series Bosch EDC17CP09 (DDE73a) V8T8 (O_78T8-00000BA7-026, SWFL_0000063D 001_020_008, EPK 33/1/EDC17_CP09/11/P_574//V8T8///). This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 3894 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
     <author>th3cavalry</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -2762,6 +2762,46 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1A6A" mmedelementsizebits="16" mmedrowcount="10" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.000122070312">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x15D5" flags="0x0">
+    <title>Engine Protection - Altitude Operating Mode Factor (9x9) [0x1C18A8]</title>
+    <description>Symbol: EngPrt_facAPSPrvEOM_MAP | Function: EngPrt_PrtLimOvht | Confidence: verified -- Engine protection derating factor map over ambient pressure and engine speed for operating mode management. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1896" mmedelementsizebits="16" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>9</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1884" mmedelementsizebits="16" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>hPa</units>
+      <indexcount>9</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C18A8" mmedelementsizebits="16" mmedrowcount="9" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
       <decimalpl>4</decimalpl>
       <outputtype>1</outputtype>
@@ -70064,6 +70104,166 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F4442" mmedelementsizebits="16" mmedrowcount="15" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.001">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2460" flags="0x0">
+    <title>Main Injection Timing Map (16x16) [0x1C8D98]</title>
+    <description>Confidence: confirmed-sibling | Placement and size confirmed: same axis bytes as the confirmed map at 0x1C6E46 in SW1037504249_E90_N57. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037504249_E90_N57 - unverified, check units and factors against your stock read. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C8D78" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>mg/hub</units>
+      <indexcount>8</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C8D58" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>13</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C8D98" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>deg CrS</units>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.02197265625">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2461" flags="0x0">
+    <title>Lambda Smoke Limit Map (16x16) [0x1F2CA8]</title>
+    <description>Confidence: confirmed-sibling | Placement and size confirmed: same axis bytes as the confirmed map at 0x1F11A0 in SW1037504249_E90_N57. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037504249_E90_N57 - unverified, check units and factors against your stock read. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2C88" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>mg/Hub</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2C68" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>13</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F2CA8" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.001">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2462" flags="0x0">
+    <title>Lambda Smoke Limit Map (16x16) [0x1F3374]</title>
+    <description>Confidence: confirmed-sibling | Placement and size confirmed: same axis bytes as the confirmed map at 0x1F186C in SW1037504249_E90_N57. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037504249_E90_N57 - unverified, check units and factors against your stock read. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F3354" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>mg/Hub</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F3334" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>13</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F3374" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>3</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.001">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2463" flags="0x0">
+    <title>Lambda Smoke Limit Map (16x16) [0x1F410C]</title>
+    <description>Confidence: confirmed-sibling | Placement and size confirmed: same axis bytes as the confirmed map at 0x1F2604 in SW1037504249_E90_N57. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037504249_E90_N57 - unverified, check units and factors against your stock read. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="8" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F40EC" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>mg/Hub</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F40CC" mmedelementsizebits="16" mmedcolcount="16" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>13</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F410C" mmedelementsizebits="16" mmedrowcount="16" mmedcolcount="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>-</units>
       <decimalpl>3</decimalpl>
       <outputtype>1</outputtype>

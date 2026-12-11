@@ -925,7 +925,7 @@ table,FanCtl_nSetGbxOil_MAP,Fan Target Speed Gearbox Oil Map (8x4) [0x1C2EC8],ve
 table,FanCtl_nSetPntTrailer_MAP,Fan Target Speed Trailer Towing Map (10x4) [0x1C2F6C],verified,CORE,
 table,ACCtl_trqFastLim_MAP,ACCtl: Torque Fast Limit Map (8x8) [0x19DC8C],verified,CORE,
 table,ACCtl_trqTEngLimTrailer_MAP,ACCtl: Torque T Engine Limit Trailer Map (3x5) [0x19DD34],verified,research,values 0..45 outside A2L 0..40
-table,StSys_nStrtCutOutMSA_MAP,Auto Start-Stop Cut-Out Speed Map (8x8) [0x1F51F8],verified,research,fails on 7 builds
+table,StSys_nStrtCutOutMSA_MAP,Auto Start-Stop Cut-Out Speed Map (8x8) [0x1F51F8],verified,research,fails on 5 builds
 table,StSys_nStrtTipMaxMSA_MAP,Auto Start-Stop Tip-Start Max Speed (8x8) [0x1F5500],verified,research,fails on 7 builds
 table,StSys_trqStrtBas_MAP,Base Starting Torque Map (10x8) [0x1F5418],verified,CORE,
 table,GlwCtl_facGlwEngRunBase_CUR,Engine Running Glow Base Factor Curve (8x1) [0x1C36C6],verified,CORE,

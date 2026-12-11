@@ -1,9 +1,9 @@
-<!-- Written 12/11/2026 16:34:59 -->
+<!-- Written 12/11/2026 17:02:36 -->
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
     <deftitle>BMW EDC17CP09 SW 1037550612 (E70-E90 M57TU2) CORE v2.5</deftitle>
-    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550612 (33/1/EDC17_CP09/11/P_613//V7TN///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 4205 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
+    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550612 (33/1/EDC17_CP09/11/P_613//V7TN///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 4215 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
     <author>th3cavalry</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -3047,6 +3047,46 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x14FF" flags="0x0">
+    <title>Engine Protection - Altitude Operating Mode Factor (9x9) [0x1B3F80]</title>
+    <description>Symbol: EngPrt_facAPSPrvEOM_MAP | Function: EngPrt_PrtLimOvht | Confidence: verified -- Engine protection derating factor map over ambient pressure and engine speed for operating mode management. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="2" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3F6E" mmedelementsizebits="16" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>9</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3F5C" mmedelementsizebits="16" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>hPa</units>
+      <indexcount>9</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3F80" mmedelementsizebits="16" mmedrowcount="9" mmedcolcount="9" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>-</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.000122070312">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x14FD" flags="0x0">
     <title>Engine Protection - Fault Speed Limit Torque (10x1) [0x1B3B26]</title>
     <description>Symbol: EngPrt_trqNLimSpr_CUR | Function: EngPrt_PrtLimMech | Confidence: verified -- Limiting torque curve over engine speed for speed limitation during system faults. Bosch A2L text: "Kennlinie f&#252;r Motordrehzahlbegrenzung bei Systemfehler (als Begrenzungsmoment)" Verify before editing.</description>
@@ -3431,13 +3471,13 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x14FE" flags="0x0">
-    <title>Engine Protection: Torque N Limit Curve (21x1) [0x1B3B66]</title>
-    <description>Symbol: EngPrt_trqNLim_CUR | Function: EngPrt_PrtLimMech | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Kennlinie f&#252;r Drehzahlbegrenzung im Normalbetrieb (inneres Motormoment)" Verify before editing.</description>
+    <title>Engine Protection: Torque N Limit Curve (20x1) [0x1B3B66]</title>
+    <description>Symbol: EngPrt_trqNLim_CUR | Function: EngPrt_PrtLimMech | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Kennlinie f&#252;r Drehzahlbegrenzung im Normalbetrieb (inneres Motormoment)" Size corrected 21 -&gt; 20 points: the 21st value in the stock bin is 65036 (outside the A2L range) and an independent XDF lists 20 points. Verify before editing.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B3C" mmedelementsizebits="16" mmedcolcount="21" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B3E" mmedelementsizebits="16" mmedcolcount="20" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>rpm</units>
-      <indexcount>21</indexcount>
+      <indexcount>20</indexcount>
       <decimalpl>1</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -3460,7 +3500,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B66" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="21" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B66" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>Nm</units>
       <decimalpl>1</decimalpl>
       <outputtype>1</outputtype>
@@ -26414,6 +26454,46 @@
       <decimalpl>2</decimalpl>
       <outputtype>1</outputtype>
       <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x1F9A" flags="0x0">
+    <title>Fuel Temp Minimum Rail Pressure Correction Map (2x2) [0x1E7FD0]</title>
+    <description>Symbol: Rail_pSetPointLimNFlTemp_MAP | Function: Rail_SetPointAddCor | Confidence: verified -- Minimum limit correction map for rail pressure setpoint based on engine speed and fuel temperature. Bosch A2L text: "Minimalwert Korrekturkennfeld der Raildrucksollwertkorrektur in Abh&#228;ngigkeit von der Motordrehzahl und der Kraftstofftemperatur" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7FCC" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>deg C</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7FC8" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>2</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E7FD0" mmedelementsizebits="16" mmedrowcount="2" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>bar</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -59825,6 +59905,46 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x206E" flags="0x0">
+    <title>Auto Start-Stop Cut-Out Speed Map (8x8) [0x1EFFF0]</title>
+    <description>Symbol: StSys_nStrtCutOutMSA_MAP | Function: StSys_Strt | Confidence: verified -- Starter motor cut-out engine speed threshold map for automatic start-stop restarts. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="20" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EFFE0" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>hPa</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EFFD0" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>deg C</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EFFF0" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x2078" flags="0x0">
     <title>Base Starting Torque Map (10x8) [0x1F0214]</title>
     <description>Symbol: StSys_trqStrtBas_MAP | Function: StSys_StrtBas | Confidence: verified -- Base requested engine torque map during cranking and engine start. Bosch A2L text: "Basismoment fuer den Start" Verify before editing.</description>
@@ -61057,6 +61177,84 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x216E" flags="0x0">
+    <title>Fifth Gear Maximum Torque Curve (8x1) [0x1F171C]</title>
+    <description>Symbol: Tra_trqMaxGear5_CUR | Function: Tra_Prt | Confidence: verified -- Characteristic curve in Nm limiting the maximum permissible torque in fifth gear as a function of engine speed for transmission protection. Bosch A2L text: "Kennlinie (n/trq) Gang 5" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F170C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F171C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x216A" flags="0x0">
+    <title>First Gear Maximum Torque Limit Curve (8x1) [0x1F1694]</title>
+    <description>Symbol: Tra_trqMaxGear1_CUR | Function: Tra_Prt | Confidence: verified -- Maximum permissible engine torque curve as a function of engine speed in first gear. Bosch A2L text: "Kennlinie (n/trq) Gang 1" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F1684" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F1694" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x217D" flags="0x0">
     <title>Minimum Transmission Turbine Speed Map (8x4) [0x1F19C8]</title>
     <description>Symbol: Tra_nMin_MAP | Function: Tra_RtnIntfc | Confidence: verified | order within identical copies unconfirmed -- Minimum permissible speed map by gearbox turbine speed and engaged gear number. Verify before editing.</description>
@@ -61093,6 +61291,123 @@
       <decimalpl>1</decimalpl>
       <outputtype>1</outputtype>
       <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2170" flags="0x0">
+    <title>Reverse Gear Maximum Torque Curve (8x1) [0x1F1760]</title>
+    <description>Symbol: Tra_trqMaxGearR_CUR | Function: Tra_Prt | Confidence: verified -- Characteristic curve in Nm limiting the maximum permissible torque in reverse gear as a function of engine speed for transmission protection. Bosch A2L text: "Kennlinie (n/trq) Gang R" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F1750" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F1760" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x216B" flags="0x0">
+    <title>Second Gear Maximum Torque Curve (8x1) [0x1F16B6]</title>
+    <description>Symbol: Tra_trqMaxGear2_CUR | Function: Tra_Prt | Confidence: verified -- Characteristic curve in Nm limiting the maximum permissible torque in second gear as a function of engine speed for transmission protection. Bosch A2L text: "Kennlinie (n/trq) Gang 2" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F16A6" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F16B6" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x216F" flags="0x0">
+    <title>Sixth Gear Maximum Torque Curve (8x1) [0x1F173E]</title>
+    <description>Symbol: Tra_trqMaxGear6_CUR | Function: Tra_Prt | Confidence: verified -- Characteristic curve in Nm limiting the maximum permissible torque in sixth gear as a function of engine speed for transmission protection. Bosch A2L text: "Kennlinie (n/trq) Gang 6" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F172E" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F173E" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -61948,6 +62263,84 @@
       <decimalpl>0</decimalpl>
       <outputtype>1</outputtype>
       <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x216C" flags="0x0">
+    <title>Transmission: Torque Maximum Gear3 Curve (8x1) [0x1F16D8]</title>
+    <description>Symbol: Tra_trqMaxGear3_CUR | Function: Tra_Prt | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Kennlinie (n/trq) Gang 3" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F16C8" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F16D8" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x216D" flags="0x0">
+    <title>Transmission: Torque Maximum Gear4 Curve (8x1) [0x1F16FA]</title>
+    <description>Symbol: Tra_trqMaxGear4_CUR | Function: Tra_Prt | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Kennlinie (n/trq) Gang 4" Verify before editing.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F16EA" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F16FA" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
+      <decimalpl>1</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="X*0.1">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
@@ -78296,8 +78689,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2557" flags="0x0">
-    <title>Torque / thermal ceiling limiter (15x1) [0x1D4330]</title>
-    <description>Thermal/component protection ceiling scalar array. [Non-A2L legacy entry; verify against stock read before editing.]</description>
+    <title>Vehicle Speed Limiter Curve (15x1) [0x1D4330]</title>
+    <description>Confidence: confirmed-external | Maximum vehicle speed by index; stock values 20600-25000 raw read as 206-250 km/h at X*0.01, and an independent XDF lists it the same way. Relabelled from a legacy "Torque / thermal ceiling limiter" entry that scaled it as 0.1 (2060+ Nm, not plausible). Verify before editing.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
@@ -78338,12 +78731,10 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D4330" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="15" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>-</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
+      <units>km/h</units>
+      <decimalpl>1</decimalpl>
       <outputtype>1</outputtype>
-      <MATH equation="0.100000 * X">
+      <MATH equation="0.010000 * X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>

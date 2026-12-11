@@ -11,7 +11,7 @@ table,PhyMod_trq2qBas3_MAP,Engine Base Torque-to-Fuel Map 3 (16x16) [0x1DB470],v
 table,EngDem_trqLimPDiff1_CUR,Engine Demand - DPF Limp-Home Torque Limit (8x1) [0x1AFE18],verified,research,flat (single value: blank/disabled)
 table,EngDem_trqLimErr1_CUR,Engine Demand - Fault Torque Limit One (10x1) [0x1AFD28],verified,CORE,
 table,EngDem_trqLimErr_CUR,Engine Demand - System Fault Torque Limit (10x1) [0x1AFDF2],verified,CORE,
-table,EngDem_trqLimPDiff_MAP,Engine Demand - Torque Limit by Exhaust Backpressure (8x11) [0x1AFE94],verified,research,fails on 13 builds
+table,EngDem_trqLimPDiff_MAP,Engine Demand - Torque Limit by Exhaust Backpressure (8x11) [0x1AFE94],verified,research,fails on 9 builds
 table,RngMod_trqFrc_MAP,Engine Friction and Drag Torque Map (16x16) [0x1E040C],verified,research,values -130..-26.7 outside A2L -100..0
 table,PhyMod_pwrEGLos_MAP,Exhaust and Ambient Power Loss Map (8x8) [0x1DBE00],verified,CORE,
 table,EngDem_trqLimErr2_CUR,Fault Torque Limit 2 Curve (10x1) [0x1AFD52],verified,CORE,
@@ -44,7 +44,7 @@ table,VMD_trqThresPrp_CUR,VMD: Torque Threshold Prp Curve (8x1) [0x1E9070],verif
 table,EngPrt_facAPSPrv2_MAP,Ambient Pressure Overheat Protection Factor Map (9x9) [0x1B05B0],verified,CORE,
 table,EngPrt_facAPSPrv_MAP,Atmospheric Pressure Overheat Protection Factor Map (9x9) [0x1B0A20],verified,CORE,
 table,EngPrt_factCACDsPrv_CUR,Charge Air Cooler Downstream Protection Factor (8x1) [0x1B0C30],verified,research,values -2..0 outside A2L 0..4
-table,EngPrt_facAPSPrvEOM_MAP,Engine Protection - Altitude Operating Mode Factor (9x9) [0x1B0956],verified,research,fails on 6 builds
+table,EngPrt_facAPSPrvEOM_MAP,Engine Protection - Altitude Operating Mode Factor (9x9) [0x1B0956],verified,CORE,
 table,EngPrt_trqNLimSpr_CUR,Engine Protection - Fault Speed Limit Torque (10x1) [0x1B04FC],verified,CORE,externally confirmed
 table,EngPrt_facOvhtPrv_MAP,Engine Protection - Overheat Prevention Factor (7x7) [0x1B0BA8],verified,CORE,
 table,EngPrt_facOvhtPrtRmp_CUR,Engine Protection - Overheat Ramp Factor (8x1) [0x1B0AF6],verified,CORE,
@@ -54,7 +54,7 @@ table,EngPrt_stOvhtPrtEOMMsk_CA,Engine Protection: State Ovht Prt EOM Mask (1x1)
 table,EngPrt_trqCBLim_MAP,Engine Protection: Torque CB Limit Map (4x16) [0x1B02DC],verified,CORE,
 table,EngPrt_trqLimDiffOvhtMin_MAP,Engine Protection: Torque Limit Difference Ovht Minimum Map (2x2) [0x1B0CA4],verified,research,flat (single value: blank/disabled)
 table,EngPrt_trqNCor_CUR,Engine Protection: Torque N Correction Curve (21x1) [0x1B04BC],verified,research,flat (single value: blank/disabled)
-table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (21x1) [0x1B053C],verified,CORE,externally confirmed
+table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (20x1) [0x1B053C],verified,CORE,externally confirmed
 table,LLim_vSpdLimMax_CA,LLim: Velocity Speed Limit Maximum (15x1) [0x1CD63C],verified,research,fails on 5 builds
 table,MoCCPU_IpoTst_CUR,CPU Monitoring Interpolation Test Curve (20x1) [0x195CD2],verified,CORE,
 table,MoFAcs_rTrqARSMax_CUR,MoFAcs: Ratio Torque ARS Maximum Curve (4x1) [0x18127A],verified,research,flat (single value: blank/disabled)

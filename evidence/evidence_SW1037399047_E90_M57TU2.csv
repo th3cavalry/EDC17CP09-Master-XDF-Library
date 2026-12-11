@@ -11,7 +11,7 @@ table,PhyMod_trq2qBas3_MAP,Engine Base Torque-to-Fuel Map 3 (16x16) [0x1DA9B8],v
 table,EngDem_trqLimPDiff1_CUR,Engine Demand - DPF Limp-Home Torque Limit (8x1) [0x1AEB76],verified,research,flat (single value: blank/disabled)
 table,EngDem_trqLimErr1_CUR,Engine Demand - Fault Torque Limit One (10x1) [0x1AEAA8],verified,CORE,
 table,EngDem_trqLimErr_CUR,Engine Demand - System Fault Torque Limit (10x1) [0x1AEB50],verified,CORE,
-table,EngDem_trqLimPDiff_MAP,Engine Demand - Torque Limit by Exhaust Backpressure (8x11) [0x1AEBF2],verified,research,fails on 13 builds
+table,EngDem_trqLimPDiff_MAP,Engine Demand - Torque Limit by Exhaust Backpressure (8x11) [0x1AEBF2],verified,research,fails on 9 builds
 table,RngMod_trqFrc_MAP,Engine Friction and Drag Torque Map (16x16) [0x1E0F00],verified,research,values -130..-26.7 outside A2L -100..0
 table,PhyMod_pwrEGLos_MAP,Exhaust and Ambient Power Loss Map (8x8) [0x1DB348],verified,CORE,
 table,EngDem_trqLimErr2_CUR,Fault Torque Limit 2 Curve (10x1) [0x1AEAD2],verified,CORE,
@@ -51,7 +51,7 @@ table,EngPrt_facT31Ovht_MAP,Engine Protection: Factor T31 Ovht Map (4x4) [0x1AF9
 table,EngPrt_stOvhtPrtEOMMsk_CA,Engine Protection: State Ovht Prt EOM Mask (1x1) [0x1AF9E4],bracketed,research,tier bracketed; flat (single value: blank/disabled)
 table,EngPrt_trqLimDiffOvhtMin_MAP,Engine Protection: Torque Limit Difference Ovht Minimum Map (4x4) [0x1AFA10],verified,research,flat (single value: blank/disabled)
 table,EngPrt_trqNCor_CUR,Engine Protection: Torque N Correction Curve (21x1) [0x1AF200],verified,research,flat (single value: blank/disabled)
-table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (21x1) [0x1AF280],verified,CORE,externally confirmed
+table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (20x1) [0x1AF280],verified,CORE,externally confirmed
 table,MoFAcs_rTrqARSMax_CUR,MoFAcs: Ratio Torque ARS Maximum Curve (4x1) [0x180B72],verified,research,flat (single value: blank/disabled)
 table,MoFCoVeh_facTrqComp_MAP,MoFCoVeh: Factor Torque Comp Map (6x6) [0x180BAA],verified,research,flat (single value: blank/disabled)
 table,MoFInjDat_facInjEff_MAP,MoFInjDat: Factor Inj Eff Map (4x6) [0x1CCCA8],verified,CORE,

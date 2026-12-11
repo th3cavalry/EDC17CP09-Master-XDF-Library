@@ -37,7 +37,7 @@ table,RngMod_trqChExchLoss_MAP,RngMod: Torque Ch Exch Loss Map (2x2) [0x1E9C74],
 table,RngMod_trqFrcLd_MAP,RngMod: Torque Frc Ld Map (2x2) [0x1E9C88],verified,research,flat (single value: blank/disabled)
 table,VMD_trqThresPrp_CUR,VMD: Torque Threshold Prp Curve (8x1) [0x1F2814],verified,research,larger than A2L allows; flat (single value: blank/disabled)
 table,EngPrt_factCACDsPrv_CUR,Charge Air Cooler Downstream Protection Factor (8x1) [0x1B4144],verified,research,values -2..0 outside A2L 0..4
-table,EngPrt_facAPSPrvEOM_MAP,Engine Protection - Altitude Operating Mode Factor (9x9) [0x1B3E20],verified,research,fails on 6 builds
+table,EngPrt_facAPSPrvEOM_MAP,Engine Protection - Altitude Operating Mode Factor (9x9) [0x1B3E20],verified,CORE,
 table,EngPrt_trqNLimSpr_CUR,Engine Protection - Fault Speed Limit Torque (10x1) [0x1B39C6],verified,CORE,externally confirmed
 table,EngPrt_facOvhtPrv_MAP,Engine Protection - Overheat Prevention Factor (7x7) [0x1B4078],verified,CORE,
 table,EngPrt_facOvhtPrtRmp_CUR,Engine Protection - Overheat Ramp Factor (8x1) [0x1B3FC2],verified,CORE,
@@ -46,7 +46,7 @@ table,EngPrt_facT31Ovht_MAP,Engine Protection: Factor T31 Ovht Map (4x4) [0x1B40
 table,EngPrt_trqCBLim_MAP,Engine Protection: Torque CB Limit Map (4x16) [0x1B37A4],verified,CORE,externally confirmed
 table,EngPrt_trqLimDiffOvhtMin_MAP,Engine Protection: Torque Limit Difference Ovht Minimum Map (4x4) [0x1B419C],verified,research,flat (single value: blank/disabled)
 table,EngPrt_trqNCor_CUR,Engine Protection: Torque N Correction Curve (21x1) [0x1B3986],verified,research,flat (single value: blank/disabled)
-table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (21x1) [0x1B3A06],verified,CORE,externally confirmed
+table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (20x1) [0x1B3A06],verified,CORE,externally confirmed
 table,MoCCPU_IpoTst_CUR,CPU Monitoring Interpolation Test Curve (20x1) [0x19176E],verified,CORE,
 table,MoFAcs_rTrqARSMax_CUR,MoFAcs: Ratio Torque ARS Maximum Curve (4x1) [0x180B72],verified,research,flat (single value: blank/disabled)
 table,MoFCoVeh_facTrqComp_MAP,MoFCoVeh: Factor Torque Comp Map (6x6) [0x180BAA],verified,research,flat (single value: blank/disabled)

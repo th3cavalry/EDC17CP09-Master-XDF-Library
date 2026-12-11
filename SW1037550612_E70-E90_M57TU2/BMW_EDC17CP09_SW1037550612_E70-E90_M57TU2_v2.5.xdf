@@ -1,4 +1,4 @@
-<!-- Written 12/11/2026 16:34:01 -->
+<!-- Written 12/11/2026 17:02:18 -->
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
@@ -4432,13 +4432,13 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x14FE" flags="0x0">
-    <title>Engine Protection: Torque N Limit Curve (21x1) [0x1B3B66]</title>
-    <description>Symbol: EngPrt_trqNLim_CUR | Function: EngPrt_PrtLimMech | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Kennlinie f&#252;r Drehzahlbegrenzung im Normalbetrieb (inneres Motormoment)" Verify before editing.</description>
+    <title>Engine Protection: Torque N Limit Curve (20x1) [0x1B3B66]</title>
+    <description>Symbol: EngPrt_trqNLim_CUR | Function: EngPrt_PrtLimMech | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Kennlinie f&#252;r Drehzahlbegrenzung im Normalbetrieb (inneres Motormoment)" Size corrected 21 -&gt; 20 points: the 21st value in the stock bin is 65036 (outside the A2L range) and an independent XDF lists 20 points. Verify before editing.</description>
     <CATEGORYMEM index="0" category="2" />
     <XDFAXIS id="x" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B3C" mmedelementsizebits="16" mmedcolcount="21" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B3E" mmedelementsizebits="16" mmedcolcount="20" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>rpm</units>
-      <indexcount>21</indexcount>
+      <indexcount>20</indexcount>
       <decimalpl>1</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -4461,7 +4461,7 @@
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B66" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="21" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3B66" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="20" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>Nm</units>
       <decimalpl>1</decimalpl>
       <outputtype>1</outputtype>
@@ -116304,8 +116304,8 @@
     </XDFAXIS>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2557" flags="0x0">
-    <title>Torque / thermal ceiling limiter (15x1) [0x1D4330]</title>
-    <description>Thermal/component protection ceiling scalar array. [Non-A2L legacy entry; verify against stock read before editing.]</description>
+    <title>Vehicle Speed Limiter Curve (15x1) [0x1D4330]</title>
+    <description>Confidence: confirmed-external | Maximum vehicle speed by index; stock values 20600-25000 raw read as 206-250 km/h at X*0.01, and an independent XDF lists it the same way. Relabelled from a legacy "Torque / thermal ceiling limiter" entry that scaled it as 0.1 (2060+ Nm, not plausible). Verify before editing.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
@@ -116346,12 +116346,10 @@
     </XDFAXIS>
     <XDFAXIS id="z">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D4330" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="15" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>-</units>
-      <decimalpl>2</decimalpl>
-      <min>0.000000</min>
-      <max>255.000000</max>
+      <units>km/h</units>
+      <decimalpl>1</decimalpl>
       <outputtype>1</outputtype>
-      <MATH equation="0.100000 * X">
+      <MATH equation="0.010000 * X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
