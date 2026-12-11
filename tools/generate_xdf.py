@@ -30,7 +30,7 @@ from xdf_builder import (
 )
 from validate_xdf import validate_xdf
 
-DEFAULT_ZIP = TOOLS_DIR.parent / "Bosch_EDC17CP09_P574_Factory_Definitions_A2L_HEX.zip"
+DEFAULT_ZIP = None
 DISCLAIMER = (
     "Auto-generated calibration-only XDF (2 MB internal PFlash). Work in progress; "
     "we assume no liability for damage to your ECU, engine, or vehicle. Use at your own risk, "
@@ -80,7 +80,7 @@ def main() -> int:
     )
     ap.add_argument("binary", type=Path, help="Path to target 2 MB internal flash binary (.bin / .mpc)")
     ap.add_argument("-o", "--output", type=Path, default=None, help="Output .xdf file path (default: auto-named in current dir)")
-    ap.add_argument("--a2l-zip", type=Path, default=None, help=f"Zip archive containing paired .a2l and .hex (default: {DEFAULT_ZIP.name})")
+    ap.add_argument("--a2l-zip", type=Path, default=None, help="Zip archive containing your paired Bosch .a2l and .hex/.bin reference files")
     ap.add_argument("--a2l", type=Path, default=None, help="Path to standalone Bosch .a2l file (use with --hex)")
     ap.add_argument("--hex", type=Path, default=None, help="Path to paired Intel .hex or 2 MB .bin file (use with --a2l)")
     ap.add_argument("--translations", type=Path, default=None, help="Optional JSON symbol translation map (default: tools/a2l_translations_en.json)")
@@ -122,10 +122,10 @@ def main() -> int:
         a2l_text, ref_bin, ref_meta = load_a2l_and_hex(a2l_path=args.a2l, hex_path=args.hex)
     else:
         zip_path = args.a2l_zip or DEFAULT_ZIP
-        if not zip_path.exists():
+        if zip_path is None or not zip_path.exists():
             print(
-                f"ERROR: Reference A2L+HEX archive not found at {zip_path}.\n"
-                f"Pass --a2l-zip <archive.zip> or --a2l <file.a2l> --hex <file.hex>.",
+                "ERROR: Provide your paired Bosch A2L + HEX reference via "
+                "--a2l <file.a2l> --hex <file.hex> or --a2l-zip <archive.zip>.",
                 file=sys.stderr,
             )
             return 1

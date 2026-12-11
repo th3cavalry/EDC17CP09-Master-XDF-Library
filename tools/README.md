@@ -1,6 +1,6 @@
 # EDC17CP09 XDF Generator Tools
 
-Standalone Python tools to generate and validate a TunerPro `.xdf` definition for any BMW Bosch EDC17CP09 (Infineon TC1796, DDE73 / DDE73a) software version that is not yet listed in this repository, using your own 2 MB internal flash read and the Bosch factory A2L + HEX reference archive included in the repo root.
+Standalone Python tools to generate and validate a TunerPro `.xdf` definition for any BMW Bosch EDC17CP09 (Infineon TC1796, DDE73 / DDE73a) software version that is not yet listed in this repository, using your own 2 MB internal flash read and your own paired Bosch A2L + HEX reference files.
 
 ## Disclaimer and Policy
 
@@ -16,8 +16,8 @@ Standalone Python tools to generate and validate a TunerPro `.xdf` definition fo
 - **Your own stock ECU flash read:**
   - 2 MB TC1796 internal PFlash (`2,097,152` bytes, `0x000000` - `0x1FFFFF`), or
   - 4 MB combined internal + external bench read (`4,194,304` bytes; the tool automatically uses the first 2 MB internal PFlash).
-- **Bosch factory A2L + HEX reference:**
-  - Uses `../Bosch_EDC17CP09_P574_Factory_Definitions_A2L_HEX.zip` from the repository root by default, or any paired Bosch `.a2l` + `.hex` / `.bin` via CLI flags.
+- **Your own paired Bosch A2L + HEX reference:**
+  - Pass a paired `.a2l` and `.hex` (or raw 2 MB `.bin`) via `--a2l` and `--hex`, or a `.zip` containing both via `--a2l-zip`. No proprietary Bosch A2L or HEX files are hosted in this repository.
 
 ## Installation
 
@@ -38,12 +38,12 @@ If you prefer zero external dependencies, skip `pip install` — the generator a
 Run from the repository root:
 
 ```bash
-python3 tools/generate_xdf.py /path/to/your_ecu_2mb_flash.bin
+python3 tools/generate_xdf.py /path/to/your_ecu_2mb_flash.bin --a2l /path/to/ref.a2l --hex /path/to/ref.hex
 ```
 
 By default, this:
 1. Detects your binary's Bosch SW ID (`1037xxxxxx`) and EPK string.
-2. Parses `Bosch_EDC17CP09_P574_Factory_Definitions_A2L_HEX.zip` directly from the repo root.
+2. Parses your supplied Bosch `.a2l` + `.hex` (or `--a2l-zip`) reference files.
 3. Matches inline maps/curves, shared-axis (`MapG`/`CurG`) maps, TriCore `A9` module code-referenced maps, and key-module scalar constants inside the calibration region (`0x180000` - `0x1FE900`).
 4. Applies plain English names and descriptions from `tools/a2l_translations_en.json` (retaining original Bosch A2L symbols in brackets).
 5. Writes `BMW_EDC17CP09_SW<sw>_generated.xdf` and automatically runs `validate_xdf.py` against your binary.
@@ -51,10 +51,10 @@ By default, this:
 Specify a custom output path:
 
 ```bash
-python3 tools/generate_xdf.py my_read.bin -o my_sw_definition.xdf
+python3 tools/generate_xdf.py my_read.bin --a2l ref.a2l --hex ref.hex -o my_sw_definition.xdf
 ```
 
-### 2. Use a different Bosch A2L + HEX pair
+### 2. Pass a zip archive containing `.a2l` and `.hex`
 
 If you have another Bosch EDC17 `.a2l` + `.hex` (or raw 2 MB `.bin`) pair:
 
