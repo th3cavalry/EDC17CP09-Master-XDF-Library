@@ -26,33 +26,33 @@ The repository root contains:
   - The TunerPro definition files: `..._CORE_v2.5.xdf` (**start here**), `..._v2.5.xdf` (full, regrouped) and the original `..._v2.1.xdf` (or `v1.0`) kept for reference
   - A per-version `README.md` listing compatible hardware/software IDs, covered vehicles, changelog, and the complete index of every table and constant
 
-All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`) inside the calibration region (`0x180000`–`0x1FE900`), covering **24,537 tables + 88,925 constants = 113,462 definitions in the full v2.5 edition** (CORE editions are smaller) across 21 definitions (15 E/F-series SWs + 6 unified F-series `V8T8` layouts covering all 25 PSdZData variants) (v2.1 files: `0` validator errors; see the per-tier accuracy note below).
+All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`) inside the calibration region (`0x180000`–`0x1FE900`), covering **24,976 tables + 88,925 constants = 113,901 definitions in the full v2.5 edition** (CORE editions are smaller) across 21 definitions (15 E/F-series SWs + 6 unified F-series `V8T8` layouts covering all 25 PSdZData variants) (v2.1 files: `0` validator errors; see the per-tier accuracy note below).
 
 ## Available Definitions (`v2.5`; counts are the full edition, CORE counts in each folder's README)
 
 | Software ID (SW) | Bosch HW | Engine | Vehicles | Tables | Constants | Version | Folder |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
-| `1037550612` | `0281032045` | M57D30T2 / M57TU2 | BMW X5 xDrive35d (E70, North America / US, 2009-2013, AT); BMW 335d (E90, North America / US, 2009-2011, AT/MT variants in SP-Daten) | 1,340 | 4,253 | v2.5 (CORE 634) | [SW1037550612_E70-E90_M57TU2](./SW1037550612_E70-E90_M57TU2/) |
-| `1037550611` | `0281032049` | M57D30T2 / M57TU2 | BMW X5 xDrive35d (E70, North America / US, MY2013, AT) | 1,323 | 4,278 | v2.5 (CORE 616) | [SW1037550611_E70_M57TU2](./SW1037550611_E70_M57TU2/) |
-| `1037523267` | `0281019393` | M57D30T2-US | BMW X5 xDrive35d (E70, North America / US, 2012-2013, AT) | 1,323 | 4,254 | v2.5 (CORE 628) | [SW1037523267_E70_M57TU2](./SW1037523267_E70_M57TU2/) |
-| `1037516282` | `0281018496` | M57D30T2-US | BMW X5 xDrive35d (E70, North America / US, 2011, AT); BMW 335d (E90, North America / US, 2011, AT) | 1,338 | 4,313 | v2.5 (CORE 627) | [SW1037516282_E70-E90_M57TU2](./SW1037516282_E70-E90_M57TU2/) |
-| `1037513589` | `0281017487` | M57D30T2-US | BMW X5 xDrive35d (E70, North America / US, 2010-2011, AT) | 1,331 | 4,363 | v2.5 (CORE 626) | [SW1037513589_E70_M57TU2](./SW1037513589_E70_M57TU2/) |
-| `1037513590` | `0281017967` | M57TU2-US | BMW X5 xDrive35d (E70, North America / US, 2010-2011, AT) | 1,372 | 4,453 | v2.5 (CORE 626) | [SW1037513590_E70_M57TU2](./SW1037513590_E70_M57TU2/) |
-| `1037399047` | `0281014728` | M57TU2-US | BMW 335d (E90, North America / US, 2009, AT) | 1,387 | 4,600 | v2.5 (CORE 638) | [SW1037399047_E90_M57TU2](./SW1037399047_E90_M57TU2/) |
-| `1037397456` | `0281014726` | N57D30O0 / N57DoL | BMW 330d (E90/E91/E92/E93, ECE, EU5, 2008-2009, 2WD, AT/MT); BMW 330xd (E90/E91/E92, ECE, EU5, 2008-2009, 4WD, AT/MT) | 1,165 | 4,468 | v2.5 (CORE 474) | [SW1037397456_E90_N57](./SW1037397456_E90_N57/) |
-| `1037504248` | `0281016838` | N57D30O0 / N57D30U0 | BMW 330d / 330xd (E90/E91/E92/E93, ECE, EU3/EU5, 2011, 2WD/4WD, AT/MT); BMW 325d (E90/E91/E92/E93, ECE, EU5, 2011, 2WD, AT/MT) | 1,099 | 4,280 | v2.5 (CORE 469) | [SW1037504248_E90_N57](./SW1037504248_E90_N57/) |
-| `1037504249` | `0281016840` | N57D30O0 / N57DoL | BMW 330d (E90/E91/E92/E93, ECE, EU6 BluePerformance, 2011, 2WD, MT) | 1,076 | 4,217 | v2.5 (CORE 465) | [SW1037504249_E90_N57](./SW1037504249_E90_N57/) |
-| `1037504251` | `0281016844` | N57D30O0 / N57DoL | BMW 330d (E90/E91/E92/E93, ECE, EU6 BluePerformance NL, 2011, 2WD, MT) | 1,076 | 4,217 | v2.5 (CORE 465) | [SW1037504251_E90_N57](./SW1037504251_E90_N57/) |
-| `1037504257` | `0281016842` | N57D30O0 / N57D30U0 | BMW 330d / 330xd (E90/E91/E92/E93, ECE, EU3/EU5 NL, 2011, 2WD/4WD, AT/MT); BMW 325d (E90/E91/E92/E93, ECE, EU5 NL, 2011, 2WD, AT/MT) | 1,099 | 4,280 | v2.5 (CORE 469) | [SW1037504257_E90_N57](./SW1037504257_E90_N57/) |
-| `1037397572` | `0281014727` | N57D30O0 | BMW 730d / 730Ld (F01/F02, ECE, DDE73a, 2008-2010, AT) | 1,086 | 4,096 | v2.5 (CORE 464) | [SW1037397572_F01_N57](./SW1037397572_F01_N57/) |
-| `1037504982` | `DDE73a` | N57D30O0 | BMW 530d Gran Turismo (F07, ECE, EU5, `V8SS` / `O_78SS-00000C40-052`, 2009-2011, AT) | 1,076 | 4,116 | v2.5 (CORE 443) | [SW1037504982_F07_N57](./SW1037504982_F07_N57/) |
-| `1037514074` | `DDE73a (unlisted)` | N57D30O0 | BMW 530d Gran Turismo (F07, ECE, DDE73a, 2009-2011, AT) | 1,074 | 4,135 | v2.5 (CORE 452) | [SW1037514074_F07_N57](./SW1037514074_F07_N57/) |
-| `O_78T8-0000063E-062` | `DDE73a` | N57D30O0 (EU5) | BMW 730d / 730Ld (F01/F02, ECE, EU5, 2008-2012, RWD, AT — LHD, RHD, Kaltland/SA842/S843, Belgium, AGDneu) (9 SWFL variants) | 1,059 | 4,120 | v2.5 (CORE 447) | [V8T8_SWFL0000063E_F01_N57OL_EU5](./V8T8_SWFL0000063E_F01_N57OL_EU5/) |
-| `O_78T8-00000640-064` | `DDE73a` | N57D30O0 (EU3) | BMW 730d / 730Ld (F01/F02, EU3 / Thailand CKD 160 kW, 2008-2012, RWD, AT) (4 SWFL variants) | 1,060 | 4,109 | v2.5 (CORE 433) | [V8T8_SWFL00000640_F01_N57OL_EU3](./V8T8_SWFL00000640_F01_N57OL_EU3/) |
-| `O_78T8-00000736-022` | `DDE73a` | N57D30O0 (EU5) | BMW 530d Gran Turismo / 530d xDrive GT (F07, ECE, EU5, 2009-2012, RWD/AWD, AT — LHD, RHD, Kaltland) (5 SWFL variants) | 1,061 | 4,137 | v2.5 (CORE 440) | [V8T8_SWFL00000736_F07_N57OL_EU5](./V8T8_SWFL00000736_F07_N57OL_EU5/) |
-| `O_78T8-00000BA7-026` | `DDE73a` | N57D30O0 (EU3) | BMW 530d Gran Turismo (F07, EU3 Export, 2009-2012, RWD, AT) (1 SWFL variant) | 1,059 | 4,126 | v2.5 (CORE 427) | [V8T8_SWFL00000BA7_F07_N57OL_EU3](./V8T8_SWFL00000BA7_F07_N57OL_EU3/) |
-| `O_78T8-00000642-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 740d / 740d xDrive (F01/F02, ECE, EU5, 2009-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,065 | 4,062 | v2.5 (CORE 442) | [V8T8_SWFL00000642_F01_N57TL](./V8T8_SWFL00000642_F01_N57TL/) |
-| `O_78T8-00000738-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 535d Gran Turismo / 535d xDrive GT (F07, ECE, EU5, 2010-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,068 | 4,048 | v2.5 (CORE 439) | [V8T8_SWFL00000738_F07_N57TL](./V8T8_SWFL00000738_F07_N57TL/) |
+| `1037550612` | `0281032045` | M57D30T2 / M57TU2 | BMW X5 xDrive35d (E70, North America / US, 2009-2013, AT); BMW 335d (E90, North America / US, 2009-2011, AT/MT variants in SP-Daten) | 1,343 | 4,253 | v2.5 (CORE 654) | [SW1037550612_E70-E90_M57TU2](./SW1037550612_E70-E90_M57TU2/) |
+| `1037550611` | `0281032049` | M57D30T2 / M57TU2 | BMW X5 xDrive35d (E70, North America / US, MY2013, AT) | 1,326 | 4,278 | v2.5 (CORE 628) | [SW1037550611_E70_M57TU2](./SW1037550611_E70_M57TU2/) |
+| `1037523267` | `0281019393` | M57D30T2-US | BMW X5 xDrive35d (E70, North America / US, 2012-2013, AT) | 1,328 | 4,254 | v2.5 (CORE 650) | [SW1037523267_E70_M57TU2](./SW1037523267_E70_M57TU2/) |
+| `1037516282` | `0281018496` | M57D30T2-US | BMW X5 xDrive35d (E70, North America / US, 2011, AT); BMW 335d (E90, North America / US, 2011, AT) | 1,343 | 4,313 | v2.5 (CORE 640) | [SW1037516282_E70-E90_M57TU2](./SW1037516282_E70-E90_M57TU2/) |
+| `1037513589` | `0281017487` | M57D30T2-US | BMW X5 xDrive35d (E70, North America / US, 2010-2011, AT) | 1,336 | 4,363 | v2.5 (CORE 638) | [SW1037513589_E70_M57TU2](./SW1037513589_E70_M57TU2/) |
+| `1037513590` | `0281017967` | M57TU2-US | BMW X5 xDrive35d (E70, North America / US, 2010-2011, AT) | 1,376 | 4,453 | v2.5 (CORE 641) | [SW1037513590_E70_M57TU2](./SW1037513590_E70_M57TU2/) |
+| `1037399047` | `0281014728` | M57TU2-US | BMW 335d (E90, North America / US, 2009, AT) | 1,390 | 4,600 | v2.5 (CORE 648) | [SW1037399047_E90_M57TU2](./SW1037399047_E90_M57TU2/) |
+| `1037397456` | `0281014726` | N57D30O0 / N57DoL | BMW 330d (E90/E91/E92/E93, ECE, EU5, 2008-2009, 2WD, AT/MT); BMW 330xd (E90/E91/E92, ECE, EU5, 2008-2009, 4WD, AT/MT) | 1,176 | 4,468 | v2.5 (CORE 492) | [SW1037397456_E90_N57](./SW1037397456_E90_N57/) |
+| `1037504248` | `0281016838` | N57D30O0 / N57D30U0 | BMW 330d / 330xd (E90/E91/E92/E93, ECE, EU3/EU5, 2011, 2WD/4WD, AT/MT); BMW 325d (E90/E91/E92/E93, ECE, EU5, 2011, 2WD, AT/MT) | 1,136 | 4,280 | v2.5 (CORE 522) | [SW1037504248_E90_N57](./SW1037504248_E90_N57/) |
+| `1037504249` | `0281016840` | N57D30O0 / N57DoL | BMW 330d (E90/E91/E92/E93, ECE, EU6 BluePerformance, 2011, 2WD, MT) | 1,119 | 4,217 | v2.5 (CORE 527) | [SW1037504249_E90_N57](./SW1037504249_E90_N57/) |
+| `1037504251` | `0281016844` | N57D30O0 / N57DoL | BMW 330d (E90/E91/E92/E93, ECE, EU6 BluePerformance NL, 2011, 2WD, MT) | 1,119 | 4,217 | v2.5 (CORE 527) | [SW1037504251_E90_N57](./SW1037504251_E90_N57/) |
+| `1037504257` | `0281016842` | N57D30O0 / N57D30U0 | BMW 330d / 330xd (E90/E91/E92/E93, ECE, EU3/EU5 NL, 2011, 2WD/4WD, AT/MT); BMW 325d (E90/E91/E92/E93, ECE, EU5 NL, 2011, 2WD, AT/MT) | 1,136 | 4,280 | v2.5 (CORE 522) | [SW1037504257_E90_N57](./SW1037504257_E90_N57/) |
+| `1037397572` | `0281014727` | N57D30O0 | BMW 730d / 730Ld (F01/F02, ECE, DDE73a, 2008-2010, AT) | 1,121 | 4,096 | v2.5 (CORE 506) | [SW1037397572_F01_N57](./SW1037397572_F01_N57/) |
+| `1037504982` | `DDE73a` | N57D30O0 | BMW 530d Gran Turismo (F07, ECE, EU5, `V8SS` / `O_78SS-00000C40-052`, 2009-2011, AT) | 1,099 | 4,116 | v2.5 (CORE 473) | [SW1037504982_F07_N57](./SW1037504982_F07_N57/) |
+| `1037514074` | `DDE73a (unlisted)` | N57D30O0 | BMW 530d Gran Turismo (F07, ECE, DDE73a, 2009-2011, AT) | 1,106 | 4,135 | v2.5 (CORE 492) | [SW1037514074_F07_N57](./SW1037514074_F07_N57/) |
+| `O_78T8-0000063E-062` | `DDE73a` | N57D30O0 (EU5) | BMW 730d / 730Ld (F01/F02, ECE, EU5, 2008-2012, RWD, AT — LHD, RHD, Kaltland/SA842/S843, Belgium, AGDneu) (9 SWFL variants) | 1,097 | 4,120 | v2.5 (CORE 491) | [V8T8_SWFL0000063E_F01_N57OL_EU5](./V8T8_SWFL0000063E_F01_N57OL_EU5/) |
+| `O_78T8-00000640-064` | `DDE73a` | N57D30O0 (EU3) | BMW 730d / 730Ld (F01/F02, EU3 / Thailand CKD 160 kW, 2008-2012, RWD, AT) (4 SWFL variants) | 1,097 | 4,109 | v2.5 (CORE 476) | [V8T8_SWFL00000640_F01_N57OL_EU3](./V8T8_SWFL00000640_F01_N57OL_EU3/) |
+| `O_78T8-00000736-022` | `DDE73a` | N57D30O0 (EU5) | BMW 530d Gran Turismo / 530d xDrive GT (F07, ECE, EU5, 2009-2012, RWD/AWD, AT — LHD, RHD, Kaltland) (5 SWFL variants) | 1,096 | 4,137 | v2.5 (CORE 482) | [V8T8_SWFL00000736_F07_N57OL_EU5](./V8T8_SWFL00000736_F07_N57OL_EU5/) |
+| `O_78T8-00000BA7-026` | `DDE73a` | N57D30O0 (EU3) | BMW 530d Gran Turismo (F07, EU3 Export, 2009-2012, RWD, AT) (1 SWFL variant) | 1,093 | 4,126 | v2.5 (CORE 468) | [V8T8_SWFL00000BA7_F07_N57OL_EU3](./V8T8_SWFL00000BA7_F07_N57OL_EU3/) |
+| `O_78T8-00000642-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 740d / 740d xDrive (F01/F02, ECE, EU5, 2009-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,068 | 4,062 | v2.5 (CORE 448) | [V8T8_SWFL00000642_F01_N57TL](./V8T8_SWFL00000642_F01_N57TL/) |
+| `O_78T8-00000738-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 535d Gran Turismo / 535d xDrive GT (F07, ECE, EU5, 2010-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,071 | 4,048 | v2.5 (CORE 445) | [V8T8_SWFL00000738_F07_N57TL](./V8T8_SWFL00000738_F07_N57TL/) |
 
 ## Index counts per XDF file
 
@@ -60,27 +60,27 @@ Definitions (tables / constants) in every XDF. CORE = passes the stock-bin check
 
 | SW folder | CORE tables | CORE constants | Full tables | Full constants | Original tables | Original constants |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| [SW1037397456_E90_N57](./SW1037397456_E90_N57/) | 474 | 3,750 | 1,165 | 4,468 | 1,165 | 4,468 |
-| [SW1037397572_F01_N57](./SW1037397572_F01_N57/) | 464 | 3,415 | 1,086 | 4,096 | 1,086 | 4,096 |
-| [SW1037399047_E90_M57TU2](./SW1037399047_E90_M57TU2/) | 638 | 3,896 | 1,387 | 4,600 | 1,387 | 4,600 |
-| [SW1037504248_E90_N57](./SW1037504248_E90_N57/) | 469 | 3,616 | 1,099 | 4,280 | 1,099 | 4,280 |
-| [SW1037504249_E90_N57](./SW1037504249_E90_N57/) | 465 | 3,559 | 1,076 | 4,217 | 1,076 | 4,217 |
-| [SW1037504251_E90_N57](./SW1037504251_E90_N57/) | 465 | 3,559 | 1,076 | 4,217 | 1,076 | 4,217 |
-| [SW1037504257_E90_N57](./SW1037504257_E90_N57/) | 469 | 3,616 | 1,099 | 4,280 | 1,099 | 4,280 |
-| [SW1037504982_F07_N57](./SW1037504982_F07_N57/) | 443 | 3,430 | 1,076 | 4,116 | 1,076 | 4,116 |
-| [SW1037513589_E70_M57TU2](./SW1037513589_E70_M57TU2/) | 626 | 3,629 | 1,331 | 4,363 | 1,331 | 4,363 |
-| [SW1037513590_E70_M57TU2](./SW1037513590_E70_M57TU2/) | 626 | 3,719 | 1,372 | 4,453 | 1,372 | 4,453 |
-| [SW1037514074_F07_N57](./SW1037514074_F07_N57/) | 452 | 3,433 | 1,074 | 4,135 | 1,074 | 4,135 |
-| [SW1037516282_E70-E90_M57TU2](./SW1037516282_E70-E90_M57TU2/) | 627 | 3,595 | 1,338 | 4,313 | 1,338 | 4,313 |
-| [SW1037523267_E70_M57TU2](./SW1037523267_E70_M57TU2/) | 628 | 3,561 | 1,323 | 4,254 | 1,323 | 4,254 |
-| [SW1037550611_E70_M57TU2](./SW1037550611_E70_M57TU2/) | 616 | 3,456 | 1,323 | 4,278 | 1,323 | 4,278 |
-| [SW1037550612_E70-E90_M57TU2](./SW1037550612_E70-E90_M57TU2/) | 634 | 3,561 | 1,340 | 4,253 | 1,338 | 4,253 |
-| [V8T8_SWFL0000063E_F01_N57OL_EU5](./V8T8_SWFL0000063E_F01_N57OL_EU5/) | 447 | 3,430 | 1,059 | 4,120 | 1,059 | 4,120 |
-| [V8T8_SWFL00000640_F01_N57OL_EU3](./V8T8_SWFL00000640_F01_N57OL_EU3/) | 433 | 3,421 | 1,060 | 4,109 | 1,060 | 4,109 |
-| [V8T8_SWFL00000642_F01_N57TL](./V8T8_SWFL00000642_F01_N57TL/) | 442 | 3,365 | 1,065 | 4,062 | 1,065 | 4,062 |
-| [V8T8_SWFL00000736_F07_N57OL_EU5](./V8T8_SWFL00000736_F07_N57OL_EU5/) | 440 | 3,435 | 1,061 | 4,137 | 1,061 | 4,137 |
-| [V8T8_SWFL00000738_F07_N57TL](./V8T8_SWFL00000738_F07_N57TL/) | 439 | 3,343 | 1,068 | 4,048 | 1,068 | 4,048 |
-| [V8T8_SWFL00000BA7_F07_N57OL_EU3](./V8T8_SWFL00000BA7_F07_N57OL_EU3/) | 427 | 3,426 | 1,059 | 4,126 | 1,059 | 4,126 |
+| [SW1037397456_E90_N57](./SW1037397456_E90_N57/) | 492 | 3,750 | 1,176 | 4,468 | 1,165 | 4,468 |
+| [SW1037397572_F01_N57](./SW1037397572_F01_N57/) | 506 | 3,415 | 1,121 | 4,096 | 1,086 | 4,096 |
+| [SW1037399047_E90_M57TU2](./SW1037399047_E90_M57TU2/) | 648 | 3,896 | 1,390 | 4,600 | 1,387 | 4,600 |
+| [SW1037504248_E90_N57](./SW1037504248_E90_N57/) | 522 | 3,616 | 1,136 | 4,280 | 1,099 | 4,280 |
+| [SW1037504249_E90_N57](./SW1037504249_E90_N57/) | 527 | 3,559 | 1,119 | 4,217 | 1,076 | 4,217 |
+| [SW1037504251_E90_N57](./SW1037504251_E90_N57/) | 527 | 3,559 | 1,119 | 4,217 | 1,076 | 4,217 |
+| [SW1037504257_E90_N57](./SW1037504257_E90_N57/) | 522 | 3,616 | 1,136 | 4,280 | 1,099 | 4,280 |
+| [SW1037504982_F07_N57](./SW1037504982_F07_N57/) | 473 | 3,430 | 1,099 | 4,116 | 1,076 | 4,116 |
+| [SW1037513589_E70_M57TU2](./SW1037513589_E70_M57TU2/) | 638 | 3,629 | 1,336 | 4,363 | 1,331 | 4,363 |
+| [SW1037513590_E70_M57TU2](./SW1037513590_E70_M57TU2/) | 641 | 3,719 | 1,376 | 4,453 | 1,372 | 4,453 |
+| [SW1037514074_F07_N57](./SW1037514074_F07_N57/) | 492 | 3,433 | 1,106 | 4,135 | 1,074 | 4,135 |
+| [SW1037516282_E70-E90_M57TU2](./SW1037516282_E70-E90_M57TU2/) | 640 | 3,595 | 1,343 | 4,313 | 1,338 | 4,313 |
+| [SW1037523267_E70_M57TU2](./SW1037523267_E70_M57TU2/) | 650 | 3,561 | 1,328 | 4,254 | 1,323 | 4,254 |
+| [SW1037550611_E70_M57TU2](./SW1037550611_E70_M57TU2/) | 628 | 3,456 | 1,326 | 4,278 | 1,323 | 4,278 |
+| [SW1037550612_E70-E90_M57TU2](./SW1037550612_E70-E90_M57TU2/) | 654 | 3,561 | 1,343 | 4,253 | 1,338 | 4,253 |
+| [V8T8_SWFL0000063E_F01_N57OL_EU5](./V8T8_SWFL0000063E_F01_N57OL_EU5/) | 491 | 3,430 | 1,097 | 4,120 | 1,059 | 4,120 |
+| [V8T8_SWFL00000640_F01_N57OL_EU3](./V8T8_SWFL00000640_F01_N57OL_EU3/) | 476 | 3,421 | 1,097 | 4,109 | 1,060 | 4,109 |
+| [V8T8_SWFL00000642_F01_N57TL](./V8T8_SWFL00000642_F01_N57TL/) | 448 | 3,365 | 1,068 | 4,062 | 1,065 | 4,062 |
+| [V8T8_SWFL00000736_F07_N57OL_EU5](./V8T8_SWFL00000736_F07_N57OL_EU5/) | 482 | 3,435 | 1,096 | 4,137 | 1,061 | 4,137 |
+| [V8T8_SWFL00000738_F07_N57TL](./V8T8_SWFL00000738_F07_N57TL/) | 445 | 3,343 | 1,071 | 4,048 | 1,068 | 4,048 |
+| [V8T8_SWFL00000BA7_F07_N57OL_EU3](./V8T8_SWFL00000BA7_F07_N57OL_EU3/) | 468 | 3,426 | 1,093 | 4,126 | 1,059 | 4,126 |
 
 Every per-SW `README.md` repeats these counts for its own folder and lists every table and constant of the full v2.5 file. `tools/README.md` and `tools/edc17_locator/README.md` document scripts and have no definition index.
 
@@ -92,7 +92,7 @@ Every per-SW `README.md` repeats these counts for its own folder and lists every
 | **Full / research** | `*_v2.5.xdf` | Everything the locator found (~1,050-1,400 tables + ~4,000 constants), regrouped into 30 function-based folders with readable names. Symbol, function and confidence tier are in each description; suspect entries carry a `Size check: SUSPECT` note. |
 | **Original** | `*_v2.1.xdf` / `v1.0` | Unchanged previous release, kept for reference. |
 
-Why two editions: the full set contains many blank, disabled or mislabelled entries (about a third of all tables hold a single value in the stock file). `evidence/` shows the reason for each decision. Corrections reported by users take precedence over the automatic labels - v2.5 fixes the exhaust-backpressure torque limiter (`EngDem_trqLimPDiff_MAP`), which earlier releases labelled `ETCtl_qPoI1Min_MAP` on the N57 builds (thanks to Glen B Wilding and Ellis Preston for the reports).
+Why two editions: the full set contains many blank, disabled or mislabelled entries (about a third of all tables hold a single value in the stock file). `evidence/` shows the reason for each decision. Maps confirmed by an independent map finder or a confirmed sibling SW are added (`Confidence: confirmed-external` / `confirmed-sibling`, scaling copied from a same-kind map and marked unverified). Corrections reported by users take precedence over the automatic labels - v2.5 fixes the exhaust-backpressure torque limiter (`EngDem_trqLimPDiff_MAP`), which earlier releases labelled `ETCtl_qPoI1Min_MAP` on the N57 builds (thanks to Glen B Wilding and Ellis Preston for the reports).
 
 ## Notes on Coverage & Exclusions
 

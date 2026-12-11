@@ -31,7 +31,7 @@ table,VMD_trqThresPrp_CUR,VMD: Torque Threshold Prp Curve (2x1) [0x1F6BDE],verif
 table,EngPrt_facAPSPrv2_MAP,Ambient Pressure Overheat Protection Factor Map (9x9) [0x1C18A8],verified,CORE,
 table,EngPrt_facAPSPrv_MAP,Atmospheric Pressure Overheat Protection Factor Map (9x9) [0x1C1D1C],verified,research,values -0.08508..-0.01001 outside A2L 0..4
 table,EngPrt_factCACDsPrv_CUR,Charge Air Cooler Downstream Protection Factor (8x1) [0x1C1F50],verified,research,values -2..0 outside A2L 0..4
-table,EngPrt_trqLimDA_CUR,Engine Protection - Launch Torque Limit Curve (21x1) [0x1C1640],verified,CORE,
+table,EngPrt_trqLimDA_CUR,Engine Protection - Launch Torque Limit Curve (21x1) [0x1C1640],verified,CORE,externally confirmed
 table,EngPrt_facOvhtPrv_MAP,Engine Protection - Overheat Prevention Factor (7x7) [0x1C1E84],verified,CORE,
 table,EngPrt_facOvhtPrtRmp_CUR,Engine Protection - Overheat Ramp Factor (8x1) [0x1C1DD0],verified,CORE,
 table,EngPrt_tT31PrtOfs_CUR,Engine Protection - Pre-Turbine Temperature Offset (4x1) [0x1C1FD2],verified,research,fails on 6 builds
@@ -585,16 +585,16 @@ table,PCR_facRmpValDesCorQnt2_CUR,Boost Setpoint Ramp Slope Factor Qnt2 Curve (1
 table,PCR_facCByVlvRmp_CUR,Compressor Bypass Valve EOM Ramp Factor Curve (8x1) [0x1FC5FE],verified,CORE,
 table,PCR_facAirTempCtlACorLPEOM_CUR,Low Pressure Boost Control Air Temp EOM Curve (8x1) [0x1DEDB2],verified,research,values -0.07996..1.141 outside A2L 0..3
 table,PCR_facAirTempCtlAutLPCor_CUR,Low Pressure Boost Control Auto Air Temp Curve (8x1) [0x1DEDD4],verified,research,flat (single value: blank/disabled)
-table,PCR_rCtlBasAutLP_MAP,Low Pressure Boost Control Base Auto Map (6x6) [0x1DECDC],verified,research,flat (single value: blank/disabled)
+table,PCR_rCtlBasAutLP_MAP,Low Pressure Boost Control Base Auto Map (6x6) [0x1DECDC],verified,CORE,externally confirmed
 table,PCR_facEngTempCtlCorLP_CUR,Low Pressure Boost Control Engine Temp Factor Curve (6x1) [0x1DEDF2],verified,research,flat (single value: blank/disabled)
 table,PCR_facT1LP_MAP,Low Pressure Boost Controller Filter Factor Map (2x2) [0x1E5EC0],verified,research,flat (single value: blank/disabled)
 table,PCR_GovOnLP_CUR,Low Pressure Boost Governor Activation Curve (8x1) [0x1E5F40],verified,CORE,
 table,PCR_GovOffEOMLP_CUR,Low Pressure Boost Governor Off EOM Curve (8x1) [0x1E5EDA],verified,CORE,
 table,PCR_GovOnEOMLP_CUR,Low Pressure Boost Governor On EOM Curve (8x1) [0x1E5F1E],verified,CORE,
-table,PCR_pDesBasLPHiAltdEOMQnt1_MAP,Low Pressure Boost High Altitude EOM Qnt1 Map (12x12) [0x1E3FB8],verified,CORE,
-table,PCR_pDesBasLPHiAltdEOMQnt2_MAP,Low Pressure Boost High Altitude EOM Qnt2 Map (12x12) [0x1E410C],verified,CORE,
+table,PCR_pDesBasLPHiAltdEOMQnt1_MAP,Low Pressure Boost High Altitude EOM Qnt1 Map (12x12) [0x1E3FB8],verified,CORE,externally confirmed
+table,PCR_pDesBasLPHiAltdEOMQnt2_MAP,Low Pressure Boost High Altitude EOM Qnt2 Map (12x12) [0x1E410C],verified,CORE,externally confirmed
 table,PCR_facAirTempDesCorLP_CUR,Low Pressure Boost Setpoint Air Temp Factor Curve (3x1) [0x1E3BD6],verified,research,flat (single value: blank/disabled)
-table,PCR_pDesBasLP_MAP,Low Pressure Boost Setpoint Base Map (12x12) [0x1E42EC],verified,CORE,
+table,PCR_pDesBasLP_MAP,Low Pressure Boost Setpoint Base Map (12x12) [0x1E42EC],verified,CORE,externally confirmed
 table,PCR_facAirTempDesCorLPEOMQnt2_CUR,Low Pressure Boost Setpoint Temp Qnt2 Curve (4x1) [0x1E3B5E],verified,research,flat (single value: blank/disabled)
 table,PCR_nTrbChPrtOfs_CUR,Turbocharger Protection Speed Offset Curve (4x1) [0x1E0A3A],verified,research,fails on 7 builds
 table,PCR_facAirTempCtlCorEOM_CUR,Boost Control: Factor Air Temperature Control Correction EOM Curve (8x1) [0x1DC2D2],verified,research,values -0.0824..1.184 outside A2L 0..3
@@ -620,8 +620,8 @@ table,PCR_GovOffLP_CUR,Boost Control: Governor Off LP Curve (8x1) [0x1E5EFC],ver
 table,PCR_GovOnAirMsTst_CUR,Boost Control: Governor On Air Ms Test Curve (16x1) [0x1E541C],verified,CORE,
 table,PCR_GovOnEOM_CUR,Boost Control: Governor On EOM Curve (16x1) [0x1E545E],verified,CORE,
 table,PCR_pMaxDesValLP_MAP,Boost Control: Pressure Maximum Desired Value LP Map (12x13) [0x1E4886],verified,CORE,
-table,PCR_pMaxDvtLP_MAP,Boost Control: Pressure Maximum Dvt LP Map (2x2) [0x1E633C],verified,research,flat (single value: blank/disabled)
-table,PCR_pMinDvtLP_MAP,Boost Control: Pressure Minimum Dvt LP Map (4x4) [0x1E6378],verified,research,values -400..-250 outside A2L -130..3500
+table,PCR_pMaxDvtLP_MAP,Boost Control: Pressure Maximum Dvt LP Map (2x2) [0x1E633C],verified,CORE,externally confirmed
+table,PCR_pMinDvtLP_MAP,Boost Control: Pressure Minimum Dvt LP Map (4x4) [0x1E6378],verified,CORE,externally confirmed
 table,PCR_pMinDvt_MAP,Boost Control: Pressure Minimum Dvt Map (6x2) [0x1E6174],verified,research,values -400..-250 outside A2L -130..3500
 table,PCR_pTempCorBasLP_MAP,Boost Control: Pressure Temperature Correction Base LP Map (4x4) [0x1E4D04],verified,research,flat (single value: blank/disabled)
 table,PCR_pTempCorBasLPEOMQnt2_MAP,Boost Control: Pressure Temperature Correction Base LPEOM Qnt2 Map (4x4) [0x1E4CD0],verified,research,flat (single value: blank/disabled)
@@ -857,7 +857,7 @@ table,PFltLd_facNO2CnvCatLv_CUR,DPF Load: Factor NO2 Conversion Cat Lv Curve (8x
 table,PFltLd_facTempSimRgn_CUR,DPF Load: Factor Temperature Sim Rgn Curve (8x1) [0x1E6FC0],verified,research,values 0..1.2 outside A2L 0..1
 table,PFltLd_dmSotSimDynNCor_CUR,DPF Load: Mass Flow Sot Sim Dyn N Correction Curve (8x1) [0x1E6D96],verified,research,flat (single value: blank/disabled)
 table,PFltLd_dmSotSimRgnBas_CUR,DPF Load: Mass Flow Sot Sim Rgn Base Curve (7x1) [0x1E6E84],bracketed,research,tier bracketed
-table,PFltLd_mResFlwMeasAftRgn_MAP,DPF Load: Mass Res Flw Meas Aft Rgn Map (11x5) [0x1E700C],verified,CORE,
+table,PFltLd_mResFlwMeasAftRgn_MAP,DPF Load: Mass Res Flw Meas Aft Rgn Map (11x5) [0x1E700C],verified,CORE,externally confirmed
 table,PFltLd_mSotMeas_MAP,DPF Load: Mass Sot Meas Map (5x14) [0x1E6B1E],verified,CORE,
 table,PFltLd_rLmbdStat_MAP,DPF Load: Ratio Lmbd Stat Map (8x8) [0x1E70F8],verified,CORE,
 table,PFltLd_rO2SimRgn_MAP,DPF Load: Ratio O2 Sim Rgn Map (8x8) [0x1E738C],verified,CORE,
@@ -920,7 +920,7 @@ table,FanCtl_nSetGbxOil_MAP,Fan Target Speed Gearbox Oil Map (8x4) [0x1C2EC8],ve
 table,FanCtl_nSetPntTrailer_MAP,Fan Target Speed Trailer Towing Map (10x4) [0x1C2F6C],verified,CORE,
 table,ACCtl_trqFastLim_MAP,ACCtl: Torque Fast Limit Map (8x8) [0x19DC8C],verified,CORE,
 table,ACCtl_trqTEngLimTrailer_MAP,ACCtl: Torque T Engine Limit Trailer Map (3x5) [0x19DD34],verified,research,values 0..45 outside A2L 0..40
-table,StSys_nStrtCutOutMSA_MAP,Auto Start-Stop Cut-Out Speed Map (8x8) [0x1F51F8],verified,research,fails on 7 builds
+table,StSys_nStrtCutOutMSA_MAP,Auto Start-Stop Cut-Out Speed Map (8x8) [0x1F51F8],verified,research,fails on 5 builds
 table,StSys_nStrtTipMaxMSA_MAP,Auto Start-Stop Tip-Start Max Speed (8x8) [0x1F5500],verified,research,fails on 7 builds
 table,StSys_trqStrtBas_MAP,Base Starting Torque Map (10x8) [0x1F5418],verified,CORE,
 table,GlwCtl_facGlwEngRunBase_CUR,Engine Running Glow Base Factor Curve (8x1) [0x1C36C6],verified,CORE,
@@ -1064,6 +1064,9 @@ table,EMDmp_stPwrStgDis_CA,EMDmp: State Pwr Stg Dis (1x1) [0x1BC6F3],verified,re
 table,FMA_qAdapIni_GMAP,FMA: Quantity Adap Init Map (8x8) [0x1C2D16],sibling-matched,research,tier sibling-matched; values -7.72..251.7 outside A2L -40..40
 table,FMA_qAdapIni_X_AXIS,Axis - FMA: Quantity Adap Init (X) (4x1) [0x1C274E],verified,CORE,
 table,FMA_qAdapIni_Y_AXIS,Axis - FMA: Quantity Adap Init (Y) (4x1) [0x1C2760],verified,CORE,
+table,,Boost Actuator Pilot Duty Map 6 (8x8) [0x1DC68C],confirmed-sibling,CORE,externally confirmed
+table,,Boost Pressure Limit Map (10x13) [0x1E0AE6],confirmed-sibling,CORE,externally confirmed
+table,,Rail Pressure Target Map 1 (16x16) [0x1EE668],confirmed-sibling,CORE,externally confirmed
 constant,APP_swtPlaChkEna_C,Accelerator Brake Plausibility Check Enable Switch [0x19F251],verified,CORE,
 constant,APP_PlaBrkDetDeb,Accelerator Brake Plausibility High-to-Low Debounce Time [0x19F278],verified,CORE,
 constant,APP_trqBrkLow_C,Accelerator Brake Plausibility Lower Torque Threshold [0x19F28C],verified,CORE,

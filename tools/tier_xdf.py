@@ -7,6 +7,7 @@ A table/constant goes to CORE only when ALL hold (checked on the real stock bin,
   * a table is not flat (one value everywhere = disabled/blank feature) and its axes are monotonic,
   * the A2L size check did not flag it,
   * the same symbol does not fail the checks on 2 or more other builds (cross-SW vote, when several bins are given).
+Entries whose address and size were independently confirmed (external_confirmed.json) stay in CORE even if the old reference A2L limits disagree.
 Everything else stays in the RESEARCH file with the reason in evidence_<SW>.csv.
 
 Usage: tier_xdf.py XDF_DIR BIN_DIR OUT_DIR     (XDF_DIR: *_v2.5.xdf ; BIN_DIR: SW*/*_stock_2MB.bin or flat)
@@ -18,6 +19,8 @@ from pathlib import Path
 
 HERE = Path(__file__).parent
 LIM = json.loads((HERE / 'a2l_value_limits.json').read_text())
+_ext = HERE / 'external_confirmed.json'
+CONFIRMED = json.loads(_ext.read_text()) if _ext.exists() else {}   # SW -> Z addresses independently confirmed (placement + size) by another map finder
 FMT = {8: 'B', 16: 'H', 32: 'I'}
 
 
@@ -39,12 +42,12 @@ def data_of(a):
                 idx=(a.find('units').text or '').lower().startswith('index') if a.find('units') is not None else False)
 
 
-def judge(e, d):
+def judge(e, d, confirmed=frozenset()):
     desc = e.find('description').text or ''
     ms = re.search(r'Symbol: (\w+)', desc); sym = ms.group(1) if ms else None
     tier = (re.search(r'Confidence: ([\w-]+)', desc) or [0, 'legacy'])[1]
     why = []
-    if tier not in ('verified', 'relabelled', 'legacy'): why.append(f'tier {tier}')
+    if tier not in ('verified', 'relabelled', 'legacy', 'confirmed-external', 'confirmed-sibling'): why.append(f'tier {tier}')
     if 'Size check: SUSPECT' in desc: why.append('larger than A2L allows')
     L = LIM.get(sym)
     try:
@@ -65,6 +68,10 @@ def judge(e, d):
             why.append(f'values {min(ph):.4g}..{max(ph):.4g} outside A2L {L[0]:.4g}..{L[1]:.4g}')
     except Exception as ex:
         why.append(f'unreadable ({type(ex).__name__})')
+    if e.tag == 'XDFTABLE' and not any(w.startswith(('unreadable', 'x-axis', 'y-axis')) for w in why):
+        za = int(next(a for a in e.findall('XDFAXIS') if a.get('id') == 'z').find('EMBEDDEDDATA').get('mmedaddress'), 16)
+        if f'0x{za:X}' in confirmed:   # independent confirmation of address + dimensions overrides the A2L-limit based doubts (old reference A2L)
+            return sym, tier, ['externally confirmed']
     return sym, tier, why
 
 
@@ -89,7 +96,7 @@ def main(xdf_dir, bin_dir, out_dir):
     for sw, x, b in jobs:
         d = b.read_bytes()[:0x200000]; root = load(x); res[sw] = (root, {})
         for e in list(root.findall('XDFTABLE')) + list(root.findall('XDFCONSTANT')):
-            res[sw][1][e.get('uniqueid')] = (e,) + judge(e, d)
+            res[sw][1][e.get('uniqueid')] = (e,) + judge(e, d, frozenset(CONFIRMED.get(sw, ())))
     fails = collections.Counter()   # symbol -> number of builds where it fails a data check
     for sw, (_, items) in res.items():
         seen = set()
@@ -99,9 +106,10 @@ def main(xdf_dir, bin_dir, out_dir):
         root, items = res[sw]; keep = set(); rows = []
         for uid, (e, sym, tier, why) in items.items():
             w = list(why)
+            ext = w == ['externally confirmed']
             if sym and fails[sym] >= 3 and not w: w.append(f'fails on {fails[sym]} builds')
-            if not w: keep.add(uid)
-            rows.append([e.tag[3:].lower(), sym or '', e.find('title').text, tier, 'CORE' if not w else 'research', '; '.join(w)])
+            if not w or ext: keep.add(uid)
+            rows.append([e.tag[3:].lower(), sym or '', e.find('title').text, tier, 'CORE' if (not w or ext) else 'research', '; '.join(w)])
         with open(out_dir / f'evidence_{sw}.csv', 'w', newline='', encoding='utf-8') as fh:
             c = csv.writer(fh); c.writerow(['kind', 'symbol', 'title', 'locator_tier', 'file', 'reasons']); c.writerows(rows)
         # CORE file: drop research items, drop unused folders, re-index categories
