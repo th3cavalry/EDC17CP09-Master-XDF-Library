@@ -12,6 +12,10 @@ Standalone, generic Python 3.10+ tools for generating and validating TunerPro `.
 | [`edc17_locator/`](./edc17_locator/) | Stdlib seed-and-extend A2L parameter locator (`locate.py`) with built-in TriCore TC1.3 decoder, DP struct matcher, findings workbook generator, and `--evaluate` accuracy self-checks |
 | [`edc17_locator/batch.py`](./edc17_locator/batch.py) | Two-stage batch over several SW reads: stage 1 locator on every read, then stage 2 sibling matching (a parameter placed in one SW is copied into another when its bytes + context occur exactly once there, 3+ siblings agree, and structure/alignment/load width check out); extends each SW's XDF, refreshes its README, and writes a cross-SW `A2L_vs_XDF_by_SW.xlsx` (missing parameters per SW + reverse-engineering targets) |
 | [`validate_xdf.py`](./validate_xdf.py) | Strict XDF-vs-binary validator (AST-safe equation checker, calibration bounds, zero Z-data overlaps, zero real axis-vs-Z collisions, natural 16/32-bit alignment, Bosch header & monotonic-axis checks, duplicate symbol & unused category checks) |
+| [`regroup_xdf.py`](./regroup_xdf.py) | Regroups an XDF into 30 function-based folders, expands Bosch symbols into readable titles (`a2l_translations_en.json` + mechanical expansion), moves symbol/tier into descriptions, adds the A2L size check (`a2l_axis_limits.json`) and can restore dropped legacy tables (`--restore`) |
+| [`tier_xdf.py`](./tier_xdf.py) | Judges every table/constant against its stock bin (A2L value limits in `a2l_value_limits.json`, flat/blank, axis order, size check, cross-SW failures) and writes a CORE XDF plus an evidence CSV per SW. Bins are only read, never copied |
+| [`fix_trqlimpdiff.py`](./fix_trqlimpdiff.py) | One-off correction: relabels the exhaust-backpressure torque limiter that older releases called `ETCtl_qPoI1Min_MAP` (Nm / rpm / hPa) |
+| `a2l_axis_limits.json`, `a2l_value_limits.json` | Derived per-symbol maximum axis points and value ranges from the Bosch reference A2L (numbers only, no A2L content) |
 | `a2l_translations_en.json` | Verified English titles and descriptions for Bosch A2L symbols |
 | `requirements.txt` | Optional dependencies (`openpyxl` for `.xlsx` reports; core tools require Python 3.10+ stdlib only) |
 
@@ -42,3 +46,10 @@ python3 tools/validate_xdf.py out/SW1037XXXXXX_located.xdf /path/to/my_2mb_flash
 ```
 
 `validate_xdf.py` returns exit code `0` only when every check passes (`0` out-of-bounds, `0` Z-data overlaps, `0` real axis-vs-Z collisions, `0` misaligned 16/32-bit entries, `0` duplicate Bosch symbols, `0` header mismatches, `0` non-monotonic/constant axes, `0` bad/scientific equations, `0` bad/unused categories, `0` duplicate UIDs). Shared `AXIS_PTS` tables (`{shared axis}`) referencing the same bytes as their consumer maps' X/Y axes are counted separately as `SharedAxisRefs`.
+
+### 4. Build the friendly full + CORE editions
+
+```bash
+python3 tools/regroup_xdf.py in_v2.1.xdf out_v2.5.xdf --version v2.5          # folders, readable names, size check
+python3 tools/tier_xdf.py xdf_dir/ bins_dir/ out/                              # *_CORE_v2.5.xdf + evidence_<SW>.csv (needs your stock bins)
+```

@@ -2,6 +2,8 @@
 
 **Definition File:** [`BMW_EDC17CP09_SW1037397572_F01_N57_v2.1.xdf`](./BMW_EDC17CP09_SW1037397572_F01_N57_v2.1.xdf)
 
+**Editions (v2.5):** [`BMW_EDC17CP09_SW1037397572_F01_N57_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037397572_F01_N57_CORE_v2.5.xdf) - **start here**, 464 tables + 3415 constants that pass checks against the stock calibration | [`BMW_EDC17CP09_SW1037397572_F01_N57_v2.5.xdf`](./BMW_EDC17CP09_SW1037397572_F01_N57_v2.5.xdf) - full / research edition, everything we located (1086 tables + 4096 constants), friendly folders | the original unsorted file is kept alongside for reference.
+
 > **Disclaimer:** This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.
 
 ## Compatibility
@@ -30,6 +32,7 @@
 
 ## Changelog
 
+- **v2.5 (2026-12-11):** Friendlier layout and evidence-based editions. New **full** file (`*_v2.5.xdf`): same definitions as v2.1, regrouped into 30 function-based folders with readable titles; the Bosch symbol, function and confidence tier moved into the description; entries larger than the Bosch A2L allows carry a `Size check: SUSPECT` note. New **CORE** file (`*_CORE_v2.5.xdf`): only entries that pass checks against this SW's stock calibration (verified placement, values inside the A2L limits, not blank/flat, axes in order) - **464 tables + 3415 constants** of 1086 + 4096; every decision and its reason is listed in [`evidence/evidence_SW1037397572_F01_N57.csv`](../evidence/evidence_SW1037397572_F01_N57.csv). Data addresses and scaling are unchanged except where noted. **Fix:** the exhaust-backpressure torque limiter (`EngDem_trqLimPDiff_MAP`, Nm / rpm / hPa) was mislabelled `ETCtl_qPoI1Min_MAP` (mg/hub) and mis-scaled in this SW; corrected (reported with WinOLS evidence by Glen B Wilding, confirmed against the stock bin).
 - **v2.1 (2026-12-10):** Added 99 sibling-matched Bosch A2L definitions (stage 2 of `edc17_locator`: unique byte-context match from sibling SW placements, verified for structure, alignment and firmware load width). TriCore RE audit: removed 7 constant(s) contradicted by TriCore firmware load widths; confirmed copy order on 2 identical-copy tables via TriCore code analysis; recovered 1 missing Bosch A2L table(s) via TriCore code matching.
 - **v2.0 (2026-12-10):** Rebuilt with the patched `edc17_locator` engine (verified 0-mismatch TC1.3 TriCore decoder + A9 struct-chain DP alignment + gap alignment), expanding coverage ~4x-5x per SW with confidence tiers (`verified`, `bracketed`, `gap-aligned`). Resolved legacy symbol conflicts and mislabels (including `Rail_MeUnCtlPKp*` and `Tra_trqMaxGear*`), enforced full record+axis non-overlap and duplicate-symbol guards, and cleanly separated non-overlapping non-A2L/DFES tables. Validated with hardened `tools/validate_xdf.py` (`0` errors).
 - **v1.6 (2026-12-10):** Final `v1.x` audit cleanup — removed emissions/DTC-disable text, fixed DFES descriptions, standardized signedness/scaling on mismatched maps, and validated with AST-safe validator.

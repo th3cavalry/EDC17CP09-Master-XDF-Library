@@ -22,6 +22,7 @@
 
 ## Changelog
 
+- **v2.5 (2026-12-11):** Friendlier layout and evidence-based editions. New **full** file (`*_v2.5.xdf`): same definitions as v2.1, regrouped into 30 function-based folders with readable titles; the Bosch symbol, function and confidence tier moved into the description; entries larger than the Bosch A2L allows carry a `Size check: SUSPECT` note. New **CORE** file (`*_CORE_v2.5.xdf`): only entries that pass checks against this SW's stock calibration (verified placement, values inside the A2L limits, not blank/flat, axes in order) - **443 tables + 3430 constants** of 1076 + 4116; every decision and its reason is listed in [`evidence/evidence_SW1037504982_F07_N57.csv`](../evidence/evidence_SW1037504982_F07_N57.csv). Data addresses and scaling are unchanged except where noted. **Fix:** the exhaust-backpressure torque limiter (`EngDem_trqLimPDiff_MAP`, Nm / rpm / hPa) was mislabelled `ETCtl_qPoI1Min_MAP` (mg/hub) and mis-scaled in this SW; corrected (reported with WinOLS evidence by Glen B Wilding, confirmed against the stock bin).
 - **v1.0 (2026-12-11):** Initial release built with `edc17_locator` (Stage 1 TriCore A9/code-ref + Stage 2 14-SW sibling-matched cross-reference + Capstone copy-order confirmation, 2 copy-order confirmed). Verified against factory `SW 1037504982` (`O_78SS-00000C40-052`) 2 MB flash read contributed by Bogdan Ionut (`0` validator errors). Includes verified EPM/CKP/CMP, RailP (3.3 V ADC scale), MeUn, PCV, and Piezo CRI3 injector definitions.
 
 ## Tables (1,076)

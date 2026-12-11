@@ -8,7 +8,7 @@ Open TunerPro XDF definition library and standalone generator tooling for BMW Bo
 
 ## Disclaimer and Policy
 
-- **Work in progress:** Definitions are currently at `v2.3` and under active refinement. Every A2L entry includes its confidence tier (`verified`, `bracketed`, `gap-aligned`, or `sibling-matched`); non-A2L legacy tables are separated into their own category.
+- **Work in progress:** Definitions are currently at `v2.5` (CORE + full editions) and under active refinement. Every A2L entry includes its confidence tier (`verified`, `bracketed`, `gap-aligned`, or `sibling-matched`); non-A2L legacy tables are separated into their own category.
 - **No liability / use at your own risk:** We assume no liability for any damage to your ECU, engine, drivetrain, or vehicle. Use these files strictly at your own risk.
 - **Verify before flashing:** Always verify table addresses, axis values, units, and data against your own stock flash read before making any edits, and ensure valid Bosch checksums before flashing.
 - **No tuning or emissions removal support:** We will not help with any tuning or emissions removal. Requests for tunes, file editing, DPF/EGR/SCR/AdBlue deletes, or emissions bypasses will not be answered.
@@ -20,14 +20,15 @@ The repository root contains:
 
 - `README.md` — library overview, policy, and SW compatibility index
 - [`LICENSE`](./LICENSE) — Dual Copyleft license overview & third-party copyright/trademark notice (`tools/` under [`GPL-3.0`](./tools/LICENSE); XDFs, translations & docs under [`CC BY-SA 4.0`](./LICENSE-DATA))
+- [`evidence/`](./evidence/) — one CSV per SW: every table/constant, whether it is in CORE or research-only, and why
 - [`tools/`](./tools/) — standalone stdlib Python locator (`edc17_locator/locate.py`) and strict validator (`validate_xdf.py`) to build and verify an XDF for any EDC17CP09 SW binary using your own Bosch A2L + HEX reference
 - One folder per supported software version, containing:
-  - The TunerPro definition file (`BMW_EDC17CP09_SW<sw>_<chassis>_<engine>_v2.1.xdf`)
+  - The TunerPro definition files: `..._CORE_v2.5.xdf` (**start here**), `..._v2.5.xdf` (full, regrouped) and the original `..._v2.1.xdf` (or `v1.0`) kept for reference
   - A per-version `README.md` listing compatible hardware/software IDs, covered vehicles, changelog, and the complete index of every table and constant
 
 All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`) inside the calibration region (`0x180000`–`0x1FE900`), covering **24,535 tables + 88,925 constants = 113,460 structurally validated definitions** across 21 definitions (15 E/F-series SWs + 6 unified F-series `V8T8` layouts covering all 25 PSdZData variants) (`0` validator errors; see the per-tier accuracy note below).
 
-## Available Definitions (`v2.3`)
+## Available Definitions (`v2.5`; counts are the full edition, CORE counts in each folder's README)
 
 | Software ID (SW) | Bosch HW | Engine | Vehicles | Tables | Constants | Version | Folder |
 | :--- | :--- | :--- | :--- | ---: | ---: | :--- | :--- |
@@ -53,18 +54,29 @@ All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`
 | `O_78T8-00000642-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 740d / 740d xDrive (F01/F02, ECE, EU5, 2009-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,065 | 4,062 | v1.0 | [V8T8_SWFL00000642_F01_N57TL](./V8T8_SWFL00000642_F01_N57TL/) |
 | `O_78T8-00000738-012` | `DDE73a` | N57D30T0 (Twin-Turbo) | BMW 535d Gran Turismo / 535d xDrive GT (F07, ECE, EU5, 2010-2012, RWD/AWD, AT — LHD & RHD) (3 SWFL variants) | 1,068 | 4,048 | v1.0 | [V8T8_SWFL00000738_F07_N57TL](./V8T8_SWFL00000738_F07_N57TL/) |
 
+## Which file should I open?
+
+| Edition | File | What it is |
+| :--- | :--- | :--- |
+| **CORE** (recommended) | `*_CORE_v2.5.xdf` | Only entries that pass checks against that SW's stock calibration: verified placement, values inside the Bosch A2L limits, not blank/flat, axes in order, not larger than the A2L allows. Roughly 470-640 tables per SW. Passing means *plausible*, not proven used - always verify. |
+| **Full / research** | `*_v2.5.xdf` | Everything the locator found (~1,050-1,400 tables + ~4,000 constants), regrouped into 30 function-based folders with readable names. Symbol, function and confidence tier are in each description; suspect entries carry a `Size check: SUSPECT` note. |
+| **Original** | `*_v2.1.xdf` / `v1.0` | Unchanged previous release, kept for reference. |
+
+Why two editions: the full set contains many blank, disabled or mislabelled entries (about a third of all tables hold a single value in the stock file). `evidence/` shows the reason for each decision. Corrections reported by users take precedence over the automatic labels - v2.5 fixes the exhaust-backpressure torque limiter (`EngDem_trqLimPDiff_MAP`), which earlier releases labelled `ETCtl_qPoI1Min_MAP` on the N57 builds (thanks to Glen B Wilding and Ellis Preston for the reports).
+
 ## Notes on Coverage & Exclusions
 
 - **Included:** Inline and shared-axis `MAP` and `CURVE` tables, `VAL_BLK` arrays, standalone `AXIS_PTS` (`{shared axis}`), `VALUE` scalar constants, plus verified non-overlapping `DFES` / legacy tables.
 - **Excluded from XDF:** Per-DTC Bosch A2L arrays (`DFES_*`, `DFC_*`, `DINH_*`, `DDRC_*`, `DSCHED_*` — slot counts differ between builds) and `FLOAT32_IEEE` parameters (reported in `edc17_locator`'s findings workbook only).
 - **Accuracy by confidence tier:** `0` validator errors means the files are structurally sound (bounds, alignment, headers, axes, overlaps), not that every name is on the right table. Measured on the 14 factory bins with `edc17_locator`'s independent checks: `verified` ~98.4%, `bracketed` ~93% (89–92% on N57), `gap-aligned` ~94%, `sibling-matched` ~98.7% (hold-out). Treat lower tiers with more care and always verify against your own read.
 - **Identical-copy series:** Byte-for-byte identical series tables (e.g. `IVCtl_uSetPress*`) are tagged `{copy order unconfirmed}`.
+- **Stock-bin checks (v2.5):** CORE and the `Size check` notes come from comparing each entry with its stock bin and the Bosch A2L limits (`tools/tier_xdf.py`). Real values outside the A2L range, flat tables and oversize placements are signs of a mislabelled or mis-scaled entry; they stay in the full edition with the reason recorded in `evidence/`. These checks cannot prove a map is used by the ECU.
 - **Translations:** English names/descriptions are applied where verified in `tools/a2l_translations_en.json`; remaining entries retain their original Bosch A2L descriptions.
 
 ## Basic Usage
 
 1. Read your ECU's 2 MB internal PFlash (`TC1796`) and confirm your exact Bosch SW number (`1037xxxxxx`).
-2. Open the matching `v2.1` `.xdf` file in **TunerPro** alongside your stock 2 MB binary (if you have a 4 MB combined bench read, the internal PFlash is the first 2 MB).
+2. Open the matching `_CORE_v2.5.xdf` file in **TunerPro** (use the full `_v2.5.xdf` if you need entries CORE leaves out) alongside your stock 2 MB binary (if you have a 4 MB combined bench read, the internal PFlash is the first 2 MB).
 3. If your SW is not listed above, generate a definition using your own Bosch A2L + HEX reference with [`tools/edc17_locator/locate.py`](./tools/edc17_locator/) and verify it with [`tools/validate_xdf.py`](./tools/validate_xdf.py).
 4. Always verify values and axes against your stock read and ensure valid Bosch checksums before flashing.
 

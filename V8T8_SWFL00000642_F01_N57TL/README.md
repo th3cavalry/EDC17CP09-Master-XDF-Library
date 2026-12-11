@@ -2,6 +2,8 @@
 
 **Definition File:** [`BMW_EDC17CP09_V8T8_SWFL00000642_F01_N57TL_v1.0.xdf`](./BMW_EDC17CP09_V8T8_SWFL00000642_F01_N57TL_v1.0.xdf)
 
+**Editions (v2.5):** [`BMW_EDC17CP09_V8T8_SWFL00000642_F01_N57TL_CORE_v2.5.xdf`](./BMW_EDC17CP09_V8T8_SWFL00000642_F01_N57TL_CORE_v2.5.xdf) - **start here**, 442 tables + 3365 constants that pass checks against the stock calibration | [`BMW_EDC17CP09_V8T8_SWFL00000642_F01_N57TL_v2.5.xdf`](./BMW_EDC17CP09_V8T8_SWFL00000642_F01_N57TL_v2.5.xdf) - full / research edition, everything we located (1065 tables + 4062 constants), friendly folders | the original unsorted file is kept alongside for reference.
+
 > **Disclaimer:** This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.
 
 ## Compatibility
@@ -36,6 +38,7 @@
 
 ## Changelog
 
+- **v2.5 (2026-12-11):** Friendlier layout and evidence-based editions. New **full** file (`*_v2.5.xdf`): same definitions as v2.1, regrouped into 30 function-based folders with readable titles; the Bosch symbol, function and confidence tier moved into the description; entries larger than the Bosch A2L allows carry a `Size check: SUSPECT` note. New **CORE** file (`*_CORE_v2.5.xdf`): only entries that pass checks against this SW's stock calibration (verified placement, values inside the A2L limits, not blank/flat, axes in order) - **442 tables + 3365 constants** of 1065 + 4062; every decision and its reason is listed in [`evidence/evidence_V8T8_SWFL00000642_F01_N57TL.csv`](../evidence/evidence_V8T8_SWFL00000642_F01_N57TL.csv). Data addresses and scaling are unchanged except where noted. **Fix:** the exhaust-backpressure torque limiter (`EngDem_trqLimPDiff_MAP`, Nm / rpm / hPa) was mislabelled `ETCtl_qPoI1Min_MAP` (mg/hub) and mis-scaled in this SW; corrected (reported with WinOLS evidence by Glen B Wilding, confirmed against the stock bin).
 - **v1.0 (2026-12-11):** Initial release built from BMW PSdZData `F001-12-07-450-FS` (`V8T8` / `swfl_0000063d`) using `edc17_locator` stage 1 (TC1.3 decoder + A9 struct DP + load-width guard) + stage 2 sibling matching (`+111` sibling-matched from 14 factory SWs) + TriCore code confirmation on `2` identical-copy tables. Verified `0` errors across all 3 compatible variants.
 
 ## Complete Table List (1065 Tables)
