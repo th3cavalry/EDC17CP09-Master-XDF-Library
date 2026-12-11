@@ -2,7 +2,7 @@
 
 **Definition File:** [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.1.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.1.xdf)
 
-**Editions (v2.5):** [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf) - **start here**, 626 tables + 3719 constants that pass checks against the stock calibration | [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf) - full / research edition, everything we located (1372 tables + 4453 constants), friendly folders | the original unsorted file is kept alongside for reference.
+**Editions (v2.5):** [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf) - **start here**, 640 tables + 3719 constants that pass checks against the stock calibration | [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf) - full / research edition, everything we located (1376 tables + 4453 constants), friendly folders | the original unsorted file is kept alongside for reference.
 
 > **Disclaimer:** This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.
 
@@ -12,8 +12,8 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 
 | Edition | File | Tables | Constants | Total | Folders |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| CORE v2.5 (start here) | [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf) | 626 | 3,719 | 4,345 | 30 |
-| Full v2.5 (regrouped, all located entries) | [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf) | 1,372 | 4,453 | 5,825 | 30 |
+| CORE v2.5 (start here) | [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_CORE_v2.5.xdf) | 640 | 3,719 | 4,359 | 30 |
+| Full v2.5 (regrouped, all located entries) | [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.5.xdf) | 1,376 | 4,453 | 5,829 | 30 |
 | Original release (unsorted folders) | [`BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.1.xdf`](./BMW_EDC17CP09_SW1037513590_E70_M57TU2_v2.1.xdf) | 1,372 | 4,453 | 5,825 | 198 |
 
 ## Compatibility
@@ -34,17 +34,18 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 
 ## Definition Summary (`v2.5`, full edition)
 
-- **Tables (Maps, Curves, Arrays, Shared Axes, Legacy):** 1372
+- **Tables (Maps, Curves, Arrays, Shared Axes, Legacy):** 1376
 - **Scalar Constants:** 4453
-- **Total Definitions:** 5825
+- **Total Definitions:** 5829
 - **Bosch A2L Placement Breakdown:** `4971` verified, `513` bracketed, `120` gap-aligned, `169` sibling-matched (TriCore A9 modules: `877`, traced code loads: `9804`)
 - **Non-overlapping Non-A2L Legacy / DFES Tables Preserved:** 50 tables, 1 constants
-- **CORE edition (`_CORE_v2.5.xdf`):** 626 tables + 3719 constants pass the stock-bin checks; the other 746 tables + 734 constants are research-only (reasons in [`evidence/evidence_SW1037513590_E70_M57TU2.csv`](../evidence/evidence_SW1037513590_E70_M57TU2.csv))
+- **CORE edition (`_CORE_v2.5.xdf`):** 640 tables + 3719 constants pass the stock-bin checks; the other 736 tables + 734 constants are research-only (reasons in [`evidence/evidence_SW1037513590_E70_M57TU2.csv`](../evidence/evidence_SW1037513590_E70_M57TU2.csv))
 - **Validator Status (`tools/validate_xdf.py`):** the `v2.1` file passes with 0 errors; the v2.5 files keep the same addresses and data definitions (only names, descriptions and folders differ) and were re-checked for schema, unique IDs and category references. The tier breakdown above is from the `v2.1` locator run.
 
 ## Changelog
 
 - **v2.5 (2026-12-11):** Friendlier layout and evidence-based editions. New **full** file (`*_v2.5.xdf`): same definitions as v2.1, regrouped into 30 function-based folders with readable titles; the Bosch symbol, function and confidence tier moved into the description; entries larger than the Bosch A2L allows carry a `Size check: SUSPECT` note. New **CORE** file (`*_CORE_v2.5.xdf`): only entries that pass checks against this SW's stock calibration (verified placement, values inside the A2L limits, not blank/flat, axes in order) - **626 tables + 3719 constants** of 1372 + 4453; every decision and its reason is listed in [`evidence/evidence_SW1037513590_E70_M57TU2.csv`](../evidence/evidence_SW1037513590_E70_M57TU2.csv). Data addresses and scaling are unchanged except where noted.
+- **v2.5 addendum (2026-12-11):** 4 map(s) added whose address and size were confirmed in the stock bin (axes ascending) and by an independent map finder or by a confirmed sibling SW (`Confidence: confirmed-external` / `confirmed-sibling`; scaling copied from a same-kind map, unverified). Added maps are in both the full and the CORE file.
 - **v2.1 (2026-12-10):** Added 169 sibling-matched Bosch A2L definitions (stage 2 of `edc17_locator`: unique byte-context match from sibling SW placements, verified for structure, alignment and firmware load width). Removed tuning-change notes from 1 legacy descriptions (factory values are unchanged). TriCore RE audit: removed 3 constant(s) contradicted by TriCore firmware load widths; confirmed copy order on 26 identical-copy tables via TriCore code analysis; recovered 2 missing Bosch A2L table(s) via TriCore code matching.
 - **v2.0 (2026-12-10):** Rebuilt with the patched `edc17_locator` engine (verified 0-mismatch TC1.3 TriCore decoder + A9 struct-chain DP alignment + gap alignment), expanding coverage ~4x-5x per SW with confidence tiers (`verified`, `bracketed`, `gap-aligned`). Resolved legacy symbol conflicts and mislabels (including `Rail_MeUnCtlPKp*` and `Tra_trqMaxGear*`), enforced full record+axis non-overlap and duplicate-symbol guards, and cleanly separated non-overlapping non-A2L/DFES tables. Validated with hardened `tools/validate_xdf.py` (`0` errors).
 - **v1.6 (2026-12-10):** Final `v1.x` audit cleanup — removed emissions/DTC-disable text, fixed DFES descriptions, standardized signedness/scaling on mismatched maps, and validated with AST-safe validator.
@@ -55,7 +56,7 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 - **v1.1 (2026-12-10):** Added English translations to Bosch A2L tables and deep binary validation.
 - **v1.0 (2026-12-10):** Initial release.
 
-## Complete Table List (1372 Tables)
+## Complete Table List (1376 Tables)
 
 | Table Name | Category | Location (Z / Axes) | Size | Description |
 | :--- | :--- | :--- | :--- | :--- |
@@ -267,12 +268,14 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 | Engine Demand - Torque Limit by Exhaust Backpressure (8x11) [0x1B0CD2] | Driver demand & torque coordination | `0x1B0CD2` X:`0x1B0CC2` Y:`0x1B0CAC` | 8x11 | Symbol: EngDem_trqLimPDiff_MAP / Function: EngDem_TrqLimCoord / Confidence: verified -- Maximum engine torque (Nm) as a function of engine speed (rpm) and exhaust backpressure (hPa). Bosch A2L text: "Begrenzungsmoment aufgrund Abgasgegendruck" Verify before editing. |
 | Engine Demand: Torque Limit P Flt Ovld Map (11x12) [0x1B0E0E] | Driver demand & torque coordination | `0x1B0E0E` X:`0x1B0DF8` Y:`0x1B0DE0` | 11x12 | Symbol: EngDem_trqLimPFltOvld_MAP / Function: EngDem_TrqLimCoord / Confidence: verified / name auto-expanded from symbol -- Verify before editing. |
 | Engine Protection: Torque Limit Map (4x16) [0x1B1100] | Engine protection & limiters | `0x1B1100` X:`0x1B10F8` Y:`0x1B10D8` | 4x16 | Symbol: EngPrt_trqLim_MAP / Function: EngPrt_PrtLimMech / Confidence: verified / name auto-expanded from symbol -- Bosch A2L text: "Anfahrdrehmomentenbegrenzungskennlinie bei geschlossenem Verdichterbypass" Verify before editing. |
+| Pulling-Away Torque Limit Curve (21x1) [0x1B11AC] | Engine protection & limiters | `0x1B11AC` X:`0x1B1182` Y:`0x1B1180` | 21x1 | Confidence: confirmed-sibling / Placement and size confirmed: same axis bytes as the confirmed map at 0x1B39B0 in SW1037550612_E70-E90_M57TU2. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037550612_E70-E90_M57TU2 - unverified, check units and factors against your stock read. Verify before editing. |
 | Torque limiter - Operating Mode / Gear Matrix #2 (4x21) [0x1B120E] | Legacy maps (non-A2L, verify) | `0x1B120E` X:`0x1B1206` | 4x21 | Multi-mode torque limiter matrix #2 (Nm). [Non-A2L legacy entry; verify against stock read before editing.] |
 | Engine Protection: Torque N Correction Curve (21x1) [0x1B12E2] | Engine protection & limiters | `0x1B12E2` X:`0x1B12B8` | 21x1 | Symbol: EngPrt_trqNCor_CUR / Function: EngPrt_PrtLimMech / Confidence: verified / name auto-expanded from symbol -- Bosch A2L text: "Drehzahlabhängige Momentenkorrektur" Verify before editing. |
 | Engine Protection - Fault Speed Limit Torque (10x1) [0x1B1322] | Engine protection & limiters | `0x1B1322` X:`0x1B130E` | 10x1 | Symbol: EngPrt_trqNLimSpr_CUR / Function: EngPrt_PrtLimMech / Confidence: verified -- Limiting torque curve over engine speed for speed limitation during system faults. Bosch A2L text: "Kennlinie für Motordrehzahlbegrenzung bei Systemfehler (als Begrenzungsmoment)" Verify before editing. |
 | Engine Protection: Torque N Limit Curve (21x1) [0x1B1362] | Engine protection & limiters | `0x1B1362` X:`0x1B1338` | 21x1 | Symbol: EngPrt_trqNLim_CUR / Function: EngPrt_PrtLimMech / Confidence: verified / name auto-expanded from symbol -- Bosch A2L text: "Kennlinie für Drehzahlbegrenzung im Normalbetrieb (inneres Motormoment)" Verify before editing. |
 | Fuel correction by ATM - High Altitude #1 (9x9) [0x1B13D4] | Legacy maps (non-A2L, verify) | `0x1B13D4` X:`0x1B13C2` Y:`0x1B13B0` | 9x9 | Barometric altitude fuel multiplier (1.000 = no cut; trims fuel at low ATM mbar). [Non-A2L legacy entry; verify against stock read before editing.] |
 | Fuel correction by ATM - High Altitude #2 (10x10) [0x1B14A4] | Legacy maps (non-A2L, verify) | `0x1B14A4` X:`0x1B1490` Y:`0x1B147C` | 10x10 | Secondary barometric altitude fuel multiplier across RPM and ambient pressure. [Non-A2L legacy entry; verify against stock read before editing.] |
+| Engine Protection Torque Limiter Map 5 (9x9) [0x1B1594] | Engine protection & limiters | `0x1B1594` X:`0x1B1582` Y:`0x1B1570` | 9x9 | Confidence: confirmed-sibling / Placement and size confirmed: same axis bytes as the confirmed map at 0x1B3D98 in SW1037550612_E70-E90_M57TU2. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037550612_E70-E90_M57TU2 - unverified, check units and factors against your stock read. Verify before editing. |
 | Engine Protection - Altitude Operating Mode Factor (9x9) [0x1B177C] | Engine protection & limiters | `0x1B177C` X:`0x1B176A` Y:`0x1B1758` | 9x9 | Symbol: EngPrt_facAPSPrvEOM_MAP / Function: EngPrt_PrtLimOvht / Confidence: verified -- Engine protection derating factor map over ambient pressure and engine speed for operating mode management. Verify before editing. |
 | Engine Protection - Overheat Ramp Factor (8x1) [0x1B191E] | Engine protection & limiters | `0x1B191E` X:`0x1B190E` | 8x1 | Symbol: EngPrt_facOvhtPrtRmp_CUR / Function: EngPrt_PrtLimOvht / Confidence: verified -- Transition ramp weighting factor curve for overheat protection during engine operating mode changes. Verify before editing. |
 | Engine Protection - Overheat Prevention Factor (7x7) [0x1B19D4] | Engine protection & limiters | `0x1B19D4` X:`0x1B19C6` Y:`0x1B19B8` | 7x7 | Symbol: EngPrt_facOvhtPrv_MAP / Function: EngPrt_PrtLimOvht / Confidence: verified -- Coolant temperature overheat protection derating factor map over engine temperature and vehicle speed. Bosch A2L text: "Überhitzungsschutz-Kennfeld" Verify before editing. |
@@ -894,9 +897,11 @@ Number of index entries (definitions) in each XDF in this folder. The full lists
 | VTG duty control - Low-End Spool / Transient #2 (12x12) [0x1D5330] | Legacy maps (non-A2L, verify) | `0x1D5330` X:`0x1D5318` Y:`0x1D5300` | 12x12 | Secondary low-RPM transient VTG vane duty table. [Non-A2L legacy entry; verify against stock read before editing.] |
 | VTG duty control - Low-End Spool / Transient #3 (12x12) [0x1D5484] | Legacy maps (non-A2L, verify) | `0x1D5484` X:`0x1D546C` Y:`0x1D5454` | 12x12 | Third low-RPM transient VTG vane duty table. [Non-A2L legacy entry; verify against stock read before editing.] |
 | VTG duty control - Idle / Decel Base #1 (6x6) [0x1D56B0] | Legacy maps (non-A2L, verify) | `0x1D56B0` X:`0x1D56A4` Y:`0x1D5698` | 6x6 | VTG vane duty at idle/overrun. [Non-A2L legacy entry; verify against stock read before editing.] |
+| Boost Actuator Pilot Duty Map 12 (6x6) [0x1D5714] | Boost pressure control | `0x1D5714` X:`0x1D5708` Y:`0x1D56FC` | 6x6 | Confidence: confirmed-sibling / Placement and size confirmed: same axis bytes as the confirmed map at 0x1D8EE4 in SW1037550612_E70-E90_M57TU2. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037550612_E70-E90_M57TU2 - unverified, check units and factors against your stock read. Verify before editing. |
 | VTG duty control - Idle / Decel Base #2 (6x6) [0x1D5778] | Legacy maps (non-A2L, verify) | `0x1D5778` X:`0x1D576C` Y:`0x1D5760` | 6x6 | Secondary idle/overrun VTG vane duty table. [Non-A2L legacy entry; verify against stock read before editing.] |
 | VTG duty control - Idle / Decel Cold #3 (6x6) [0x1D581C] | Legacy maps (non-A2L, verify) | `0x1D581C` X:`0x1D5810` Y:`0x1D5804` | 6x6 | Cold-engine idle/overrun VTG vane duty table. [Non-A2L legacy entry; verify against stock read before editing.] |
 | VTG duty control - Idle / Decel Altitude #4 (6x6) [0x1D5880] | Legacy maps (non-A2L, verify) | `0x1D5880` X:`0x1D5874` Y:`0x1D5868` | 6x6 | High-altitude idle/overrun VTG vane duty table. [Non-A2L legacy entry; verify against stock read before editing.] |
+| Boost Actuator Pilot Duty Map 13 (12x12) [0x1D58FC] | Boost pressure control | `0x1D58FC` X:`0x1D58E4` Y:`0x1D58CC` | 12x12 | Confidence: confirmed-sibling / Placement and size confirmed: same axis bytes as the confirmed map at 0x1D90CC in SW1037550612_E70-E90_M57TU2. Axes read ascending in the stock bin (layout: Y axis, X axis, data). Scaling copied from a same-kind map in SW1037550612_E70-E90_M57TU2 - unverified, check units and factors against your stock read. Verify before editing. |
 | VTG duty control - Limp / Protection #2 (16x12) [0x1D5A58] | Legacy maps (non-A2L, verify) | `0x1D5A58` X:`0x1D5A38` Y:`0x1D5A20` | 16x12 | Secondary protection VTG vane duty map. [Non-A2L legacy entry; verify against stock read before editing.] |
 | VTG duty control - Minimum Vane Position #1 (6x6) [0x1D5C98] | Legacy maps (non-A2L, verify) | `0x1D5C98` X:`0x1D5C8C` Y:`0x1D5C80` | 6x6 | Minimum VTG duty floor table #1. [Non-A2L legacy entry; verify against stock read before editing.] |
 | VTG duty control - Minimum Vane Position #2 (6x6) [0x1D5CFC] | Legacy maps (non-A2L, verify) | `0x1D5CFC` X:`0x1D5CF0` Y:`0x1D5CE4` | 6x6 | Minimum VTG duty floor table #2. [Non-A2L legacy entry; verify against stock read before editing.] |

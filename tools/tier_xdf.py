@@ -47,7 +47,7 @@ def judge(e, d, confirmed=frozenset()):
     ms = re.search(r'Symbol: (\w+)', desc); sym = ms.group(1) if ms else None
     tier = (re.search(r'Confidence: ([\w-]+)', desc) or [0, 'legacy'])[1]
     why = []
-    if tier not in ('verified', 'relabelled', 'legacy'): why.append(f'tier {tier}')
+    if tier not in ('verified', 'relabelled', 'legacy', 'confirmed-external', 'confirmed-sibling'): why.append(f'tier {tier}')
     if 'Size check: SUSPECT' in desc: why.append('larger than A2L allows')
     L = LIM.get(sym)
     try:

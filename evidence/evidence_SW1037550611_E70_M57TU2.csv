@@ -5,9 +5,9 @@ table,AccPed_trqEngLow_MAP,Accelerator Pedal - Lower Driveability Torque Map (8x
 table,AccPed_trqEngHigh_MAP,Accelerator Pedal - Upper Driveability Torque Map (8x14) [0x19FD10],verified,CORE,
 table,APP_rPlaMaxVal_CUR,Accelerator Pedal Plausibility Substitute Value vs Brake (4x1) [0x196F66],verified,CORE,
 table,APP_rLinAPP_CUR,Accelerator Pedal Voltage Linearization Curve (2x1) [0x196FC4],legacy,CORE,
-table,PhyMod_trq2qBas0_MAP,Engine Base Torque-to-Fuel Map 0 (16x20) [0x1DAD24],verified,CORE,
-table,PhyMod_trq2qBas2_MAP,Engine Base Torque-to-Fuel Map 2 (16x16) [0x1DB22C],verified,CORE,
-table,PhyMod_trq2qBas3_MAP,Engine Base Torque-to-Fuel Map 3 (16x16) [0x1DB470],verified,CORE,
+table,PhyMod_trq2qBas0_MAP,Engine Base Torque-to-Fuel Map 0 (16x20) [0x1DAD24],verified,CORE,externally confirmed
+table,PhyMod_trq2qBas2_MAP,Engine Base Torque-to-Fuel Map 2 (16x16) [0x1DB22C],verified,CORE,externally confirmed
+table,PhyMod_trq2qBas3_MAP,Engine Base Torque-to-Fuel Map 3 (16x16) [0x1DB470],verified,CORE,externally confirmed
 table,EngDem_trqLimPDiff1_CUR,Engine Demand - DPF Limp-Home Torque Limit (8x1) [0x1AFE18],verified,research,flat (single value: blank/disabled)
 table,EngDem_trqLimErr1_CUR,Engine Demand - Fault Torque Limit One (10x1) [0x1AFD28],verified,CORE,
 table,EngDem_trqLimErr_CUR,Engine Demand - System Fault Torque Limit (10x1) [0x1AFDF2],verified,CORE,
@@ -23,18 +23,18 @@ table,PthSet_tiRmpStrt_CUR,Overrun Torque Ramp Start Delay Curve (6x1) [0x1DBEB2
 table,PhyMod_facPCRCorr0_CUR,Physical Model Boost Correction Factor Curve (2x1) [0x1DA726],verified,research,flat (single value: blank/disabled)
 table,PhyMod_facPCRCorr0_MAP,Physical Model Boost Correction Factor Map (8x8) [0x1DA74E],verified,research,fails on 9 builds
 table,CnvSet_facRmpVal_CUR,Setpoint Conversion - Transition Ramp Factor (11x1) [0x1AABEA],verified,CORE,
-table,RngMod_trqSpd_MAP,Speed-Dependent Torque Curve Map (8x21) [0x1E064C],verified,CORE,
+table,RngMod_trqSpd_MAP,Speed-Dependent Torque Curve Map (8x21) [0x1E064C],verified,CORE,externally confirmed
 table,CoVM_facStWhlRR_CUR,Vehicle Motion - Steering Wheel Angle Factor (2x1) [0x1AB84A],verified,research,flat (single value: blank/disabled)
 table,EngDem_trqLimErr3_CUR,Engine Demand: Torque Limit Error3 Curve (10x1) [0x1AFD7C],verified,CORE,
 table,EngDem_trqLimErr4_CUR,Engine Demand: Torque Limit Error4 Curve (10x1) [0x1AFDA6],verified,CORE,
-table,EngDem_trqLimPFltOvld_MAP,Engine Demand: Torque Limit P Flt Ovld Map (11x12) [0x1AFFD0],verified,research,fails on 11 builds
+table,EngDem_trqLimPFltOvld_MAP,Engine Demand: Torque Limit P Flt Ovld Map (11x12) [0x1AFFD0],verified,CORE,externally confirmed
 table,PhyMod_facPCRCorr1_CUR,Physical Model: Factor PCR Corr1 Curve (2x1) [0x1DA7D4],verified,research,flat (single value: blank/disabled)
 table,PhyMod_facPCRCorr1_MAP,Physical Model: Factor PCR Corr1 Map (2x2) [0x1DA7E4],verified,research,flat (single value: blank/disabled)
 table,PhyMod_pPCROpt0_MAP,Physical Model: Pressure PCR Opt0 Map (16x15) [0x1DA82E],verified,CORE,
 table,PhyMod_pPCROpt1_MAP,Physical Model: Pressure PCR Opt1 Map (16x15) [0x1DAA72],verified,research,fails on 10 builds
 table,PhyMod_trq2qBas1_MAP,Physical Model: Torque-to-Fuel Base1 Map (16x12) [0x1DAFE0],verified,CORE,
-table,PhyMod_trq2qBas4_MAP,Physical Model: Torque-to-Fuel Base4 Map (16x16) [0x1DB6B4],verified,CORE,
-table,PhyMod_trq2qBas5_MAP,Physical Model: Torque-to-Fuel Base5 Map (16x16) [0x1DB8F8],verified,research,larger than A2L allows
+table,PhyMod_trq2qBas4_MAP,Physical Model: Torque-to-Fuel Base4 Map (16x16) [0x1DB6B4],verified,CORE,externally confirmed
+table,PhyMod_trq2qBas5_MAP,Physical Model: Torque-to-Fuel Base5 Map (16x16) [0x1DB8F8],verified,CORE,externally confirmed
 table,PhyMod_trq2qBas7_MAP,Physical Model: Torque-to-Fuel Base7 Map (2x2) [0x1DBD48],verified,CORE,
 table,PhyMod_trq2qBas8_MAP,Physical Model: Torque-to-Fuel Base8 Map (2x2) [0x1DBD5C],verified,CORE,
 table,PhyMod_trq2qBas9_MAP,Physical Model: Torque-to-Fuel Base9 Map (2x2) [0x1DBD70],verified,CORE,
@@ -45,7 +45,7 @@ table,EngPrt_facAPSPrv2_MAP,Ambient Pressure Overheat Protection Factor Map (9x9
 table,EngPrt_facAPSPrv_MAP,Atmospheric Pressure Overheat Protection Factor Map (9x9) [0x1B0A20],verified,CORE,
 table,EngPrt_factCACDsPrv_CUR,Charge Air Cooler Downstream Protection Factor (8x1) [0x1B0C30],verified,research,values -2..0 outside A2L 0..4
 table,EngPrt_facAPSPrvEOM_MAP,Engine Protection - Altitude Operating Mode Factor (9x9) [0x1B0956],verified,research,fails on 6 builds
-table,EngPrt_trqNLimSpr_CUR,Engine Protection - Fault Speed Limit Torque (10x1) [0x1B04FC],verified,CORE,
+table,EngPrt_trqNLimSpr_CUR,Engine Protection - Fault Speed Limit Torque (10x1) [0x1B04FC],verified,CORE,externally confirmed
 table,EngPrt_facOvhtPrv_MAP,Engine Protection - Overheat Prevention Factor (7x7) [0x1B0BA8],verified,CORE,
 table,EngPrt_facOvhtPrtRmp_CUR,Engine Protection - Overheat Ramp Factor (8x1) [0x1B0AF6],verified,CORE,
 table,EngPrt_facOvhtPrvTrailer_MAP,Engine Protection - Trailer Overheat Prevention Factor (7x7) [0x1B0B26],verified,CORE,
@@ -54,7 +54,7 @@ table,EngPrt_stOvhtPrtEOMMsk_CA,Engine Protection: State Ovht Prt EOM Mask (1x1)
 table,EngPrt_trqCBLim_MAP,Engine Protection: Torque CB Limit Map (4x16) [0x1B02DC],verified,CORE,
 table,EngPrt_trqLimDiffOvhtMin_MAP,Engine Protection: Torque Limit Difference Ovht Minimum Map (2x2) [0x1B0CA4],verified,research,flat (single value: blank/disabled)
 table,EngPrt_trqNCor_CUR,Engine Protection: Torque N Correction Curve (21x1) [0x1B04BC],verified,research,flat (single value: blank/disabled)
-table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (21x1) [0x1B053C],verified,research,values -50..633 outside A2L 0..3277
+table,EngPrt_trqNLim_CUR,Engine Protection: Torque N Limit Curve (21x1) [0x1B053C],verified,CORE,externally confirmed
 table,LLim_vSpdLimMax_CA,LLim: Velocity Speed Limit Maximum (15x1) [0x1CD63C],verified,research,fails on 5 builds
 table,MoCCPU_IpoTst_CUR,CPU Monitoring Interpolation Test Curve (20x1) [0x195CD2],verified,CORE,
 table,MoFAcs_rTrqARSMax_CUR,MoFAcs: Ratio Torque ARS Maximum Curve (4x1) [0x18127A],verified,research,flat (single value: blank/disabled)
@@ -104,8 +104,8 @@ table,InjVlv_uUpPrep_CUR,Injector Preparation Target Voltage Curve (4x1) [0x1CD0
 table,InjCrv_phiMI1Max2_MAP,Main Injection 1 Earliest Timing Limit Map 2 (8x8) [0x1B4F70],verified,CORE,
 table,InjCrv_phiMI1MaxRgn_MAP,Main Injection 1 Max Regen SOI Map (8x8) [0x1B91F0],verified,CORE,
 table,InjCrv_facDQMI1DynCor2_CUR,Main Injection 1 SOE Gradient Weighting (6x1) [0x1B5190],verified,CORE,
-table,InjCrv_phiMI1Bas1_MAP,Main Injection 1 SOI Base Map 1 (16x16) [0x1B45FA],verified,CORE,
-table,InjCrv_phiMI1Bas2_MAP,Main Injection 1 SOI Base Map 2 (16x16) [0x1B4A82],verified,CORE,
+table,InjCrv_phiMI1Bas1_MAP,Main Injection 1 SOI Base Map 1 (16x16) [0x1B45FA],verified,CORE,externally confirmed
+table,InjCrv_phiMI1Bas2_MAP,Main Injection 1 SOI Base Map 2 (16x16) [0x1B4A82],verified,CORE,externally confirmed
 table,InjCrv_phiMI1BasStrt_MAP,Main Injection 1 Start Base SOI Map (8x8) [0x1B95AA],verified,CORE,
 table,InjCrv_facMIPDynCor_CUR,Main Injection Dynamic Rail Pressure Factor (2x1) [0x1B5294],verified,research,fails on 16 builds
 table,InjCrv_facMIETSPhiCor11_GCUR,Main Injection Engine Temp Timing Correction Curve 1 (8x1) [0x1B60FC],verified,CORE,
@@ -210,9 +210,9 @@ table,InjCtl_qAdjQnt_MAP,InjCtl: Quantity Adj Qnt Map (2x2) [0x1CD50C],verified,
 table,InjCrv_phiDynOfs_CUR,Injection: Angle Dyn Offset Curve (8x1) [0x1C33F4],verified,research,flat (single value: blank/disabled)
 table,InjCrv_phiMIDynCor_MAP,Injection: Angle MI Dyn Correction Map (2x2) [0x1B5562],verified,research,flat (single value: blank/disabled)
 table,InjCrv_phiMI1BasCylOffs_MAP,Injection: Angle MI1 Base Cyl Offs Map (2x2) [0x1B4318],verified,research,flat (single value: blank/disabled)
-table,InjCrv_phiMI1Bas1BstLP_MAP,Injection: Angle MI1 Base1 Bst LP Map (16x16) [0x1B43B6],verified,CORE,
-table,InjCrv_phiMI1Bas2BstLP_MAP,Injection: Angle MI1 Base2 Bst LP Map (16x16) [0x1B483E],verified,CORE,
-table,InjCrv_phiMI1Bas3_MAP,Injection: Angle MI1 Base3 Map (16x16) [0x1B4CC6],verified,CORE,
+table,InjCrv_phiMI1Bas1BstLP_MAP,Injection: Angle MI1 Base1 Bst LP Map (16x16) [0x1B43B6],verified,CORE,externally confirmed
+table,InjCrv_phiMI1Bas2BstLP_MAP,Injection: Angle MI1 Base2 Bst LP Map (16x16) [0x1B483E],verified,CORE,externally confirmed
+table,InjCrv_phiMI1Bas3_MAP,Injection: Angle MI1 Base3 Map (16x16) [0x1B4CC6],verified,CORE,externally confirmed
 table,InjCrv_phiMI1Bas4_MAP,Injection: Angle MI1 Base4 Map (2x2) [0x1B4ED2],verified,research,flat (single value: blank/disabled)
 table,InjCrv_phiMI1Bas5_MAP,Injection: Angle MI1 Base5 Map (2x2) [0x1B4EE6],verified,research,flat (single value: blank/disabled)
 table,InjCrv_phiMI1DesCSC_CUR,Injection: Angle MI1 Desired CSC Curve (2x1) [0x1B504C],verified,research,flat (single value: blank/disabled)
@@ -498,19 +498,19 @@ table,InjVlv_qZFCETPoI1Cor_AXIS,Axis - InjVlv_qZFCETPoI1Cor_AXIS (5x1) [0x1CD0C6
 table,InjVlv_qZFCETPoI2Cor_AXIS,Axis - InjVlv_qZFCETPoI2Cor_AXIS (6x1) [0x1CD314],gap-aligned,research,tier gap-aligned
 table,ZFC_idxFBCVal_AXIS,Axis - ZFC_idxFBCVal_AXIS (22x1) [0x1E9DE8],gap-aligned,research,tier gap-aligned
 table,ZFC_nFBCVal_AXIS,Axis - ZFC_nFBCVal_AXIS (2x1) [0x1E9E3A],gap-aligned,research,tier gap-aligned
-table,SmkLim_rLamSmkMin_MAP,Minimum Smoke Lambda Limit Map (2x2) [0x1EFE2C],verified,research,fails on 8 builds
-table,SmkLim_rLamSmk2EOM2_MAP,Secondary Smoke Lambda Limit Mode 2 (16x16) [0x1EEE88],verified,CORE,
-table,SmkLim_rLamSmk2UpperGbx_MAP,Secondary Smoke Lambda Limit Upper Gears (16x16) [0x1EF554],verified,CORE,
+table,SmkLim_rLamSmkMin_MAP,Minimum Smoke Lambda Limit Map (2x2) [0x1EFE2C],verified,research,fails on 7 builds
+table,SmkLim_rLamSmk2EOM2_MAP,Secondary Smoke Lambda Limit Mode 2 (16x16) [0x1EEE88],verified,CORE,externally confirmed
+table,SmkLim_rLamSmk2UpperGbx_MAP,Secondary Smoke Lambda Limit Upper Gears (16x16) [0x1EF554],verified,CORE,externally confirmed
 table,SmkLim_tiPT1Neg_MAP,Smoke Air Mass Negative Filter Time (6x6) [0x1E688A],verified,research,values 10..1400 outside A2L 0..1000
 table,SmkLim_tiPT1Pos_MAP,Smoke Air Mass Positive Filter Time (2x2) [0x1E68DE],verified,research,flat (single value: blank/disabled)
 table,SmkLim_rLamAPSCor_MAP,Smoke Lambda Ambient Correction Map (16x15) [0x1EDC14],sibling-matched,research,tier sibling-matched; values -0.19..0 outside A2L 0..32
 table,SmkLim_facLamAPSCorEOM2_CUR,Smoke Lambda Ambient Factor Mode 2 (8x1) [0x1EDA80],verified,CORE,
 table,SmkLim_facLamAPSCor_CUR,Smoke Lambda Ambient Pressure Factor Curve (8x1) [0x1EDAA2],verified,research,flat (single value: blank/disabled)
 table,SmkLim_rLamETSCor_MAP,Smoke Lambda Engine Temperature Correction Map (16x12) [0x1EE9E0],sibling-matched,research,tier sibling-matched; values -0.455..0 outside A2L 0..32
-table,SmkLim_rLamSmkEOM2_MAP,Smoke Lambda Limit Map Mode 2 (16x15) [0x1EFC1E],verified,CORE,
+table,SmkLim_rLamSmkEOM2_MAP,Smoke Lambda Limit Map Mode 2 (16x15) [0x1EFC1E],verified,CORE,externally confirmed
 table,SmkLim_facEnvPCorNeg_CUR,Smoke Limiter Ambient Pressure Negative Factor (6x1) [0x1E67CA],verified,research,flat (single value: blank/disabled)
-table,SmkLim_rLamSmkUpperGbx_MAP,Upper Gear Smoke Lambda Limit Map (16x16) [0x1F0300],verified,CORE,
-table,SmkLim_rLamSmkUpperGbxEOM2_MAP,Upper Gear Smoke Lambda Limit Mode 2 (16x15) [0x1F00BA],verified,CORE,
+table,SmkLim_rLamSmkUpperGbx_MAP,Upper Gear Smoke Lambda Limit Map (16x16) [0x1F0300],verified,CORE,externally confirmed
+table,SmkLim_rLamSmkUpperGbxEOM2_MAP,Upper Gear Smoke Lambda Limit Mode 2 (16x15) [0x1F00BA],verified,CORE,externally confirmed
 table,SmkLim_facEnvPCorPos_CUR,Smoke Limit: Factor Env P Correction Positive Curve (6x1) [0x1E67E4],verified,research,fails on 11 builds
 table,SmkLim_facLamAPSCorEOM1_CUR,Smoke Limit: Factor Lam APS Correction EOM1 Curve (8x1) [0x1EDA5E],verified,CORE,
 table,SmkLim_facLamATSCor_CUR,Smoke Limit: Factor Lam ATS Correction Curve (8x1) [0x1EDB60],verified,research,flat (single value: blank/disabled)
@@ -521,13 +521,13 @@ table,SmkLim_mskOpMode_CA,Smoke Limit: Mask Op Mode (3x1) [0x1EDB94],bracketed,r
 table,SmkLim_rLamATSCorEOM1_MAP,Smoke Limit: Ratio Lam ATS Correction EOM1 Map (8x8) [0x1EE2EA],verified,research,values -0.242..0 outside A2L 0..32
 table,SmkLim_rLamATSCorEOM2_MAP,Smoke Limit: Ratio Lam ATS Correction EOM2 Map (16x16) [0x1EE560],sibling-matched,research,tier sibling-matched; values -0.305..0 outside A2L 0..32
 table,SmkLim_rLamATSCor_MAP,Smoke Limit: Ratio Lam ATS Correction Map (16x16) [0x1EE7A4],sibling-matched,research,tier sibling-matched; flat (single value: blank/disabled)
-table,SmkLim_rLamSmkEOM1_MAP,Smoke Limit: Ratio Lam Smk EOM1 Map (16x15) [0x1EF9DA],verified,CORE,
-table,SmkLim_rLamSmk_MAP,Smoke Limit: Ratio Lam Smk Map (16x16) [0x1F0544],verified,CORE,
-table,SmkLim_rLamSmkUpperGbxEOM1_MAP,Smoke Limit: Ratio Lam Smk Upper Gbx EOM1 Map (16x15) [0x1EFE76],verified,CORE,
-table,SmkLim_rLamSmk2EOM1_MAP,Smoke Limit: Ratio Lam Smk2 EOM1 Map (16x16) [0x1EEC44],verified,CORE,
-table,SmkLim_rLamSmk2_MAP,Smoke Limit: Ratio Lam Smk2 Map (16x16) [0x1EF798],verified,CORE,
-table,SmkLim_rLamSmk2UpperGbxEOM1_MAP,Smoke Limit: Ratio Lam Smk2 Upper Gbx EOM1 Map (16x15) [0x1EF0CA],verified,CORE,
-table,SmkLim_rLamSmk2UpperGbxEOM2_MAP,Smoke Limit: Ratio Lam Smk2 Upper Gbx EOM2 Map (16x15) [0x1EF30E],verified,CORE,
+table,SmkLim_rLamSmkEOM1_MAP,Smoke Limit: Ratio Lam Smk EOM1 Map (16x15) [0x1EF9DA],verified,CORE,externally confirmed
+table,SmkLim_rLamSmk_MAP,Smoke Limit: Ratio Lam Smk Map (16x16) [0x1F0544],verified,CORE,externally confirmed
+table,SmkLim_rLamSmkUpperGbxEOM1_MAP,Smoke Limit: Ratio Lam Smk Upper Gbx EOM1 Map (16x15) [0x1EFE76],verified,CORE,externally confirmed
+table,SmkLim_rLamSmk2EOM1_MAP,Smoke Limit: Ratio Lam Smk2 EOM1 Map (16x16) [0x1EEC44],verified,CORE,externally confirmed
+table,SmkLim_rLamSmk2_MAP,Smoke Limit: Ratio Lam Smk2 Map (16x16) [0x1EF798],verified,CORE,externally confirmed
+table,SmkLim_rLamSmk2UpperGbxEOM1_MAP,Smoke Limit: Ratio Lam Smk2 Upper Gbx EOM1 Map (16x15) [0x1EF0CA],verified,CORE,externally confirmed
+table,SmkLim_rLamSmk2UpperGbxEOM2_MAP,Smoke Limit: Ratio Lam Smk2 Upper Gbx EOM2 Map (16x15) [0x1EF30E],verified,CORE,externally confirmed
 table,SmkLim_tiAFS_MAP,Smoke Limit: Time AFS Map (6x6) [0x1E6826],verified,research,fails on 15 builds
 table,ETCtl_facKiQntPoI2_MAP,Exhaust Temp Control - Inner Loop Post-Injection I-Gain (8x8) [0x1AD3EC],verified,CORE,
 table,ETCtl_facKpQntPoI2_MAP,Exhaust Temp Control - Inner Loop Post-Injection P-Gain (8x8) [0x1AD570],verified,research,fails on 14 builds
@@ -598,8 +598,8 @@ table,TCPrt_rChrgPmpGovOff_CUR,Anti-Surge Governor Deactivation Threshold Curve 
 table,TCPrt_rChrgPmpCtlValHigh_MAP,Anti-Surge Pressure Ratio Upper Threshold Map (3x8) [0x1E7074],verified,CORE,
 table,TCPrt_pDesChrgPmp_CUR,Anti-Surge Target Boost Pressure Curve (2x1) [0x1E7388],verified,research,values -1000..1000 outside A2L 0..3500
 table,TCPrt_rChrgPmpHigh_MAP,Anti-Surge Upper Pressure Ratio Map (3x6) [0x1E71C4],verified,CORE,
-table,Rail_pSetPBaseNoEGR_MAP,Base Rail Pressure Setpoint EGR Off Map (16x16) [0x1DE72E],verified,CORE,
-table,Rail_pSetPointBase_MAP,Base Rail Pressure Setpoint Map (16x16) [0x1DEBB6],verified,CORE,
+table,Rail_pSetPBaseNoEGR_MAP,Base Rail Pressure Setpoint EGR Off Map (16x16) [0x1DE72E],verified,CORE,externally confirmed
+table,Rail_pSetPointBase_MAP,Base Rail Pressure Setpoint Map (16x16) [0x1DEBB6],verified,CORE,externally confirmed
 table,Rail_pSetPointBattMin_CUR,Battery Voltage Dependent Rail Pressure Setpoint (4x1) [0x1DEDC0],verified,research,flat (single value: blank/disabled)
 table,TCPrt_facCnv_CUR,Compressor Surge Air Mass Oscillation Curve (4x1) [0x1E7252],verified,research,values 0..1000 outside A2L 0..1
 table,Rail_qCPCtlType_CUR,Coupled Pressure Control Switchover Quantity Curve (2x1) [0x1DD72A],verified,research,flat (single value: blank/disabled); values -7..-7 outside A2L 0..327.7
@@ -766,29 +766,29 @@ table,PCR_facAirTempDesCorEOM_CUR,Boost Setpoint Air Temp Correction EOM Curve (
 table,PCR_facAirTempDesCor_CUR,Boost Setpoint Air Temperature Correction Curve (4x1) [0x1D27DA],bracketed,research,tier bracketed; flat (single value: blank/disabled)
 table,PCR_facEnvPresDesCorEOMQnt1_CUR,Boost Setpoint Ambient Pressure Factor Qnt1 Curve (8x1) [0x1D2816],verified,CORE,
 table,PCR_pDesBasAirCtlOff_MAP,Boost Setpoint Base Air Control Off Map (16x16) [0x1D3148],verified,CORE,
-table,PCR_pDesBasEOMQnt2_MAP,Boost Setpoint Base EOM Qnt2 Map (16x16) [0x1D35D0],verified,CORE,
+table,PCR_pDesBasEOMQnt2_MAP,Boost Setpoint Base EOM Qnt2 Map (16x16) [0x1D35D0],verified,CORE,externally confirmed
 table,PCR_pDesBasAirCtlOffHiAltd_MAP,Boost Setpoint Base High Altitude Air Off Map (16x16) [0x1D2F04],verified,CORE,
-table,PCR_pDesBasHiAltd_MAP,Boost Setpoint Base High Altitude Map (16x16) [0x1D3C9C],verified,CORE,
+table,PCR_pDesBasHiAltd_MAP,Boost Setpoint Base High Altitude Map (16x16) [0x1D3C9C],verified,CORE,externally confirmed
 table,PCR_facRmpValDesCor_CUR,Boost Setpoint Central EOM Ramp Curve (5x1) [0x1D2A6E],verified,CORE,
 table,PCR_numEOMStgDesCalc_MAP,Boost Setpoint EOM Ramp Selection Map (2x2) [0x1D2C24],verified,CORE,
-table,PCR_pDesBasHiAltdEOMQnt1_MAP,Boost Setpoint High Altitude EOM Qnt1 Map (16x16) [0x1D3814],verified,CORE,
-table,PCR_pDesBasHiAltdEOMQnt2_MAP,Boost Setpoint High Altitude EOM Qnt2 Map (16x16) [0x1D3A58],verified,CORE,
+table,PCR_pDesBasHiAltdEOMQnt1_MAP,Boost Setpoint High Altitude EOM Qnt1 Map (16x16) [0x1D3814],verified,CORE,externally confirmed
+table,PCR_pDesBasHiAltdEOMQnt2_MAP,Boost Setpoint High Altitude EOM Qnt2 Map (16x16) [0x1D3A58],verified,CORE,externally confirmed
 table,PCR_facRmpValDesCorQnt2_CUR,Boost Setpoint Ramp Slope Factor Qnt2 Curve (13x1) [0x1D29D2],verified,CORE,
 table,PCR_drRmpCBOpn_CUR,Compressor Bypass Opening Ramp Rate Curve (6x1) [0x1D73F0],verified,research,flat (single value: blank/disabled)
 table,PCR_facCByVlvRmp_CUR,Compressor Bypass Valve EOM Ramp Factor Curve (8x1) [0x1ECD24],verified,CORE,
 table,PCR_facAirTempCtlACorLPEOM_CUR,Low Pressure Boost Control Air Temp EOM Curve (8x1) [0x1D161E],verified,research,values -1..1 outside A2L 0..3
 table,PCR_facAirTempCtlAutLPCor_CUR,Low Pressure Boost Control Auto Air Temp Curve (8x1) [0x1D1640],verified,research,flat (single value: blank/disabled)
-table,PCR_rCtlBasAutLPEOMQnt1_MAP,Low Pressure Boost Control Base Auto Qnt1 Map (12x12) [0x1D18EA],verified,CORE,
+table,PCR_rCtlBasAutLPEOMQnt1_MAP,Low Pressure Boost Control Base Auto Qnt1 Map (12x12) [0x1D18EA],verified,CORE,externally confirmed
 table,PCR_facEngTempCtlCorLP_CUR,Low Pressure Boost Control Engine Temp Factor Curve (6x1) [0x1D165E],verified,research,flat (single value: blank/disabled)
 table,PCR_GovOnLP_CUR,Low Pressure Boost Governor Activation Curve (8x1) [0x1D72A0],verified,CORE,
 table,PCR_GovOffEOMLP_CUR,Low Pressure Boost Governor Off EOM Curve (8x1) [0x1D723A],verified,CORE,
 table,PCR_GovOnEOMLP_CUR,Low Pressure Boost Governor On EOM Curve (8x1) [0x1D727E],verified,CORE,
-table,PCR_pDesBasLPHiAltdEOMQnt1_MAP,Low Pressure Boost High Altitude EOM Qnt1 Map (12x12) [0x1D5DA0],verified,CORE,
-table,PCR_pDesBasLPHiAltdEOMQnt2_MAP,Low Pressure Boost High Altitude EOM Qnt2 Map (12x12) [0x1D5EF4],verified,CORE,
+table,PCR_pDesBasLPHiAltdEOMQnt1_MAP,Low Pressure Boost High Altitude EOM Qnt1 Map (12x12) [0x1D5DA0],verified,CORE,externally confirmed
+table,PCR_pDesBasLPHiAltdEOMQnt2_MAP,Low Pressure Boost High Altitude EOM Qnt2 Map (12x12) [0x1D5EF4],verified,CORE,externally confirmed
 table,PCR_facAirTempDesCorLP_CUR,Low Pressure Boost Setpoint Air Temp Factor Curve (4x1) [0x1D54EC],bracketed,research,tier bracketed; flat (single value: blank/disabled)
 table,PCR_facEnvPresDesCorLP_CUR,Low Pressure Boost Setpoint Ambient Factor Curve (4x1) [0x1D5522],verified,research,fails on 12 builds
-table,PCR_pDesBasLP_MAP,Low Pressure Boost Setpoint Base Map (16x16) [0x1D629C],verified,CORE,
-table,PCR_pDesBasLPEOMQnt2_MAP,Low Pressure Boost Setpoint EOM Qnt2 Map (12x12) [0x1D5C4C],verified,CORE,
+table,PCR_pDesBasLP_MAP,Low Pressure Boost Setpoint Base Map (16x16) [0x1D629C],verified,CORE,externally confirmed
+table,PCR_pDesBasLPEOMQnt2_MAP,Low Pressure Boost Setpoint EOM Qnt2 Map (12x12) [0x1D5C4C],verified,CORE,externally confirmed
 table,PCR_facAirTempDesCorLPEOMQnt1_CUR,Low Pressure Boost Setpoint Temp Qnt1 Curve (4x1) [0x1D54C8],verified,research,flat (single value: blank/disabled)
 table,PCR_facAirTempDesCorLPEOMQnt2_CUR,Low Pressure Boost Setpoint Temp Qnt2 Curve (4x1) [0x1D54DA],verified,research,flat (single value: blank/disabled)
 table,PCR_nTrbChPrtOfs_CUR,Turbocharger Protection Speed Offset Curve (4x1) [0x1D2C02],verified,research,flat (single value: blank/disabled)
@@ -815,20 +815,20 @@ table,PCR_GovMin_CUR,Boost Control: Governor Minimum Curve (2x1) [0x1D712A],veri
 table,PCR_GovOffAirMsTst_CUR,Boost Control: Governor Off Air Ms Test Curve (2x1) [0x1D716C],verified,CORE,
 table,PCR_GovOffLP_CUR,Boost Control: Governor Off LP Curve (8x1) [0x1D725C],verified,CORE,
 table,PCR_pDesBasEOMQnt1_MAP,Boost Control: Pressure Desired Base EOM Qnt1 Map (16x16) [0x1D338C],bracketed,research,tier bracketed
-table,PCR_pDesBasLPHiAltd_MAP,Boost Control: Pressure Desired Base LP High Altd Map (16x14) [0x1D6054],verified,research,fails on 12 builds
-table,PCR_pDesBasLPEOMQnt1_MAP,Boost Control: Pressure Desired Base LPEOM Qnt1 Map (12x12) [0x1D5AF8],verified,CORE,
-table,PCR_pDesMonHiAltd_MAP,Boost Control: Pressure Desired Mon High Altd Map (16x16) [0x1D4124],verified,research,larger than A2L allows
-table,PCR_pMaxDesValLP_MAP,Boost Control: Pressure Maximum Desired Value LP Map (16x12) [0x1D64DA],verified,CORE,
+table,PCR_pDesBasLPHiAltd_MAP,Boost Control: Pressure Desired Base LP High Altd Map (16x14) [0x1D6054],verified,CORE,externally confirmed
+table,PCR_pDesBasLPEOMQnt1_MAP,Boost Control: Pressure Desired Base LPEOM Qnt1 Map (12x12) [0x1D5AF8],verified,CORE,externally confirmed
+table,PCR_pDesMonHiAltd_MAP,Boost Control: Pressure Desired Mon High Altd Map (16x16) [0x1D4124],verified,CORE,externally confirmed
+table,PCR_pMaxDesValLP_MAP,Boost Control: Pressure Maximum Desired Value LP Map (16x12) [0x1D64DA],verified,CORE,externally confirmed
 table,PCR_pMinDvtLP_MAP,Boost Control: Pressure Minimum Dvt LP Map (2x2) [0x1D7790],verified,research,flat (single value: blank/disabled)
 table,PCR_pTempCorBasLPEOMQnt1_MAP,Boost Control: Pressure Temperature Correction Base LPEOM Qnt1 Map (4x4) [0x1D66F8],verified,CORE,
 table,PCR_pTempCorBasLPEOMQnt2_MAP,Boost Control: Pressure Temperature Correction Base LPEOM Qnt2 Map (4x4) [0x1D672C],verified,research,fails on 19 builds
-table,PCR_pTempCorBas_MAP,Boost Control: Pressure Temperature Correction Base Map (16x16) [0x1D4368],verified,research,larger than A2L allows
+table,PCR_pTempCorBas_MAP,Boost Control: Pressure Temperature Correction Base Map (16x16) [0x1D4368],verified,CORE,externally confirmed
 table,PCR_qClthThres_CUR,Boost Control: Quantity Clth Threshold Curve (2x1) [0x1D760A],verified,research,fails on 11 builds
 table,PCR_rAirCtlCorDiff_CUR,Boost Control: Ratio Air Control Correction Difference Curve (2x1) [0x1D6E82],verified,CORE,
 table,PCR_rAirTempCtlACorBasLPEOM_MAP,Boost Control: Ratio Air Temperature Control A Correction Base LPEOM Map (8x8) [0x1D1822],verified,research,fails on 14 builds
 table,PCR_rCtlBasAirCtlOffHiAltd_MAP,Boost Control: Ratio Control Base Air Control Off High Altd Map (16x16) [0x1CF524],sibling-matched,research,tier sibling-matched
-table,PCR_rCtlBasLPHiAltd_MAP,Boost Control: Ratio Control Base LP High Altd Map (16x16) [0x1D0500],verified,research,larger than A2L allows
-table,PCR_rCtlBasLP_MAP,Boost Control: Ratio Control Base LP Map (16x16) [0x1D1054],verified,research,larger than A2L allows
+table,PCR_rCtlBasLPHiAltd_MAP,Boost Control: Ratio Control Base LP High Altd Map (16x16) [0x1D0500],verified,CORE,externally confirmed
+table,PCR_rCtlBasLP_MAP,Boost Control: Ratio Control Base LP Map (16x16) [0x1D1054],verified,CORE,externally confirmed
 table,PCR_rDflValLP_CA,Boost Control: Ratio Default Value LP (17x1) [0x1D7856],gap-aligned,research,tier gap-aligned
 table,PCR_rGovLPMax_MAP,Boost Control: Ratio Governor LP Maximum Map (2x2) [0x1D72E6],verified,research,flat (single value: blank/disabled)
 table,PCR_rGovLPMin_MAP,Boost Control: Ratio Governor LP Minimum Map (2x2) [0x1D743A],verified,research,flat (single value: blank/disabled)
@@ -1235,14 +1235,14 @@ table,KL_UBSOLLTR,KL_UBSOLLTR (4x1) [0x1ECF8A],verified,CORE,
 table,KL_UBTMTL,KL_UBTMTL (4x1) [0x1ECF98],verified,CORE,
 table,KL_WKRM_FAK,KL_WKRM_FAK (4x1) [0x1EACD4],verified,CORE,
 table,,Allowed torque for RPM controller (2x2) [0x1B0DAC],legacy,CORE,
-table,,Boost deviation tolerance - Negative Underboost #2 (4x4) [0x1D76D4],legacy,CORE,
-table,,Boost pressure limiter by ATM - Altitude Turbo Speed Protection (16x16) [0x1D4F6C],legacy,CORE,
-table,,Boost pressure request - Active DPF Regen #1 (16x16) [0x1D45AC],legacy,CORE,
-table,,Boost pressure request - Active DPF Regen #2 (16x16) [0x1D47F0],legacy,CORE,
-table,,Boost pressure request - Atmospheric Variant #3 (16x16) [0x1D4A34],legacy,CORE,
-table,,Boost pressure request - Atmospheric Variant #4 (16x16) [0x1D4C78],legacy,CORE,
-table,,Boost pressure request - Transitional / Gear-Shift #1 (12x12) [0x1D5850],legacy,CORE,
-table,,Boost pressure request - Transitional / Gear-Shift #2 (12x12) [0x1D59A4],legacy,CORE,
+table,,Boost deviation tolerance - Negative Underboost #2 (4x4) [0x1D76D4],legacy,CORE,externally confirmed
+table,,Boost pressure limiter by ATM - Altitude Turbo Speed Protection (16x16) [0x1D4F6C],legacy,CORE,externally confirmed
+table,,Boost pressure request - Active DPF Regen #1 (16x16) [0x1D45AC],legacy,CORE,externally confirmed
+table,,Boost pressure request - Active DPF Regen #2 (16x16) [0x1D47F0],legacy,CORE,externally confirmed
+table,,Boost pressure request - Atmospheric Variant #3 (16x16) [0x1D4A34],legacy,CORE,externally confirmed
+table,,Boost pressure request - Atmospheric Variant #4 (16x16) [0x1D4C78],legacy,CORE,externally confirmed
+table,,Boost pressure request - Transitional / Gear-Shift #1 (12x12) [0x1D5850],legacy,CORE,externally confirmed
+table,,Boost pressure request - Transitional / Gear-Shift #2 (12x12) [0x1D59A4],legacy,CORE,externally confirmed
 table,,Desired air quantity - Active DPF Regen #1 (13x14) [0x1A2F56],legacy,CORE,
 table,,Desired air quantity - Active DPF Regen #2 (13x14) [0x1A319A],legacy,CORE,
 table,,Desired air quantity - Normal / Warm Base #1 (16x16) [0x1A1D18],legacy,CORE,
@@ -1258,7 +1258,7 @@ table,,EGT sensor linearisation - Pre-Turbo / Manifold (13x1) [0x1E7506],legacy,
 table,,Fuel correction by ATM - High Altitude #2 (10x10) [0x1B067E],legacy,CORE,
 table,,Glow plug temperature correction - Cold Start (8x1) [0x1B21AE],legacy,CORE,
 table,,Glow plug temperature setpoint - Cold Start Load/RPM (8x8) [0x1B2252],legacy,CORE,
-table,,Injection duration - Piezo Injector Energizing Time (29x16) [0x1CCA5C],legacy,CORE,
+table,,Injection duration - Piezo Injector Energizing Time (29x16) [0x1CCA5C],legacy,CORE,externally confirmed
 table,,Injection quantity correction by IAT #2 (8x1) [0x1B0C52],legacy,CORE,
 table,,Loss torque (monitoring) - Level 2 Drag Loss (8x8) [0x1815AE],legacy,CORE,
 table,,Rail pressure deviation factor #1 (8x8) [0x1E1D98],legacy,research,flat (single value: blank/disabled)
@@ -1284,15 +1284,15 @@ table,,Start of injection - Post-injection / Regen #1 (16x16) [0x1B8900],legacy,
 table,,Start of injection - Post-injection / Regen #2 (16x16) [0x1B8700],legacy,CORE,
 table,,Start of injection - Post-injection / Regen #3 (16x16) [0x1B8500],legacy,CORE,
 table,,Temperature sensor linearisation - Coolant / Oil #1 (25x1) [0x195F8C],legacy,CORE,
-table,,Torque limiter (monitoring) - Level 2 Max Torque (4x21) [0x18148A],legacy,CORE,
+table,,Torque limiter (monitoring) - Level 2 Max Torque (4x21) [0x18148A],legacy,CORE,externally confirmed
 table,,Torque limiter - Clutch / Drivetrain Protection #2 (8x1) [0x1ACF26],legacy,research,flat (single value: blank/disabled)
 table,,Torque limiter - Limp / Fault Mode #5 (8x1) [0x1AFDCC],legacy,CORE,
-table,,Torque limiter - Operating Mode / Gear Matrix #2 (4x21) [0x1B03E8],legacy,CORE,
+table,,Torque limiter - Operating Mode / Gear Matrix #2 (4x21) [0x1B03E8],legacy,CORE,externally confirmed
 table,,Torque limiter by fuel temperature #2 (8x10) [0x1E01D2],legacy,CORE,
-table,,Torque to fuel quantity - Protection / Fallback #7 (16x16) [0x1DBB3C],legacy,CORE,
-table,,VTG duty control - Active DPF Regen #1 (16x16) [0x1D0BCC],legacy,CORE,
-table,,VTG duty control - Active DPF Regen #2 (16x16) [0x1D0E10],legacy,CORE,
-table,,VTG duty control - Atmospheric Variant #4 (16x16) [0x1D1298],legacy,CORE,
+table,,Torque to fuel quantity - Protection / Fallback #7 (16x16) [0x1DBB3C],legacy,CORE,externally confirmed
+table,,VTG duty control - Active DPF Regen #1 (16x16) [0x1D0BCC],legacy,CORE,externally confirmed
+table,,VTG duty control - Active DPF Regen #2 (16x16) [0x1D0E10],legacy,CORE,externally confirmed
+table,,VTG duty control - Atmospheric Variant #4 (16x16) [0x1D1298],legacy,CORE,externally confirmed
 table,,VTG duty control - High Altitude / Low ATM #1 (16x16) [0x1CFE34],legacy,CORE,
 table,,VTG duty control - High Altitude / Low ATM #2 (16x16) [0x1D0078],legacy,CORE,
 table,,VTG duty control - High-Flow / High-RPM #1 (12x12) [0x1D24DA],legacy,CORE,
@@ -1301,15 +1301,15 @@ table,,VTG duty control - Idle / Decel Altitude #4 (6x6) [0x1D1F3E],legacy,CORE,
 table,,VTG duty control - Idle / Decel Base #1 (6x6) [0x1D1DBE],legacy,CORE,
 table,,VTG duty control - Idle / Decel Base #2 (6x6) [0x1D1E36],legacy,CORE,
 table,,VTG duty control - Idle / Decel Cold #3 (6x6) [0x1D1EDA],legacy,CORE,
-table,,VTG duty control - Limp / Protection #2 (16x12) [0x1D2116],legacy,CORE,
-table,,VTG duty control - Low-End Spool / Transient #2 (12x12) [0x1D1A3E],legacy,CORE,
-table,,VTG duty control - Low-End Spool / Transient #3 (12x12) [0x1D1B92],legacy,CORE,
+table,,VTG duty control - Limp / Protection #2 (16x12) [0x1D2116],legacy,CORE,externally confirmed
+table,,VTG duty control - Low-End Spool / Transient #2 (12x12) [0x1D1A3E],legacy,CORE,externally confirmed
+table,,VTG duty control - Low-End Spool / Transient #3 (12x12) [0x1D1B92],legacy,CORE,externally confirmed
 table,,VTG duty control - Maximum Vane Position #1 (6x6) [0x1D241E],legacy,CORE,
-table,,VTG duty control - Minimum Vane Position #1 (6x6) [0x1D2356],legacy,CORE,
-table,,VTG duty control - Minimum Vane Position #2 (6x6) [0x1D23BA],legacy,CORE,
+table,,VTG duty control - Minimum Vane Position #1 (6x6) [0x1D2356],legacy,CORE,externally confirmed
+table,,VTG duty control - Minimum Vane Position #2 (6x6) [0x1D23BA],legacy,CORE,externally confirmed
 table,,VTG duty control - Normal / Warm Base #2 (16x16) [0x1CF768],legacy,CORE,
-table,,VTG duty control - Part-load / EGR Active #1 (16x11) [0x1D073A],legacy,CORE,
-table,,VTG duty control - Part-load / EGR Active #2 (15x11) [0x1D097C],legacy,CORE,
+table,,VTG duty control - Part-load / EGR Active #1 (16x11) [0x1D073A],legacy,CORE,externally confirmed
+table,,VTG duty control - Part-load / EGR Active #2 (15x11) [0x1D097C],legacy,CORE,externally confirmed
 table,,VTG duty control - Sport / Dynamic Mode #2 (16x16) [0x1CFBF0],legacy,CORE,
 table,EMCtl_nEngHysHi_CUR,Engine Mount Control - Upper Speed Hysteresis (4x1) [0x1ACFF6],verified,CORE,
 table,QWC_qCor1_MAP,Pressure Wave Correction Base Quantity Map (6x32) [0x1DC556],verified,CORE,
@@ -1322,6 +1322,9 @@ table,StAPmp_facTrqPhiSTE_MAP,Steering Pump Angle Torque Factor Map (2x2) [0x1E6
 table,EMDmp_rPsDisbl_CA,EMDmp: Ratio Ps Disable (1x1) [0x1AD03A],gap-aligned,research,tier gap-aligned; flat (single value: blank/disabled)
 table,EMDmp_stPwrStgDis_CA,EMDmp: State Pwr Stg Dis (1x1) [0x1AD041],verified,research,flat (single value: blank/disabled)
 table,QWC_facCor1_MAP,QWC: Factor Correction1 Map (6x8) [0x1DC2B8],verified,CORE,
+table,,Engine Protection Torque Limiter Map 5 (9x9) [0x1B076E],confirmed-sibling,CORE,externally confirmed
+table,,Boost Actuator Pilot Duty Map 1 (16x16) [0x1D02BC],confirmed-sibling,CORE,externally confirmed
+table,,Boost Actuator Pilot Duty Map 13 (12x12) [0x1D1FBA],confirmed-sibling,CORE,externally confirmed
 constant,APP_swtPlaChkEna_C,Accelerator Brake Plausibility Check Enable Switch [0x196F71],verified,CORE,
 constant,APP_trqBrkLow_C,Accelerator Brake Plausibility Lower Torque Threshold [0x196FA8],verified,CORE,
 constant,APP_vLim_C,Accelerator Brake Plausibility Minimum Speed Threshold [0x196FAC],verified,CORE,

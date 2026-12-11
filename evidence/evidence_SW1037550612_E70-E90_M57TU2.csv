@@ -851,7 +851,7 @@ table,PCR_rAirCtlCorDiff_CUR,Boost Control: Ratio Air Control Correction Differe
 table,PCR_rAirTempCtlACorBasLPEOM_MAP,Boost Control: Ratio Air Temperature Control A Correction Base LPEOM Map (8x8) [0x1D8852],verified,research,fails on 14 builds
 table,PCR_rAirTempCtlAutLPCorBas_MAP,Boost Control: Ratio Air Temperature Control Aut LP Correction Base Map (8x8) [0x1D88F6],verified,research,flat (single value: blank/disabled)
 table,PCR_rCtlBasAirCtlOffHiAltd_MAP,Boost Control: Ratio Control Base Air Control Off High Altd Map (16x16) [0x1D6534],verified,CORE,
-table,PCR_rCtlBasLPHiAltd_MAP,Boost Control: Ratio Control Base LP High Altd Map (12x12) [0x1D95EC],verified,research,fails on 13 builds
+table,PCR_rCtlBasLPHiAltd_MAP,Boost Control: Ratio Control Base LP High Altd Map (12x12) [0x1D95EC],verified,research,fails on 12 builds
 table,PCR_rCtlBasLP_MAP,Boost Control: Ratio Control Base LP Map (12x11) [0x1D973E],verified,CORE,
 table,PCR_rCtlValPFltLd_MAP,Boost Control: Ratio Control Value P Flt Ld Map (4x4) [0x1D84BC],verified,research,flat (single value: blank/disabled)
 table,PCR_rEngTempCorBasLP_MAP,Boost Control: Ratio Engine Temperature Correction Base LP Map (4x4) [0x1D9874],verified,research,flat (single value: blank/disabled)
@@ -1339,6 +1339,9 @@ table,EMDmp_rPsDisbl_CA,EMDmp: Ratio Ps Disable (1x1) [0x1AEC32],gap-aligned,res
 table,EMDmp_stPwrStgDis_CA,EMDmp: State Pwr Stg Dis (1x1) [0x1AEC39],verified,research,flat (single value: blank/disabled)
 table,FMA_qAdapIni_X_AXIS,Axis - FMA: Quantity Adap Init (X) (8x1) [0x1B4EB2],gap-aligned,research,tier gap-aligned
 table,FMA_qAdapIni_Y_AXIS,Axis - FMA: Quantity Adap Init (Y) (8x1) [0x1B4EC4],gap-aligned,research,tier gap-aligned
+table,,Engine Protection Torque Limiter Map 5 (9x9) [0x1B3D98],confirmed-external,CORE,externally confirmed
+table,,Boost Actuator Pilot Duty Map 12 (6x6) [0x1D8EE4],confirmed-external,CORE,externally confirmed
+table,,Boost Actuator Pilot Duty Map 13 (12x12) [0x1D90CC],confirmed-external,CORE,externally confirmed
 constant,APP_swtPlaChkEna_C,Accelerator Brake Plausibility Check Enable Switch [0x192B71],verified,CORE,
 constant,APP_trqBrkLow_C,Accelerator Brake Plausibility Lower Torque Threshold [0x192BA8],verified,CORE,
 constant,APP_vLim_C,Accelerator Brake Plausibility Minimum Speed Threshold [0x192BAC],verified,CORE,
