@@ -2,8 +2,8 @@
 <XDFFORMAT version="1.60">
   <XDFHEADER>
     <flags>0x1</flags>
-    <deftitle>BMW EDC17CP09 SW 1037550612 (E70-E90 M57TU2) v1.5</deftitle>
-    <description>v1.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550612. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.</description>
+    <deftitle>BMW EDC17CP09 SW 1037550612 (E70-E90 M57TU2) v1.6</deftitle>
+    <description>v1.6 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550612. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal.</description>
     <author>th3cavalry / EDC17CP09 Open XDF Project</author>
     <baseoffset offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -748,45 +748,45 @@
     <description>Secondary coolant overheat fuel derate multiplier.</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1013" flags="0x0">
-    <title>Idle speed setpoint - A/C &amp; High Electrical Load #2 (8x8) [0x1B636C]</title>
+    <title>Engine Start Torque Request Map #2 (8x8) [0x1B636C]</title>
     <CATEGORYMEM index="0" category="5" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B635C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>mbar</units>
+      <units>hPa</units>
       <indexcount>8</indexcount>
       <decimalpl>1</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="1.000000 * X">
+      <MATH equation="X">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="y" uniqueid="0x0">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B634C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B634C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
       <units>deg C</units>
       <indexcount>8</indexcount>
       <embedinfo type="1" />
       <datatype>0</datatype>
       <unittype>0</unittype>
       <DALINK index="0" />
-      <MATH equation="0.100000 * X - 273.140000">
+      <MATH equation="X*0.1-273.14">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
     <XDFAXIS id="z">
-      <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B636C" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
-      <units>RPM</units>
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B636C" mmedelementsizebits="16" mmedrowcount="8" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>Nm</units>
       <decimalpl>2</decimalpl>
       <min>0.000000</min>
       <max>255.000000</max>
       <outputtype>1</outputtype>
-      <MATH equation="0.500000 * X">
+      <MATH equation="X*0.1">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>
-    <description>Secondary A/C &amp; electrical load idle RPM setpoint map.</description>
+    <description>Engine start torque demand map (Nm) by coolant temperature and ambient pressure (twin of HLSDem_trqReqStrtMSA_MAP).</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x1014" flags="0x0">
     <title>Start of injection - Main Warm Base #1 (16x16) [0x1B8178]</title>
@@ -7367,7 +7367,7 @@
     <description>Level-2 safety watchdog engine friction loss map (%).</description>
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10AE" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #1 (10x1) [0x1A420C]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A41F8" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7406,7 +7406,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10AF" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #2 (10x1) [0x1A4236]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A4222" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7445,7 +7445,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B0" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #3 (10x1) [0x1A4260]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A424C" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7484,7 +7484,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B1" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #4 (10x1) [0x1A428A]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A4276" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7523,7 +7523,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B2" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #5 (10x1) [0x1A42B4]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A42A0" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7562,7 +7562,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B3" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #6 (10x1) [0x1A43CC]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A43B8" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7601,7 +7601,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B4" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #7 (10x1) [0x1A43F6]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A43E2" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7640,7 +7640,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B5" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #8 (10x1) [0x1A4420]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A440C" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7679,7 +7679,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B6" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #9 (10x1) [0x1A444A]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A4436" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -7718,7 +7718,7 @@
     <description />
   </XDFTABLE>
   <XDFTABLE uniqueid="0x10B7" flags="0x0">
-    <title>EGR hysteresis (10x1)</title>
+    <title>EGR hysteresis #10 (10x1) [0x1A4474]</title>
     <CATEGORYMEM index="0" category="3" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1A4460" mmedelementsizebits="16" mmedcolcount="10" mmedmajorstridebits="0" mmedminorstridebits="0" />
@@ -25906,20 +25906,6 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="0.100000 * X">
-      <VAR id="X" />
-    </MATH>
-  </XDFCONSTANT>
-  <XDFCONSTANT uniqueid="0x51B2">
-    <title>Torque limiter (limp) axis size header [0x1B3404]</title>
-    <description>16-bit axis length descriptor for 0x1086 (must remain 10).</description>
-    <CATEGORYMEM index="0" category="11" />
-    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B3404" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
-    <units>Elements</units>
-    <decimalpl>0</decimalpl>
-    <datatype>0</datatype>
-    <unittype>0</unittype>
-    <DALINK index="0" />
-    <MATH equation="X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>

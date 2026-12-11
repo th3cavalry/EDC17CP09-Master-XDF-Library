@@ -93,7 +93,7 @@ python3 tools/validate_xdf.py path/to/definition.xdf path/to/your_ecu_2mb_flash.
 
 The validator checks:
 - Calibration region bounds (`0x180000` - `0x1FE900`)
-- Zero byte overlaps across all tables and scalar constants
+- Zero byte overlaps across all table Z-data, X/Y axes, and scalar constants, plus natural 16/32-bit alignment and zero duplicate Bosch symbols
 - Bosch inline dimension headers (`<HH` / `<H` / `<BB` / `<B`) ahead of inline axes
 - Axis monotonicity (ascending or descending)
 - Valid TunerPro fixed-decimal `<MATH>` equations (no scientific notation)
@@ -116,6 +116,6 @@ The validator checks:
 ## How Matching Works
 
 1. **Stage 1 (Inline Landmarks and Z-Correlation):** Locates unique Bosch inline map/curve signatures in the target calibration region, builds a monotonic landmark anchor chain (longest increasing subsequence), and resolves shifted inline maps/curves between landmarks using exact Bosch headers and Z-surface correlation.
-2. **Stage 2 (Shared Axes and Scalar Context):** Matches standalone Bosch `AXIS_PTS` tables, resolves shared-axis `MapG`/`CurG` tables anchored by those axes and landmarks, and matches key-module `VALUE` scalars via 26-byte surrounding context windows.
+2. **Stage 2 (Shared Axes and Scalar Context):** Matches standalone Bosch `AXIS_PTS` tables, resolves shared-axis `MapG`/`CurG` tables anchored by those axes and landmarks, and matches key-module `VALUE` scalars via surrounding context windows (12 bytes before + value + 12 bytes after; `VAL_BLK` arrays and `FLOAT32_IEEE` tables are currently skipped).
 3. **Stage 3 (TriCore `A9` Module Alignment, optional):** Locates the Bosch `A9` calibration module pointer table in both reference and target flash images, disassembles TriCore `ld.a aX, [a9]#off` + `lea`/`ld.*` instructions with Capstone, aligns calibration modules between builds, and recovers additional maps, curves, and scalars whose byte layout changed.
 4. **Stage 4 (Assembly and Validation):** Filters unused filler stubs, reserves every claimed byte span across tables and constants to prevent overlaps, formats TunerPro-safe fixed-decimal `<MATH>` equations, and verifies the resulting `.xdf` against the target binary.

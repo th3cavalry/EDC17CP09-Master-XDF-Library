@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Bosch EDC17CP09 TriCore A9 calibration module pointer table & code-reference matcher."""
 from __future__ import annotations
-import bisect, json, re, struct, sys, time
+import bisect, re, struct
 from collections import defaultdict
-from pathlib import Path
 try:
     from capstone import Cs, CS_ARCH_TRICORE, CS_MODE_TRICORE_131
+    _MD = Cs(CS_ARCH_TRICORE, CS_MODE_TRICORE_131)
     HAS_CAPSTONE = True
-except ImportError:
+except Exception:
     Cs = CS_ARCH_TRICORE = CS_MODE_TRICORE_131 = None
+    _MD = None
     HAS_CAPSTONE = False
 
 from match_engine import match_items_to_binary, unpack_vals, is_monotonic, z_similarity, lis_pairs, CAL_START, CAL_END
 
-_MD = Cs(CS_ARCH_TRICORE, CS_MODE_TRICORE_131) if HAS_CAPSTONE else None
 
 
 def find_a9_table(buf: bytes, cal_lo: int, cal_hi: int) -> tuple[int, list[int]]:

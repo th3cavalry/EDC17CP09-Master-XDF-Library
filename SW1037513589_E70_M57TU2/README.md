@@ -1,6 +1,6 @@
-# BMW EDC17CP09 SW 1037513589 (v1.5)
+# BMW EDC17CP09 SW 1037513589 (v1.6)
 
-**XDF File:** `BMW_EDC17CP09_SW1037513589_E70_M57TU2_v1.5.xdf`
+**XDF File:** `BMW_EDC17CP09_SW1037513589_E70_M57TU2_v1.6.xdf`
 
 ## Notice and Disclaimer
 
@@ -15,13 +15,19 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Nov 2010 (SP-Daten v74, I-Stufe E070-11-03-500)
 - **SP-Daten ZB Numbers:** 8516210, 8516213
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.5` (609 tables, 374 constants)
+- **Definition Version:** `v1.6` (609 tables, 373 constants)
 
 ## Compatible Vehicles
 
 - BMW X5 xDrive35d (E70, North America / US, 2010-2011, AT)
 
 ## Changelog
+
+### v1.6 (2026-12-11)
+- Refined definitions from 609 tables / 374 constants to 609 tables / 373 constants.
+- Removed the editable `Torque limiter (limp) axis size header` constant across all software versions to prevent accidental table dimension corruption.
+- Corrected `0x1B636C` (`Engine Start Torque Request Map #2`, twin of `HLSDem_trqReqStrtMSA_MAP`) from RPM x0.5 to Nm x0.1 with proper coolant temperature / ambient pressure axes, and numbered all `EGR hysteresis` tables uniquely with hex addresses.
+- Hardened `tools/a2l_parser.py` (Intel HEX checksum & EOF checks, 4 MB raw binary handling, strict unknown-dtype skipping) and `tools/tricore_a9_engine.py` (safe Capstone initialization fallback).
 
 ### v1.5 (2026-12-11)
 - Refined definitions from 609 tables / 374 constants to 609 tables / 374 constants.
@@ -117,8 +123,8 @@ Complete list of all 609 defined tables, ordered by Z-data hex address in the 2 
 | Desired air quantity - Active DPF Regen #1 (13x14) [0x1A0C06] | `0x1A0C06` (X:`0x1A0BEC`, Y:`0x1A0BD0`) | 14x13 | Air control | MAF setpoint map during active DPF regeneration. |
 | Desired air quantity - Active DPF Regen #2 (13x14) [0x1A0E4A] | `0x1A0E4A` (X:`0x1A0E30`, Y:`0x1A0E14`) | 14x13 | Air control | Secondary active DPF regeneration MAF setpoint map. |
 | Air Control - EGR Cooler Bypass Air Limit [AirCtl_mDesEGRClgBypLim_MAP] (2x2) [0x1A1C58] | `0x1A1C58` (X:`0x1A1C54`, Y:`0x1A1C50`) | 2x2 | Air control | Air mass per stroke threshold controlling EGR cooler bypass activation over speed and fuel quantity. (Bosch A2L: AirCtl_mDesEGRClgBypLim_MAP, module AirCtl_DesValCalc, Axes: Epm_nEng x InjCtl_qRaw). |
-| EGR hysteresis (10x1) | `0x1A3E58` (X:`0x1A3E44`) | 10x1 | Air control | Air control table (mg/Hub), axes: RPM. |
-| EGR hysteresis (10x1) | `0x1A4018` (X:`0x1A4004`) | 10x1 | Air control | Air control table (mg/Hub), axes: RPM. |
+| EGR hysteresis #5 (10x1) [0x1A3E58] | `0x1A3E58` (X:`0x1A3E44`) | 10x1 | Air control | Air control table (mg/Hub), axes: RPM. |
+| EGR hysteresis #10 (10x1) [0x1A4018] | `0x1A4018` (X:`0x1A4004`) | 10x1 | Air control | Air control table (mg/Hub), axes: RPM. |
 | Air Control - Throttle Ambient Temp Correction [AirCtl_rTVACtlATCor_MAP] (8x8) [0x1A4914] | `0x1A4914` (X:`0x1A4904`, Y:`0x1A48F4`) | 8x8 | Air control | Intake throttle valve control duty cycle correction for automatic transmission or ambient conditions. (Bosch A2L: AirCtl_rTVACtlATCor_MAP, module AirCtl_Gov, Axes: Epm_nEng x InjCtl_qRaw). |
 | Air Control - LP Setpoint Engine Temp Factor [AirCtl_facDesLPEngTempVCor_CUR] (8x1) [0x1A51AA] | `0x1A51AA` (X:`0x1A519A`) | 8x1 | Air control | Coolant-temperature-dependent correction factor for the low-pressure EGR air mass setpoint. (Bosch A2L: AirCtl_facDesLPEngTempVCor_CUR, module AirCtl_DesValCalcLP, Axes: CEngDsT_t). |
 | Air Control - LP Setpoint Vehicle Speed Factor [AirCtl_facDesLPVehVCor_CUR] (4x1) [0x1A51C4] | `0x1A51C4` (X:`0x1A51BC`) | 4x1 | Air control | Vehicle-speed-dependent correction factor for the low-pressure EGR air mass setpoint. (Bosch A2L: AirCtl_facDesLPVehVCor_CUR, module AirCtl_DesValCalcLP, Axes: VehV_v). |
@@ -196,7 +202,7 @@ Complete list of all 609 defined tables, ordered by Z-data hex address in the 2 
 | Idle Speed Raise Initial Map 2 [HLSDem_nSetPLoInit2_MAP] (8x8) [0x1B5A58] | `0x1B5A58` (X:`0x1B5A48`, Y:`0x1B5A38`) | 8x8 | Idle speed | Secondary map for raising initial engine idle speed based on coolant temperature and ambient pressure. (Bosch A2L: HLSDem_nSetPLoInit2_MAP, module HLSDem_Setpoint, Axes: CEngDsT_t x EnvP_p). |
 | Idle Speed Raise Initial Map [HLSDem_nSetPLoInit_MAP] (8x8) [0x1B5AFC] | `0x1B5AFC` (X:`0x1B5AEC`, Y:`0x1B5ADC`) | 8x8 | Idle speed | Primary map for raising initial engine idle speed based on coolant temperature and ambient pressure. (Bosch A2L: HLSDem_nSetPLoInit_MAP, module HLSDem_Setpoint, Axes: CEngDsT_t x EnvP_p). |
 | MSA Start Torque Request Map [HLSDem_trqReqStrtMSA_MAP] (8x8) [0x1B5BC4] | `0x1B5BC4` (X:`0x1B5BB4`, Y:`0x1B5BA4`) | 8x8 | Idle speed | Engine start torque demand map for auto start-stop operation based on temperature and ambient pressure. (Bosch A2L: HLSDem_trqReqStrtMSA_MAP, module HLSDem_Setpoint, Axes: HLSDem_tTrqReqStrt_mp x EnvP_p). |
-| Idle speed setpoint - A/C & High Electrical Load #2 (8x8) [0x1B5C68] | `0x1B5C68` (X:`0x1B5C58`, Y:`0x1B5C48`) | 8x8 | Idle speed | Secondary A/C & electrical load idle RPM setpoint map. |
+| Engine Start Torque Request Map #2 (8x8) [0x1B5C68] | `0x1B5C68` (X:`0x1B5C58`, Y:`0x1B5C48`) | 8x8 | Idle speed | Engine start torque demand map (Nm) by coolant temperature and ambient pressure (twin of HLSDem_trqReqStrtMSA_MAP). |
 | High Pressure Pump Fuel Temp Efficiency [HPUn_etaPmpFlTemp_CUR] (2x1) [0x1B5CF0] | `0x1B5CF0` (X:`0x1B5CEC`) | 2x1 | Bosch A2L (HPUn) | High-pressure fuel pump volumetric efficiency curve as a function of fuel temperature. (Bosch A2L: HPUn_etaPmpFlTemp_CUR, module HPUn_Co, Axes: FuelT_tFlSys). |
 | Aged High Pressure Pump Max Efficiency [HPUn_etaPmpMaxAged_CUR] (2x1) [0x1B5CFA] | `0x1B5CFA` (X:`0x1B5CF6`) | 2x1 | Bosch A2L (HPUn) | Maximum efficiency curve for an aged high-pressure fuel pump over engine speed. (Bosch A2L: HPUn_etaPmpMaxAged_CUR, module HPUn_Co, Axes: Epm_nEng). |
 | Idle Speed Control Torque Filter Constant [ISC_tiPT1TrqFlt_CUR] (5x1) [0x1B5FDC] | `0x1B5FDC` (X:`0x1B5FD2`) | 5x1 | Bosch A2L (ISC) | PT1 filter time constant curve for smoothing the idle speed controller output torque. (Bosch A2L: ISC_tiPT1TrqFlt_CUR, module ISC_SelPar, Axes: ISC_nDiffLoFlt_mp). |
@@ -672,7 +678,7 @@ Complete list of all 609 defined tables, ordered by Z-data hex address in the 2 
 
 ## Constants
 
-Complete list of all 374 scalar constants:
+Complete list of all 373 scalar constants:
 
 | Name | Location (Hex) | Size | Description |
 | :--- | :--- | :--- | :--- |
@@ -720,7 +726,6 @@ Complete list of all 374 scalar constants:
 | Afterrun Power Stage Diagnosis Delay Time [CoEng_tiPwrStgDiaRdy_C] [0x1AC3BA] | `0x1AC3BA` | 16-bit | Scalar constant specifying the delay time in ms before diagnosing switched-off actuators during engine afterrun in CoEng_StEng. (Bosch A2L scalar: CoEng_tiPwrStgDiaRdy_C, module CoEng_StEng). |
 | Engine Stop Enable Configuration Switch [CoEng_stStopEna_C] [0x1AC3BC] | `0x1AC3BC` | 8-bit | Dimensionless scalar configuration value selecting whether engine stop is permitted or prohibited in CoEng_StrtCtl. (Bosch A2L scalar: CoEng_stStopEna_C, module CoEng_StrtCtl). |
 | Engine Start Enable Configuration Switch [CoEng_stStrtEna_C] [0x1AC3BD] | `0x1AC3BD` | 8-bit | Dimensionless scalar configuration value selecting whether engine start is permitted or prohibited in CoEng_StrtCtl. (Bosch A2L scalar: CoEng_stStrtEna_C, module CoEng_StrtCtl). |
-| Torque limiter (limp) axis size header [0x1B2D16] | `0x1B2D16` | 16-bit | 16-bit axis length descriptor for 0x1086 (must remain 10). |
 | CAN Accelerator Pedal Angle Signal Switch [Com_swtAngAcpd_FA_C] [0x1B30AA] | `0x1B30AA` | 8-bit | Configures CAN message and signal processing for the accelerator pedal angle signal in the powertrain interface. (Bosch A2L scalar: Com_swtAngAcpd_FA_C, module EngECU_fa). |
 | CAN Vehicle Electrical System Voltage Switch [Com_swtBNVltg_FA_C] [0x1B30AB] | `0x1B30AB` | 8-bit | Configures CAN message and signal processing for the vehicle electrical system voltage signal in the powertrain interface. (Bosch A2L scalar: Com_swtBNVltg_FA_C, module EngECU_fa). |
 | CAN Displayed Engine Speed Signal Switch [Com_swtDispRpmPt_FA_C] [0x1B30AC] | `0x1B30AC` | 8-bit | Configures CAN message and signal processing for the displayed powertrain engine speed signal. (Bosch A2L scalar: Com_swtDispRpmPt_FA_C, module EngECU_fa). |

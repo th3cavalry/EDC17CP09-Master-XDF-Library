@@ -19,22 +19,35 @@ KEY_SCALAR_MODULES = {
 
 
 def load_hex_bytes(raw_hex: bytes, base_addr: int = 0x80000000, flash_size: int = 0x200000) -> bytes:
-    """Decode an Intel HEX image (or pass through a raw binary of flash_size) into a flat 2 MB buffer."""
-    if len(raw_hex) == flash_size and not raw_hex.lstrip().startswith(b":"):
-        return raw_hex
+    """Decode an Intel HEX image (or pass through a 2 MB / 4 MB raw binary) into a flat 2 MB buffer."""
+    if not raw_hex.lstrip().startswith(b":"):
+        if len(raw_hex) == flash_size:
+            return raw_hex
+        if len(raw_hex) == flash_size * 2:
+            return raw_hex[:flash_size]
+        raise ValueError(f"Expected Intel HEX or 2 MB / 4 MB raw binary, got {len(raw_hex):,} bytes.")
     buf = bytearray(b"\xff" * flash_size)
     ulba = 0
     usba = 0
-    for line in raw_hex.splitlines():
+    for lineno, line in enumerate(raw_hex.splitlines(), 1):
         s = line.decode("latin1", errors="ignore").strip()
+        if not s:
+            continue
         if not s.startswith(":"):
             continue
-        b = bytes.fromhex(s[1:])
+        try:
+            b = bytes.fromhex(s[1:])
+        except ValueError as exc:
+            raise ValueError(f"Malformed Intel HEX record at line {lineno}") from exc
+        if len(b) < 5 or (sum(b) & 0xFF) != 0:
+            raise ValueError(f"Intel HEX checksum mismatch at line {lineno}")
         n, off, t = b[0], (b[1] << 8) | b[2], b[3]
         d = b[4:4 + n]
-        if t == 4:
+        if t == 1:
+            break
+        if t == 4 and len(d) >= 2:
             ulba = ((d[0] << 8) | d[1]) << 16
-        elif t == 2:
+        elif t == 2 and len(d) >= 2:
             usba = ((d[0] << 8) | d[1]) << 4
         elif t == 0 and n > 0:
             a = ulba + usba + off - base_addr
@@ -144,7 +157,9 @@ def parse_record_layouts(text: str) -> dict:
             if fm:
                 pos = int(fm.group(1))
                 dt = fm.group(2)
-                bits, signed = type_map.get(dt, (16, True))
+                if dt not in type_map:
+                    continue
+                bits, signed = type_map[dt]
                 fields[key] = {"pos": pos, "dtype": dt, "bits": bits, "signed": signed}
         for ri, rm in enumerate(re.finditer(r"\bRESERVED\s+(\d+)\s+(\w+)", body)):
             rpos = int(rm.group(1))

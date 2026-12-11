@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Monotonic anchor + axis-header + Z-correlation matcher for Bosch EDC17CP09 binaries."""
 from __future__ import annotations
-import bisect, json, math, struct, sys
-from pathlib import Path
+import bisect, math, struct
 
 CAL_START = 0x180000
 CAL_END = 0x1FE900
@@ -112,7 +111,7 @@ def scan_candidate_headers(cal: bytes) -> dict[tuple[str, int, int], list[int]]:
     return idx
 
 
-def match_items_to_binary(ref_items: list[dict], tgt_bin: bytes, cal_start: int = CAL_START, cal_end: int = CAL_END) -> list[dict]:
+def match_items_to_binary(ref_items: list[dict], tgt_bin: bytes, cal_start: int = CAL_START, cal_end: int = CAL_END) -> tuple[list[dict], int]:
     """Match reference inline items into tgt_bin[cal_start:cal_end]."""
     cal = tgt_bin[cal_start:cal_end]
     cal_len = len(cal)

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Extended monotonic matcher for Bosch A2L shared-axis maps/curves (MapG/CurG) and key-module VALUE scalars."""
 from __future__ import annotations
-import bisect, json, sys
-from pathlib import Path
+import bisect
 
 from match_engine import (
     match_items_to_binary, unpack_vals, is_monotonic, z_similarity,

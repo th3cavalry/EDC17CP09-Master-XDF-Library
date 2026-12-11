@@ -1,6 +1,6 @@
-# BMW EDC17CP09 SW 1037514074 (v1.5)
+# BMW EDC17CP09 SW 1037514074 (v1.6)
 
-**XDF File:** `BMW_EDC17CP09_SW1037514074_F07_N57_v1.5.xdf`
+**XDF File:** `BMW_EDC17CP09_SW1037514074_F07_N57_v1.6.xdf`
 
 ## Notice and Disclaimer
 
@@ -15,13 +15,19 @@ This repository is a work in progress. We assume no liability for any damage to 
 - **Calibration Release:** Original bench read (DDE73a / N57D30O0-F07_ECE_OL)
 - **SP-Daten ZB Numbers:** N/A (bench read)
 - **Target Flash Image:** 2 MB internal PFlash (`0x000000` - `0x1FFFFF`), calibration region `0x180000` - `0x1FE900`
-- **Definition Version:** `v1.5` (449 tables, 291 constants)
+- **Definition Version:** `v1.6` (449 tables, 290 constants)
 
 ## Compatible Vehicles
 
 - BMW 530d Gran Turismo (F07, ECE, DDE73a, 2009-2011, AT)
 
 ## Changelog
+
+### v1.6 (2026-12-11)
+- Refined definitions from 449 tables / 291 constants to 449 tables / 290 constants.
+- Removed the editable `Torque limiter (limp) axis size header` constant across all software versions to prevent accidental table dimension corruption.
+- Corrected `0x1B636C` (`Engine Start Torque Request Map #2`, twin of `HLSDem_trqReqStrtMSA_MAP`) from RPM x0.5 to Nm x0.1 with proper coolant temperature / ambient pressure axes, and numbered all `EGR hysteresis` tables uniquely with hex addresses.
+- Hardened `tools/a2l_parser.py` (Intel HEX checksum & EOF checks, 4 MB raw binary handling, strict unknown-dtype skipping) and `tools/tricore_a9_engine.py` (safe Capstone initialization fallback).
 
 ### v1.5 (2026-12-11)
 - Refined definitions from 466 tables / 297 constants to 449 tables / 291 constants.
@@ -190,7 +196,7 @@ Complete list of all 449 defined tables, ordered by Z-data hex address in the 2 
 | Engine Running Base Glow Temperature Map [GlwCtl_tGlwEngRunBase_MAP] (8x8) [0x1C38CC] | `0x1C38CC` (X:`0x1C38BC`, Y:`0x1C38AC`) | 8x8 | Glow plug system | Base desired glow plug temperature map during engine operation based on speed and torque. (Bosch A2L: GlwCtl_tGlwEngRunBase_MAP, module GlwCtl_tCtl, Axes: Epm_nEng x CoETS_trqInrCurr). |
 | Idle Speed Raise Initial Map [HLSDem_nSetPLoInit_MAP] (8x8) [0x1C3D48] | `0x1C3D48` (X:`0x1C3D38`, Y:`0x1C3D28`) | 8x8 | Idle speed | Primary map for raising initial engine idle speed based on coolant temperature and ambient pressure. (Bosch A2L: HLSDem_nSetPLoInit_MAP, module HLSDem_Setpoint, Axes: CEngDsT_t x EnvP_p). |
 | Idle Speed Raise Initial Map 2 [HLSDem_nSetPLoInit2_MAP] (8x8) [0x1C3DEC] | `0x1C3DEC` (X:`0x1C3DDC`, Y:`0x1C3DCC`) | 8x8 | Idle speed | Secondary map for raising initial engine idle speed based on coolant temperature and ambient pressure. (Bosch A2L: HLSDem_nSetPLoInit2_MAP, module HLSDem_Setpoint, Axes: CEngDsT_t x EnvP_p). |
-| Idle speed setpoint - A/C & High Electrical Load #2 (8x8) [0x1C3F58] [HLSDem_trqReqStrtMSA_MAP] | `0x1C3F58` (X:`0x1C3F48`, Y:`0x1C3F38`) | 8x8 | Idle speed | Secondary A/C & electrical load idle RPM setpoint map. |
+| Engine Start Torque Request Map #2 (8x8) [0x1C3F58] [HLSDem_trqReqStrtMSA_MAP] | `0x1C3F58` (X:`0x1C3F48`, Y:`0x1C3F38`) | 8x8 | Idle speed | Engine start torque demand map (Nm) by coolant temperature and ambient pressure (twin of HLSDem_trqReqStrtMSA_MAP). |
 | Idle Speed Control Torque Filter Constant [ISC_tiPT1TrqFlt_CUR] (5x1) [0x1C4234] | `0x1C4234` (X:`0x1C422A`) | 5x1 | Bosch A2L (ISC) | PT1 filter time constant curve for smoothing the idle speed controller output torque. (Bosch A2L: ISC_tiPT1TrqFlt_CUR, module ISC_SelPar, Axes: ISC_nDiffLoFlt_mp). |
 | Injector Actuator Voltage Linearization Curve [IVActr_uActrLin_CUR] (2x1) [0x1C426C] | `0x1C426C` (X:`0x1C4268`) | 2x1 | Bosch A2L (IVActr) | Linearization curve for measured piezo injector actuator voltage. (Bosch A2L: IVActr_uActrLin_CUR, module IVActr_GetMeas, Axes: IVActr_uActrRaw_mp). |
 | Injector Actuator Temperature Adaptation Curve [IVActr_tActr_CUR] (4x1) [0x1C4292] | `0x1C4292` (X:`0x1C428A`) | 4x1 | Bosch A2L (IVActr) | Adaptation curve mapping coolant temperature to modeled injector actuator temperature. (Bosch A2L: IVActr_tActr_CUR, module IVActr_Temp, Axes: CEngDsT_t). |
@@ -512,7 +518,7 @@ Complete list of all 449 defined tables, ordered by Z-data hex address in the 2 
 
 ## Constants
 
-Complete list of all 291 scalar constants:
+Complete list of all 290 scalar constants:
 
 | Name | Location (Hex) | Size | Description |
 | :--- | :--- | :--- | :--- |
@@ -553,7 +559,6 @@ Complete list of all 291 scalar constants:
 | Engine Start Enable Configuration Switch [CoEng_stStrtEna_C] [0x1BA629] | `0x1BA629` | 8-bit | Dimensionless scalar configuration value selecting whether engine start is permitted or prohibited in CoEng_StrtCtl. (Bosch A2L scalar: CoEng_stStrtEna_C, module CoEng_StrtCtl). |
 | System Time Validity Timeout Threshold [Com_tiSysTimeOk_C] [0x1BB3E6] | `0x1BB3E6` | 16-bit | Sets the time threshold in ms for validating the system time signal received from the display ECU. (Bosch A2L scalar: Com_tiSysTimeOk_C, module DsplECU_flex). |
 | CAN System Communication Timeout [Com_tiSysTimeOut_C] [0x1BB3E8] | `0x1BB3E8` | 16-bit | System-level CAN message timeout threshold in milliseconds before declaring a communication timeout condition. (Bosch A2L scalar: Com_tiSysTimeOut_C, module DsplECU_flex). |
-| Torque limiter (limp) axis size header [0x1C0F9E] | `0x1C0F9E` | 16-bit | 16-bit axis length descriptor for 0x1086 (must remain 10). |
 | Overspeed Protection Upper Throttle Close Speed [EngPrt_nThrClsdHi_C] [0x1C1512] | `0x1C1512` | 16-bit | Scalar constant defining the upper engine speed threshold in rpm for closing the throttle during overspeed protection in EngPrt_OvrSpd. (Bosch A2L scalar: EngPrt_nThrClsdHi_C, module EngPrt_OvrSpd). |
 | Mechanical Protection CB Limit Positive Ramp [EngPrt_RmpCBLim.Pos_C] [0x1C1548] | `0x1C1548` | 32-bit | Positive torque ramp rate for the mechanical engine protection CB limit. (Bosch A2L scalar: EngPrt_RmpCBLim.Pos_C, module EngPrt_PrtLimMech). |
 | Mechanical Protection CB Limit Negative Ramp [EngPrt_RmpCBLim.Neg_C] [0x1C154C] | `0x1C154C` | 32-bit | Negative torque ramp rate for the mechanical engine protection CB limit. (Bosch A2L scalar: EngPrt_RmpCBLim.Neg_C, module EngPrt_PrtLimMech). |
