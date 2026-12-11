@@ -23,13 +23,13 @@ This repository is a work in progress. We assume no liability for any damage to 
 
 ## Changelog
 
-### v1.6 (2026-12-11)
+### v1.6 (2026-12-10)
 - Refined definitions from 649 tables / 412 constants to 649 tables / 411 constants.
 - Removed the editable `Torque limiter (limp) axis size header` constant across all software versions to prevent accidental table dimension corruption.
 - Corrected `0x1B636C` (`Engine Start Torque Request Map #2`, twin of `HLSDem_trqReqStrtMSA_MAP`) from RPM x0.5 to Nm x0.1 with proper coolant temperature / ambient pressure axes, and numbered all `EGR hysteresis` tables uniquely with hex addresses.
 - Hardened `tools/a2l_parser.py` (Intel HEX checksum & EOF checks, 4 MB raw binary handling, strict unknown-dtype skipping) and `tools/tricore_a9_engine.py` (safe Capstone initialization fallback).
 
-### v1.5 (2026-12-11)
+### v1.5 (2026-12-10)
 - Refined definitions from 659 tables / 412 constants to 649 tables / 412 constants.
 - Fixed ASAP2 `RESERVED` padding byte parsing for all `CurTKL_*` curves (correcting 1-byte early odd-address offsets across all 14 software versions).
 - Eliminated all duplicate Bosch symbol definitions, enforced full axis-vs-data overlap prevention and natural 16/32-bit alignment (fixing misplaced odd-address constants), and deferred to authentic Bosch A2L scaling/signedness when legacy labels disagreed (such as `HLSDem_trqReqStrtMSA_MAP`).
