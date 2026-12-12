@@ -1,4 +1,4 @@
-<!-- Written 12/11/2026 17:07:00 -->
+<!-- Written 12/11/2026 19:30:47 -->
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
@@ -80876,7 +80876,7 @@
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3D86" mmedelementsizebits="16" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>-</units>
-      <indexcount>8</indexcount>
+      <indexcount>9</indexcount>
       <decimalpl>0</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -80889,7 +80889,7 @@
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3D74" mmedelementsizebits="16" mmedcolcount="9" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>rpm</units>
-      <indexcount>13</indexcount>
+      <indexcount>9</indexcount>
       <decimalpl>1</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -80916,7 +80916,7 @@
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D8ED8" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>mg/hub</units>
-      <indexcount>8</indexcount>
+      <indexcount>6</indexcount>
       <decimalpl>3</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -80929,7 +80929,7 @@
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1D8ECC" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>RPM</units>
-      <indexcount>13</indexcount>
+      <indexcount>6</indexcount>
       <decimalpl>1</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -80956,7 +80956,7 @@
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D90B4" mmedelementsizebits="16" mmedcolcount="12" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>mg/hub</units>
-      <indexcount>8</indexcount>
+      <indexcount>12</indexcount>
       <decimalpl>2</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
@@ -80969,7 +80969,7 @@
     <XDFAXIS id="y" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D909C" mmedelementsizebits="16" mmedcolcount="12" mmedmajorstridebits="16" mmedminorstridebits="0" />
       <units>rpm</units>
-      <indexcount>13</indexcount>
+      <indexcount>12</indexcount>
       <decimalpl>1</decimalpl>
       <embedinfo type="1" />
       <datatype>0</datatype>
