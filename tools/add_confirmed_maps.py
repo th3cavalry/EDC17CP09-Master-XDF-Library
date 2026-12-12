@@ -63,7 +63,19 @@ def axes_ok(d, z, rows, cols):
 def load(p): return ET.fromstring(Path(p).read_text(encoding='utf-8'))
 
 
+def fix_indexcounts(root):
+    """Keep each axis <indexcount> equal to the table's real column/row count (TunerPro reads it)."""
+    for e in root.findall('XDFTABLE'):
+        z = e.find("XDFAXIS[@id='z']/EMBEDDEDDATA")
+        if z is None: continue
+        for k, n in (('x', int(z.get('mmedcolcount') or 1)), ('y', int(z.get('mmedrowcount') or 1))):
+            a = e.find(f"XDFAXIS[@id='{k}']")
+            ic = a.find('indexcount') if a is not None else None
+            if ic is not None and ic.text != str(n): ic.text = str(n)
+
+
 def write(root, path):
+    fix_indexcounts(root)
     ET.indent(root, space='  ')
     with open(path, 'w', encoding='ascii', errors='xmlcharrefreplace', newline='\n') as fh:
         fh.write(f'<!-- Written {time.strftime("%m/%d/%Y %H:%M:%S")} -->\n'); fh.write(ET.tostring(root, encoding='unicode')); fh.write('\n')
