@@ -659,7 +659,7 @@ table,MeUn_iLin_CUR,Metering Unit Analog Input Linearization Curve (2x1) [0x1D1B
 table,Rail_dvolPreCtlBas_MAP,Metering Unit Base Feedforward Flow Map (16x16) [0x1E32C4],verified,CORE,
 table,Rail_dvolMeUnClose_CUR,Metering Unit Closing Control Deviation Curve (12x1) [0x1E27B2],verified,CORE,
 table,Rail_tiMeUnCtlDT1_CUR,Metering Unit Control DT1 Time Constant (5x1) [0x1E2C68],verified,research,flat (single value: blank/disabled); values 202..202 outside A2L 0.001..16.78
-table,Rail_tiMeUnCtlPT1_CUR,Metering Unit Control PT1 Time Constant (8x1) [0x1E2C84],verified,research,values 1353..1766 outside A2L 0.001..16.78
+table,Rail_tiMeUnCtlPT1_CUR,Metering Unit Control PT1 Time Constant (8x1) [0x1E2C84],verified,CORE,
 table,Rail_qMeUnCtlType_CUR,Metering Unit Control Switchover Quantity Curve (8x1) [0x1E2E82],verified,research,flat (single value: blank/disabled); values -1..-1 outside A2L 0..327.7
 table,Rail_dvolMeUnCtlUpLim_CUR,Metering Unit Control Upper Flow Limit (11x1) [0x1E2A70],verified,CORE,
 table,Rail_facMeUnDvt_CUR,Metering Unit Deviation Weighting Factor Curve (12x1) [0x1E288C],verified,research,fails on 5 builds
@@ -684,7 +684,7 @@ table,MeUn_rLim_CUR,Metering Unit Temperature PWM Limit Curve (2x1) [0x1D1C60],v
 table,Rail_pSetMin_CUR,Minimum PCV Rail Pressure Setpoint Curve (4x1) [0x1E2A16],verified,CORE,
 table,Rail_pCPCFltMin_CUR,Minimum Rail Pressure Limit During CPC (16x1) [0x1E2F9E],verified,CORE,
 table,Rail_pSetPointMin_MAP,Minimum Rail Pressure Setpoint Map (2x2) [0x1E5604],verified,CORE,
-table,Rail_tiPCVCtlDT1_CUR,PCV Control DT1 Time Constant Curve (5x1) [0x1E2DFC],verified,research,flat (single value: blank/disabled); values 2021..2021 outside A2L 0.001..16.78
+table,Rail_tiPCVCtlDT1_CUR,PCV Control DT1 Time Constant Curve (5x1) [0x1E2DFC],verified,research,flat (single value: blank/disabled)
 table,Rail_pPCVInitI_MAP,PCV Controller Integral Initialization Map (12x8) [0x1E294C],verified,CORE,
 table,Rail_pPCVRedOfs_CUR,PCV Feedforward Pressure Reduction Offset (4x1) [0x1E35D8],verified,research,flat (single value: blank/disabled)
 table,Rail_pPCVDvtMax_CUR,PCV Max Rail Pressure Deviation Limit (4x1) [0x1E3122],verified,CORE,
@@ -1425,9 +1425,9 @@ constant,APP_swtNoFlt_C,Accelerator Pedal: Switch No Flt [0x191901],bracketed,re
 constant,APP_swtRstCon_C,Accelerator Pedal: Switch Reset Con [0x1918C9],verified,CORE,
 constant,APP_swtStepLim_C,Accelerator Pedal: Switch Step Limit [0x191902],verified,CORE,
 constant,APP_swtVehDynReqd_C,Accelerator Pedal: Switch Veh Dyn Reqd [0x1918CA],bracketed,research,tier bracketed
-constant,APP_tidrPT1Flt_C,Accelerator Pedal: Tidr PT1 Flt [0x191904],verified,research,values 4.295e+04..4.295e+04 outside A2L 0.01..1
-constant,APP_tiMidPosPT1_C,Accelerator Pedal: Time Mid Positive PT1 [0x191920],gap-aligned,research,tier gap-aligned; values 3.579e+04..3.579e+04 outside A2L 2e-06..4295
-constant,APP_tiUppPosPT1_C,Accelerator Pedal: Time Upp Positive PT1 [0x191934],verified,research,values 4.295e+05..4.295e+05 outside A2L 2e-06..4295
+constant,APP_tidrPT1Flt_C,Accelerator Pedal: Tidr PT1 Flt [0x191904],verified,CORE,
+constant,APP_tiMidPosPT1_C,Accelerator Pedal: Time Mid Positive PT1 [0x191920],gap-aligned,research,tier gap-aligned
+constant,APP_tiUppPosPT1_C,Accelerator Pedal: Time Upp Positive PT1 [0x191934],verified,CORE,
 constant,AccPed_trqDemThres_C,Accelerator Pedal: Torque Demand Threshold [0x199DA4],verified,CORE,
 constant,AccPed_vVehVmax_C,Accelerator Pedal: Velocity Veh Vmax [0x199FDC],verified,CORE,
 constant,AccPed_vVehVmin_C,Accelerator Pedal: Velocity Veh Vmin [0x199FDE],verified,CORE,
@@ -1499,8 +1499,8 @@ constant,PT_rTraMax_C,PT: Ratio Tra Maximum [0x1EE4B2],verified,CORE,
 constant,PT_swtNoGripDet_C,PT: Switch No Grip Det [0x1DFB0D],verified,CORE,
 constant,PT_swtRTrqSel_C,PT: Switch R Torque Select [0x1DFB36],verified,CORE,
 constant,PT_swtTrqLos_C,PT: Switch Torque Los [0x1DF99E],verified,CORE,
-constant,PT_tiChkGrpDT1_C,PT: Time Chk Grp DT1 [0x1DFB10],verified,research,values 8590..8590 outside A2L 1..49.94
-constant,PT_tiChkGrpPT1_C,PT: Time Chk Grp PT1 [0x1DFB14],verified,research,values 8590..8590 outside A2L 1..49.94
+constant,PT_tiChkGrpDT1_C,PT: Time Chk Grp DT1 [0x1DFB10],verified,research,values 0.5..0.5 outside A2L 1..49.94
+constant,PT_tiChkGrpPT1_C,PT: Time Chk Grp PT1 [0x1DFB14],verified,research,values 0.5..0.5 outside A2L 1..49.94
 constant,PT_tiDebNoClthLoHi_C,PT: Time Debounce No Clth Low High [0x1DFB26],verified,CORE,
 constant,PT_tiDebNoGrip_C,PT: Time Debounce No Grip [0x1DFB28],verified,CORE,
 constant,PT_tiRTrqDly_C,PT: Time R Torque Delay [0x1DFB38],verified,CORE,
@@ -1776,11 +1776,11 @@ constant,SpdGov_stMskNegCurrTrqEna_C,SpdGov: State Mask Negative Curr Torque Ena
 constant,SpdGov_stMskNegLdTrqEna_C,SpdGov: State Mask Negative Ld Torque Enable [0x1ECC72],sibling-matched,research,tier sibling-matched
 constant,VehV_vDfl_C,Default Substitute Vehicle Speed Value [0x1F13CA],verified,CORE,
 constant,VehV_vMax_C,Maximum Plausible Vehicle Speed Limit [0x1F13CC],verified,CORE,
-constant,VehV_tiAPT1_C,Vehicle Speed Acceleration PT1 Time [0x1F13B8],verified,research,values 2.148e+04..2.148e+04 outside A2L 2e-06..4295
+constant,VehV_tiAPT1_C,Vehicle Speed Acceleration PT1 Time [0x1F13B8],verified,CORE,
 constant,VehV_vThresPla_C,Vehicle Speed Plausibility Check Threshold [0x1F13D0],verified,CORE,
 constant,VehV_tiDebMonPla_C,Vehicle Speed Plausibility Debounce Time [0x1F13BC],verified,CORE,
 constant,VehV_nThresPla_C,Vehicle Speed Plausibility Speed Threshold [0x1F13B4],verified,CORE,
-constant,VehV_tiVPT1_C,Vehicle Speed PT1 Filter Time Constant [0x1F13C4],verified,research,values 8.59e+04..8.59e+04 outside A2L 2e-06..4295
+constant,VehV_tiVPT1_C,Vehicle Speed PT1 Filter Time Constant [0x1F13C4],verified,CORE,
 constant,VehV_swtTrqSel_C,Vehicle Speed Torque Selection Switch [0x1F13B6],verified,CORE,
 constant,ACCI_aMax_C,ACCI: Acceleration Maximum [0x1901C8],verified,CORE,
 constant,ACCI_nDelta_C,ACCI: Speed Delta [0x1901D6],verified,CORE,
@@ -1843,13 +1843,13 @@ constant,SIIO_trqDesTCS_C,SIIO: Torque Desired TCS [0x1F13E6],verified,CORE,
 constant,SIIO_trqLeadTCS_C,SIIO: Torque Lead TCS [0x1F13E8],verified,CORE,
 constant,StWhl_phiAg_C,StWhl: Angle Ag [0x1F13EC],verified,CORE,
 constant,StWhl_dphiAg_C,StWhl: Dphi Ag [0x1F13EA],verified,CORE,
-constant,VehV_tiVehPT1_C,Vehicle Speed: Time Veh PT1 [0x1F13C0],verified,research,values 4.295e+04..4.295e+04 outside A2L 2e-06..4295
+constant,VehV_tiVehPT1_C,Vehicle Speed: Time Veh PT1 [0x1F13C0],verified,CORE,
 constant,VehV_trqThresPla_C,Vehicle Speed: Torque Threshold Pla [0x1F13C8],verified,CORE,
 constant,VehV_vMin_C,Vehicle Speed: Velocity Minimum [0x1F13CE],verified,CORE,
 constant,VehMot_mInrt_C,VehMot: Mass Inrt [0x1F1394],verified,CORE,
 constant,VehMot_tiFastLearn_C,VehMot: Time Fast Learn [0x1F1396],verified,CORE,
 constant,VehMot_tiTrqDragMin_C,VehMot: Time Torque Drag Minimum [0x1F1398],verified,CORE,
-constant,VehMot_tiTrqPrpPT1_C,VehMot: Time Torque Prp PT1 [0x1F13A4],verified,research,values 2.148e+04..2.148e+04 outside A2L 2e-06..4295
+constant,VehMot_tiTrqPrpPT1_C,VehMot: Time Torque Prp PT1 [0x1F13A4],verified,CORE,
 constant,VehMot_trqDragMax_C,VehMot: Torque Drag Maximum [0x1F13A8],verified,CORE,
 constant,VehMot_trqThresComp_C,VehMot: Torque Threshold Comp [0x1F13AC],verified,CORE,
 constant,VehMot_vMinDragEst_C,VehMot: Velocity Minimum Drag Est [0x1F13B0],verified,CORE,
@@ -1939,8 +1939,8 @@ constant,InjVlv_tiMI1ET_C,Main Injection 1 Remote Energizing Time [0x1D0016],ver
 constant,InjCrv_tiUppNegPT1_C,Main Injection Add Correction Neg High PT1 [0x1F81F0],verified,CORE,
 constant,InjCrv_tiLowNegPT1_C,Main Injection Add Correction Neg Low PT1 [0x1F81E0],verified,CORE,
 constant,InjCrv_tiMidNegPT1_C,Main Injection Add Correction Neg Mid PT1 [0x1F81E8],verified,CORE,
-constant,InjCrv_tiLowPosPT1_C,Main Injection Add Correction Pos Low PT1 [0x1F81E4],verified,research,values 8590..8590 outside A2L 1e-06..4295
-constant,InjCrv_tiMidPosPT1_C,Main Injection Add Correction Pos Mid PT1 [0x1F81EC],verified,research,values 4.295e+04..4.295e+04 outside A2L 1e-06..4295
+constant,InjCrv_tiLowPosPT1_C,Main Injection Add Correction Pos Low PT1 [0x1F81E4],verified,CORE,
+constant,InjCrv_tiMidPosPT1_C,Main Injection Add Correction Pos Mid PT1 [0x1F81EC],verified,CORE,
 constant,InjCrv_dphiMIDyn,Main Injection Dynamic Correction Negative Rate [0x1B6868],verified,CORE,
 constant,InjCrv_dpMIDynCorDT1,Main Injection Dynamic Pressure DT1 Gain [0x1B6870],verified,CORE,
 constant,InjCrv_dpMIDynCorDT1,Main Injection Dynamic Pressure DT1 Time Constant [0x1B686C],verified,CORE,
@@ -2489,7 +2489,7 @@ constant,Rail_pPreCtl_C,Pressure Valve Remote Feedforward Override Value [0x1E35
 constant,Rail_PCVMon,Pressure Valve Stage Two Negative Deviation [0x1E310E],verified,CORE,
 constant,Rail_facLeakAged_C,Rail Aged System Max Flow Factor [0x1E35AA],verified,CORE,
 constant,Rail_nThresStrt_C,Rail Control Start State Exit Speed [0x1E290E],verified,CORE,
-constant,Rail_tiDvtPressRedOfsPT1_C,Rail Deviation Reduced Offset PT1 Time [0x1E36D8],verified,research,values 1.432e+05..1.432e+05 outside A2L 30..100
+constant,Rail_tiDvtPressRedOfsPT1_C,Rail Deviation Reduced Offset PT1 Time [0x1E36D8],verified,CORE,
 constant,Rail_qMeUnCtlTypeHys_C,Rail Metering Unit Control Switchover Hysteresis [0x1E2E6E],verified,CORE,
 constant,Rail_dvolPreCtl_C,Rail Metering Unit Precontrol Flow Override [0x1E35A8],verified,CORE,
 constant,Rail_stPreCtlMeUnSel_C,Rail Metering Unit Precontrol Mode Switch [0x1E35AC],verified,CORE,
@@ -2627,9 +2627,9 @@ constant,MeUn_tClntMinActrTst_C,Metering Unit: Temperature Clnt Minimum Actr Tes
 constant,MeUn_tiActrTstMax_C,Metering Unit: Time Actr Test Maximum [0x1D1B84],verified,CORE,
 constant,MeUn_tiCrntCtlInit_C,Metering Unit: Time Crnt Control Init [0x1D1CC6],verified,CORE,
 constant,MeUn_tiDetActrTst_C,Metering Unit: Time Det Actr Test [0x1D1B88],verified,CORE,
-constant,MeUn_tiFltPT1Init_C,Metering Unit: Time Flt PT1 Init [0x1D1CD0],verified,research,values 4.295e+05..4.295e+05 outside A2L 2e-06..4295
-constant,MeUn_tiFlt1PT1_C,Metering Unit: Time Flt1 PT1 [0x1D1CC8],verified,research,values 4.772e+04..4.772e+04 outside A2L 2e-06..4295
-constant,MeUn_tiFlt2PT1_C,Metering Unit: Time Flt2 PT1 [0x1D1CCC],verified,research,values 4.295e+04..4.295e+04 outside A2L 2e-06..4295
+constant,MeUn_tiFltPT1Init_C,Metering Unit: Time Flt PT1 Init [0x1D1CD0],verified,CORE,
+constant,MeUn_tiFlt1PT1_C,Metering Unit: Time Flt1 PT1 [0x1D1CC8],verified,CORE,
+constant,MeUn_tiFlt2PT1_C,Metering Unit: Time Flt2 PT1 [0x1D1CCC],verified,CORE,
 constant,MeUn_tiPerUBattHi_C,Metering Unit: Time Per U Batt High [0x1D1BD6],verified,CORE,
 constant,MeUn_tiPh_C,Metering Unit: Time Ph [0x1D1C52],verified,CORE,
 constant,MeUn_tiRmpDurActrTst_C,Metering Unit: Time Ramp Dur Actr Test [0x1D1B8A],verified,CORE,
@@ -2695,9 +2695,9 @@ constant,PCV_tSwtMeUn_C,Pressure Control Valve: Temperature Swt Me Un [0x1DCC24]
 constant,PCV_tiAdaptMax_C,Pressure Control Valve: Time Adapt Maximum [0x1DCC20],verified,CORE,
 constant,PCV_tiCrntCtlInit_C,Pressure Control Valve: Time Crnt Control Init [0x1DCCF4],verified,CORE,
 constant,PCV_tiDurClose_C,Pressure Control Valve: Time Dur Close [0x1DCCF6],verified,CORE,
-constant,PCV_tiFltPT1Init_C,Pressure Control Valve: Time Flt PT1 Init [0x1DCD00],verified,research,values 4.295e+05..4.295e+05 outside A2L 2e-06..4295
-constant,PCV_tiFlt1PT1_C,Pressure Control Valve: Time Flt1 PT1 [0x1DCCF8],verified,research,values 4.772e+04..4.772e+04 outside A2L 2e-06..4295
-constant,PCV_tiFlt2PT1_C,Pressure Control Valve: Time Flt2 PT1 [0x1DCCFC],verified,research,values 4.295e+04..4.295e+04 outside A2L 2e-06..4295
+constant,PCV_tiFltPT1Init_C,Pressure Control Valve: Time Flt PT1 Init [0x1DCD00],verified,CORE,
+constant,PCV_tiFlt1PT1_C,Pressure Control Valve: Time Flt1 PT1 [0x1DCCF8],verified,CORE,
+constant,PCV_tiFlt2PT1_C,Pressure Control Valve: Time Flt2 PT1 [0x1DCCFC],verified,CORE,
 constant,PCV_tiNoStrt_C,Pressure Control Valve: Time No Start [0x1DCD06],verified,CORE,
 constant,PCV_uBattHi_C,Pressure Control Valve: Voltage Batt High [0x1DCD0A],verified,CORE,
 constant,PCV_uBattLo_C,Pressure Control Valve: Voltage Batt Low [0x1DCD0C],verified,CORE,
@@ -2713,7 +2713,7 @@ constant,RailP_tOfsTstStrt_C,Rail Pressure: Temperature Offset Test Start [0x1E2
 constant,RailP_tidPresRst_C,Rail Pressure: Tid Pressure Reset [0x1E2748],verified,CORE,
 constant,RailP_tiERS_C,Rail Pressure: Time ERS [0x1E2758],verified,CORE,
 constant,RailP_tiEvalDel_C,Rail Pressure: Time Eval Delay [0x1E275C],verified,CORE,
-constant,RailP_tiFlt1PT1_C,Rail Pressure: Time Flt1 PT1 [0x1E2738],verified,research,values 4.295e+05..4.295e+05 outside A2L 2e-06..4295
+constant,RailP_tiFlt1PT1_C,Rail Pressure: Time Flt1 PT1 [0x1E2738],verified,CORE,
 constant,RailP_tiOfsTstAftRun_C,Rail Pressure: Time Offset Test Aft Run [0x1E275E],verified,CORE,
 constant,RailP_tiOfsTstStrt_C,Rail Pressure: Time Offset Test Start [0x1E2776],verified,CORE,
 constant,Rail_iMeUnClsHpTst_C,Rail: Current Me Un Cls Hp Test [0x1E2EA4],verified,CORE,
@@ -2808,7 +2808,7 @@ constant,TCPrt_tiChrgPmpCtlLoHiRls3_C,TCPrt: Time Chrg Pmp Control Low High Rls3
 constant,TCPrt_tiChrgPmpGovRlsAllHiLo_C,TCPrt: Time Chrg Pmp Governor Rls All High Low [0x1EDAB8],verified,CORE,
 constant,TCPrt_tiChrgPmpGovRlsAllLoHi_C,TCPrt: Time Chrg Pmp Governor Rls All Low High [0x1EDABA],verified,CORE,
 constant,TCPrt_tiChrgPmpMonHLSDem_C,TCPrt: Time Chrg Pmp Mon HLS Demand [0x1ED78C],bracketed,research,tier bracketed
-constant,TCPrt_tiChrgPmpPT1_C,TCPrt: Time Chrg Pmp PT1 [0x1ED790],verified,research,values 4.295e+04..4.295e+04 outside A2L 0.14..4295
+constant,TCPrt_tiChrgPmpPT1_C,TCPrt: Time Chrg Pmp PT1 [0x1ED790],verified,research,values 0.1..0.1 outside A2L 0.14..4295
 constant,TCPrt_tiClthDlyHiLo_C,TCPrt: Time Clth Delay High Low [0x1ED794],verified,CORE,
 constant,TCPrt_tiDebChrgPmpHiLo_C,TCPrt: Time Debounce Chrg Pmp High Low [0x1ED7E4],verified,CORE,
 constant,TCPrt_tiDebChrgPmpLoHi_C,TCPrt: Time Debounce Chrg Pmp Low High [0x1ED7E6],verified,CORE,
@@ -3090,7 +3090,7 @@ constant,AirCtl_tiEOMNrmMax_C,Air Control: Time EOM Normal Maximum [0x1A2590],ga
 constant,AirCtl_tiLoIdl_C,Air Control: Time Low Idle [0x1A1742],verified,CORE,
 constant,AirCtl_tiPCRCtl,Air Control: Time PCR Control Time High Low [0x1A8DF0],sibling-matched,research,tier sibling-matched
 constant,AirCtl_tiPCRCtl,Air Control: Time PCR Control Time Low High [0x1A8DF2],sibling-matched,research,tier sibling-matched
-constant,AirCtl_tiPT1EGRPreCtl_C,Air Control: Time PT1 EGR Pre Control [0x19A2CC],verified,CORE,
+constant,AirCtl_tiPT1EGRPreCtl_C,Air Control: Time PT1 EGR Pre Control [0x19A2CC],verified,research,values 6.608e+04..6.608e+04 outside A2L 0.1..1000
 constant,Air_numEngTempAFSt_C,Air: Count Engine Temperature AF St [0x191802],verified,CORE,
 constant,Air_IWinAFSt,Air: I Win AF St Ki [0x191808],verified,CORE,
 constant,Air_mAFSFrshMax_C,Air: Mass AFS Frsh Maximum [0x1917FA],verified,CORE,
@@ -3117,7 +3117,7 @@ constant,Air_tAirFldB2_C,Air: Temperature Air Fld B2 [0x1D1AA0],verified,CORE,
 constant,Air_tCACDsB1_C,Air: Temperature CAC Ds B1 [0x1D1D2C],verified,CORE,
 constant,Air_tCACDsB2_C,Air: Temperature CAC Ds B2 [0x1D1D2E],verified,CORE,
 constant,Air_tDiffLim_C,Air: Temperature Difference Limit [0x191806],verified,CORE,
-constant,Air_tiPT1T1PIntkVUs_C,Air: Time PT1 T1 P Intk V Us [0x1DF948],verified,research,values 2.147e+09..2.147e+09 outside A2L 2e-06..4295
+constant,Air_tiPT1T1PIntkVUs_C,Air: Time PT1 T1 P Intk V Us [0x1DF948],verified,CORE,
 constant,Air_TransStgPIntkVUs,Air: Trans Stg P Intk V Us Default [0x1DF930],verified,CORE,
 constant,Air_TransStgTCACDs,Air: Trans Stg TCAC Ds Default [0x1A9A9C],verified,CORE,
 constant,AirC_DigOutCmpr,AirC: Digital Out Cmpr Count Test Maximum [0x190224],verified,CORE,
@@ -3284,8 +3284,8 @@ constant,ASMod_tTrbnUsRef_C,ASMod: Temperature Trbn Us Ref [0x1976B0],verified,C
 constant,ASMod_tiCmprEnvPT1_C,ASMod: Time Cmpr Env PT1 [0x193CB0],verified,CORE,
 constant,ASMod_tiHPTrbnDynPT1_C,ASMod: Time HP Trbn Dyn PT1 [0x1976BE],verified,research,fails on 5 builds
 constant,ASMod_tiHPTrbnTempPT1_C,ASMod: Time HP Trbn Temperature PT1 [0x1976C2],verified,CORE,
-constant,ASMod_tiRelPosECBPT1_C,ASMod: Time Rel Positive ECBPT1 [0x193D74],verified,research,values 7.158e+04..7.158e+04 outside A2L 2e-06..1
-constant,ASMod_tiRelPosVSAPT1_C,ASMod: Time Rel Positive VSAPT1 [0x193D94],verified,research,values 7.158e+04..7.158e+04 outside A2L 2e-06..1
+constant,ASMod_tiRelPosECBPT1_C,ASMod: Time Rel Positive ECBPT1 [0x193D74],verified,CORE,
+constant,ASMod_tiRelPosVSAPT1_C,ASMod: Time Rel Positive VSAPT1 [0x193D94],verified,CORE,
 constant,ASMod_tiTrbChPosPT1_C,ASMod: Time Trb Ch Positive PT1 [0x19762C],verified,research,values 2.148e+04..2.148e+04 outside A2L 1..4295
 constant,ASMod_tiTrbnAdbtUsPT1_C,ASMod: Time Trbn Adbt Us PT1 [0x19762E],verified,research,values 3.277e+04..3.277e+04 outside A2L 1..4295
 constant,ASMod_tiTrbnPresUsPT1_C,ASMod: Time Trbn Pressure Us PT1 [0x197632],verified,research,values 1.074e+04..1.074e+04 outside A2L 1..4295
@@ -3460,7 +3460,7 @@ constant,VSwVlv_tiAdapPullDwn_C,VSwVlv: Time Adap Pull Dwn [0x1F1126],verified,C
 constant,VSwVlv_tiAdapPullUp_C,VSwVlv: Time Adap Pull Up [0x1F1128],verified,CORE,
 constant,VSwVlv_tiCrntEffFlt_C,VSwVlv: Time Crnt Eff Flt [0x1F137C],verified,research,values 1.432e+04..1.432e+04 outside A2L 2e-06..4295
 constant,VSwVlv_tiFailSafe_C,VSwVlv: Time Fail Safe [0x1F1380],verified,CORE,
-constant,VSwVlv_tiGovDT1_C,VSwVlv: Time Governor DT1 [0x1F1384],verified,research,values 4.295e+04..4.295e+04 outside A2L 2e-06..4295
+constant,VSwVlv_tiGovDT1_C,VSwVlv: Time Governor DT1 [0x1F1384],verified,CORE,
 constant,VSwVlv_tiIRedDly_C,VSwVlv: Time I Red Delay [0x1F1388],verified,CORE,
 constant,VSwVlv_tiOpnJamVlv_C,VSwVlv: Time Opn Jam Vlv [0x1F112A],verified,CORE,
 constant,VSwVlv_tiOpnSpgDiag_C,VSwVlv: Time Opn Spg Diag [0x1F112C],verified,CORE,
@@ -3590,7 +3590,7 @@ constant,EGRVlv_swtSensPrs_C,EGR Valve: Switch Sens Prs [0x1ABBAC],verified,CORE
 constant,EGRVlv_tiAdapJamVlv_C,EGR Valve: Time Adap Jam Vlv [0x1AC1EA],verified,CORE,
 constant,EGRVlv_tiAdapPullDwn_C,EGR Valve: Time Adap Pull Dwn [0x1AC1EC],verified,CORE,
 constant,EGRVlv_tiClsJamVlv_C,EGR Valve: Time Cls Jam Vlv [0x1AC1EE],verified,CORE,
-constant,EGRVlv_tiParDT1_C,EGR Valve: Time Par DT1 [0x1AC13C],verified,research,values 8.59e+04..8.59e+04 outside A2L 0.001..4295
+constant,EGRVlv_tiParDT1_C,EGR Valve: Time Par DT1 [0x1AC13C],verified,CORE,
 constant,EGRVlv_tiRepRls_C,EGR Valve: Time Rep Rls [0x1AC1F4],verified,CORE,
 constant,EGRVlv_TransStg,EGR Valve: Trans Stg Default [0x1AC1F0],verified,CORE,
 constant,EGRVlv_uBattMax_C,EGR Valve: Voltage Batt Maximum [0x1AC204],gap-aligned,research,tier gap-aligned
@@ -3752,7 +3752,7 @@ constant,Exh_tiO2EvalNoCat2Ds_C,Exhaust: Time O2 Eval No Cat2 Ds [0x1D2188],veri
 constant,Exh_tiO2EvalNSCDs_C,Exhaust: Time O2 Eval NSC Ds [0x1D2568],verified,CORE,
 constant,Exh_tiPT1rNOxNSCDs_C,Exhaust: Time PT 1 Ratio N Ox NSC Ds [0x1D1F68],verified,CORE,
 constant,Exh_tiPT1NoCat2Ds_C,Exhaust: Time PT1 No Cat2 Ds [0x1D213C],verified,CORE,
-constant,Exh_tiPT1PPFltDiff_C,Exhaust: Time PT1 PP Flt Difference [0x1DF9CC],verified,research,fails on 11 builds
+constant,Exh_tiPT1PPFltDiff_C,Exhaust: Time PT1 PP Flt Difference [0x1DF9CC],verified,CORE,
 constant,Exh_TrStgParPPFltUs,Exhaust: Tr Stg Par PP Flt Us Default [0x1DFA52],verified,CORE,
 constant,Exh_TransStgPPFltDiff,Exhaust: Trans Stg PP Flt Difference Default [0x1DF9D0],verified,CORE,
 constant,Exh_TransStgTOxiCatUs,Exhaust: Trans Stg T Oxi Cat Us Default [0x1EDFA8],verified,CORE,
@@ -3892,9 +3892,9 @@ constant,LSU_tiPerClb_C,Lambda Sensor: Time Per Clb [0x1D11F8],verified,CORE,
 constant,LSU_tiPT1FltO2Raw_C,Lambda Sensor: Time PT1 Flt O2 Raw [0x1D10C8],verified,CORE,
 constant,LSU_tiPT1FltRiRaw_C,Lambda Sensor: Time PT1 Flt Ri Raw [0x1D10CC],verified,CORE,
 constant,LSU_tiRiClb_C,Lambda Sensor: Time Ri Clb [0x1D10E8],verified,CORE,
-constant,LSU_tiRiClbPT1_C,Lambda Sensor: Time Ri Clb PT1 [0x1D10E4],verified,research,values 2.148e+04..2.148e+04 outside A2L 2e-06..4295
+constant,LSU_tiRiClbPT1_C,Lambda Sensor: Time Ri Clb PT1 [0x1D10E4],verified,CORE,
 constant,LSU_tiRiMeasDisa_C,Lambda Sensor: Time Ri Meas Disa [0x1D1018],verified,CORE,
-constant,LSU_tiRiPT1_C,Lambda Sensor: Time Ri PT1 [0x1D10EC],verified,research,values 4.295e+04..4.295e+04 outside A2L 2e-06..4295
+constant,LSU_tiRiPT1_C,Lambda Sensor: Time Ri PT1 [0x1D10EC],verified,CORE,
 constant,LSU_ti1stClb_C,Lambda Sensor: Time1 State Clb [0x1D11F4],verified,CORE,
 constant,LSU_uBattMaxHigh_C,Lambda Sensor: Voltage Batt Maximum High [0x1D104C],verified,CORE,
 constant,LSU_uBattMaxLow_C,Lambda Sensor: Voltage Batt Maximum Low [0x1D104E],verified,CORE,
@@ -4008,8 +4008,8 @@ constant,PFltLd_tiMaxOfsNO2_C,DPF Load: Time Maximum Offset NO2 [0x1DD164],verif
 constant,PFltLd_tiMaxOfsStrt_C,DPF Load: Time Maximum Offset Start [0x1DD166],verified,CORE,
 constant,PFltLd_tiOfsNO2Del_C,DPF Load: Time Offset NO2 Delay [0x1DD168],verified,CORE,
 constant,PFltLd_tiOfsStrtDel_C,DPF Load: Time Offset Start Delay [0x1DD16A],sibling-matched,research,tier sibling-matched
-constant,PFltLd_tiVolFlwPT1_C,DPF Load: Time Vol Flw PT1 [0x1DD1A4],sibling-matched,research,tier sibling-matched; values 1.432e+04..1.432e+04 outside A2L 2e-06..4295
-constant,PFltLd_tiVolFlwRgnPT1_C,DPF Load: Time Vol Flw Rgn PT1 [0x1DD1A8],verified,research,values 1.432e+04..1.432e+04 outside A2L 2e-06..4295
+constant,PFltLd_tiVolFlwPT1_C,DPF Load: Time Vol Flw PT1 [0x1DD1A4],sibling-matched,research,tier sibling-matched
+constant,PFltLd_tiVolFlwRgnPT1_C,DPF Load: Time Vol Flw Rgn PT1 [0x1DD1A8],verified,CORE,
 constant,PFltLd_vVehFltAshCorMax_C,DPF Load: Velocity Veh Flt Ash Correction Maximum [0x1DCE3C],verified,CORE,
 constant,PFltLd_vVehFltAshCorMin_C,DPF Load: Velocity Veh Flt Ash Correction Minimum [0x1DCE3E],verified,CORE,
 constant,PFltLd_dvolPFltMeasMin_C,DPF Load: Volume Flow P Flt Meas Minimum [0x1DCE50],verified,CORE,
@@ -4024,7 +4024,7 @@ constant,PFltPOp_DebGear,DPF Operating Point: Debounce Gear Time Low High [0x1DD
 constant,PFltPOp_stGearDebValMax_C,DPF Operating Point: State Gear Debounce Value Maximum [0x1DDEE0],verified,research,fails on 9 builds
 constant,PFltPOp_stGearDebValMin_C,DPF Operating Point: State Gear Debounce Value Minimum [0x1DDEE1],verified,CORE,
 constant,PFltPOp_swtTrqQnt_C,DPF Operating Point: Switch Torque Qnt [0x1DDEE2],verified,CORE,
-constant,PFltPOp_tiAPPRatPT1_C,DPF Operating Point: Time APP Ratio PT1 [0x1DDEE4],sibling-matched,research,tier sibling-matched; values 1.432e+04..1.432e+04 outside A2L 2e-06..4295
+constant,PFltPOp_tiAPPRatPT1_C,DPF Operating Point: Time APP Ratio PT1 [0x1DDEE4],sibling-matched,research,tier sibling-matched
 constant,PFltRgn_numHCCond_C,DPF Regeneration: Count HC Cond [0x1DE766],verified,CORE,
 constant,PFltRgn_numLst_C,DPF Regeneration: Count Lst [0x1DE767],verified,CORE,
 constant,PFltRgn_numPFltErr_C,DPF Regeneration: Count P Flt Error [0x1DE769],verified,CORE,
@@ -4087,7 +4087,7 @@ constant,PFltRgn_tiEngOnMax_C,DPF Regeneration: Time Engine On Maximum [0x1DE818
 constant,PFltRgn_tiEngOnMaxDef_C,DPF Regeneration: Time Engine On Maximum Def [0x1DE814],verified,CORE,
 constant,PFltRgn_tiEngPrt_C,DPF Regeneration: Time Engine Prt [0x1DE824],verified,CORE,
 constant,PFltRgn_tiEngPrtDeb_C,DPF Regeneration: Time Engine Prt Debounce [0x1DE81C],verified,CORE,
-constant,PFltRgn_tiEngPrtPT1_C,DPF Regeneration: Time Engine Prt PT1 [0x1DE820],verified,research,values 4.295e+04..4.295e+04 outside A2L 2e-06..4295
+constant,PFltRgn_tiEngPrtPT1_C,DPF Regeneration: Time Engine Prt PT1 [0x1DE820],verified,CORE,
 constant,PFltRgn_tiHCCond_C,DPF Regeneration: Time HC Cond [0x1DE828],verified,CORE,
 constant,PFltRgn_tiKpRgnOvrRun_C,DPF Regeneration: Time Kp Rgn Ovr Run [0x1DDF3C],verified,CORE,
 constant,PFltRgn_tiLckSubs_C,DPF Regeneration: Time Lck Subs [0x1DE574],verified,CORE,
@@ -4165,8 +4165,8 @@ constant,PFlt_tiDvolStyChk_C,PFlt: Time Dvol Sty Chk [0x1DEEC0],verified,CORE,
 constant,PFlt_tiEngNrmOvldheal_C,PFlt: Time Engine Normal Ovldheal [0x1DEF48],verified,CORE,
 constant,PFlt_tiFstEngPrtRgnMax_C,PFlt: Time Fst Engine Prt Rgn Maximum [0x1DEF4C],verified,CORE,
 constant,PFlt_tiLoIdlSnceRgnMax_C,PFlt: Time Low Idle Snce Rgn Maximum [0x1DEF50],verified,CORE,
-constant,PFlt_tiPFltOvld1PT1_C,PFlt: Time P Flt Ovld1 PT1 [0x1DEF64],verified,research,values 1.432e+04..1.432e+04 outside A2L 2e-06..4295
-constant,PFlt_tiPFltOvld2PT1_C,PFlt: Time P Flt Ovld2 PT1 [0x1DEF68],verified,research,values 1.432e+04..1.432e+04 outside A2L 2e-06..4295
+constant,PFlt_tiPFltOvld1PT1_C,PFlt: Time P Flt Ovld1 PT1 [0x1DEF64],verified,CORE,
+constant,PFlt_tiPFltOvld2PT1_C,PFlt: Time P Flt Ovld2 PT1 [0x1DEF68],verified,CORE,
 constant,PFlt_tiWakeUpTrans_C,PFlt: Time Wake Up Trans [0x1DEF6C],verified,CORE,
 constant,PFlt_dvolRstDfpEngPrtMon_C,PFlt: Volume Flow Reset Dfp Engine Prt Mon [0x1DED12],verified,research,fails on 5 builds
 constant,PFltDem_tiDelAftNoSuc_C,PFltDem: Time Delay Aft No Suc [0x1DDF04],verified,CORE,
@@ -4672,7 +4672,7 @@ constant,StSys_tiStrtTipMin_C,Start System: Time Start Tip Minimum [0x1ED42A],ve
 constant,StSys_tiStrtTipNoMonitor_C,Start System: Time Start Tip No Monitor [0x1ED42C],verified,CORE,
 constant,StSys_tiStrtTipProt_C,Start System: Time Start Tip Prot [0x1ED42E],verified,CORE,
 constant,StSys_ti2MsWhlPrt_C,Start System: Time2 Ms Whl Prt [0x1ED436],verified,CORE,
-constant,StSys_tinFltPT1_C,Start System: Tin Flt PT1 [0x1ED438],verified,research,values 8590..8590 outside A2L 2e-06..4295
+constant,StSys_tinFltPT1_C,Start System: Tin Flt PT1 [0x1ED438],verified,CORE,
 constant,StSys_trqAdjMax_C,Start System: Torque Adj Maximum [0x1ED120],verified,CORE,
 constant,StSys_trqAdjVal_C,Start System: Torque Adj Value [0x1ED122],verified,CORE,
 constant,StSys_WrmEng,Start System: Wrm Engine Time Ramp Lck [0x1ED2D4],verified,CORE,
@@ -4752,7 +4752,7 @@ constant,Conv_facGnTrqHiInc_C,Torque Converter: Factor Gn Torque High Inc [0x1AA
 constant,Conv_facGnTrqResv_C,Torque Converter: Factor Gn Torque Resv [0x1AAA42],verified,CORE,
 constant,Conv_facNTrbnCorr_C,Torque Converter: Factor N Trbn Corr [0x1AAA44],verified,CORE,
 constant,Conv_LvrPosOffDebP,Torque Converter: Lvr Positive Off Debounce P Time High Low [0x1AAA4E],verified,CORE,
-constant,Conv_tiRTraGearPT1_C,Torque Converter: Time R Tra Gear PT1 [0x1AA694],verified,research,values 0..0 outside A2L 2e-06..4295
+constant,Conv_tiRTraGearPT1_C,Torque Converter: Time R Tra Gear PT1 [0x1AA694],verified,research,unreadable (ZeroDivisionError)
 constant,Conv_tiTrqResvPT1_C,Torque Converter: Time Torque Resv PT1 [0x1AA6A0],verified,CORE,
 constant,Tra_DT1TSCDiff,Transmission: DT1 TSC Difference Kd [0x1EE6A4],verified,CORE,
 constant,Tra_DT1TSCDiff,Transmission: DT1 TSC Difference T1 [0x1EE6A0],bracketed,research,tier bracketed
@@ -4794,8 +4794,8 @@ constant,Tra_stLevPosD_C,Transmission: State Lev Positive D [0x1EE502],verified,
 constant,Tra_swtDfl_C,Transmission: Switch Default [0x1EE503],verified,CORE,
 constant,Tra_tOilDfl_C,Transmission: Temperature Oil Default [0x1EE524],gap-aligned,research,tier gap-aligned
 constant,Tra_tiDebCrCtlReq,Transmission: Time Debounce Cr Control Request Time Low High [0x1EE4FA],verified,CORE,
-constant,Tra_tiNPT1_C,Transmission: Time NPT1 [0x1EE514],verified,research,values 6.136e+04..6.136e+04 outside A2L 2e-06..4295
-constant,Tra_tiV2NPT1_C,Transmission: Time V2 NPT1 [0x1EE520],gap-aligned,research,tier gap-aligned; values 8.59e+04..8.59e+04 outside A2L 2e-06..4295
+constant,Tra_tiNPT1_C,Transmission: Time NPT1 [0x1EE514],verified,CORE,
+constant,Tra_tiV2NPT1_C,Transmission: Time V2 NPT1 [0x1EE520],gap-aligned,research,tier gap-aligned
 constant,Tra_dtrqPrtRmp,Transmission: Torque Change Prt Ramp Positive [0x1EE534],verified,CORE,
 constant,Tra_dtrqRmpDecP,Transmission: Torque Change Ramp Dec P Negative [0x1EE9B8],verified,CORE,
 constant,Tra_dtrqRmpDecP,Transmission: Torque Change Ramp Dec P Positive [0x1EE9B4],verified,CORE,

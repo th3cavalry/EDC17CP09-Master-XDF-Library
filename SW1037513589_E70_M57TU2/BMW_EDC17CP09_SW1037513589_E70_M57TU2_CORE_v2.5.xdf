@@ -1,9 +1,9 @@
-<!-- Written 12/11/2026 19:30:44 -->
+<!-- Written 12/17/2026 10:43:23 -->
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
     <deftitle>BMW EDC17CP09 SW 1037513589 (E70 M57TU2) CORE v2.5</deftitle>
-    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037513589 (33/1/EDC17_CP09/11/P_613//V7TA///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 4267 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
+    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037513589 (33/1/EDC17_CP09/11/P_613//V7TA///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 4294 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
     <author>th3cavalry</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -1752,6 +1752,21 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x10FC">
+    <title>Accelerator Pedal: Tidr PT1 Flt [0x19289C]</title>
+    <description>Symbol: APP_tidrPT1Flt_C | Function: APP_VD | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="1" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x19289C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x12B3">
     <title>Accelerator Pedal: Torque Demand Threshold [0x19C5F0]</title>
     <description>Symbol: AccPed_trqDemThres_C | Function: AccPed_DrvDemDes | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Schwellwert Fahrerwunschmoment f&#252;r Status Fahrerwunsch aktiv" Verify before editing.</description>
@@ -3337,7 +3352,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1552">
     <title>Overheat Threshold PT1 Filter Time Constant [0x1B3BDC]</title>
-    <description>Symbol: EngPrt_tiTOvhtThresPT1_C | Function: EngPrt_PrtLimOvht | Confidence: verified -- PT1 low-pass filter time constant for the overheat protection temperature threshold. Verify before editing.</description>
+    <description>Symbol: EngPrt_tiTOvhtThresPT1_C | Function: EngPrt_PrtLimOvht | Confidence: verified -- PT1 low-pass filter time constant for the overheat protection temperature threshold. Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="2" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3BDC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -3346,7 +3361,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -3776,7 +3791,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1551">
     <title>Engine Protection: Time T31 PT1 [0x1B3BD8]</title>
-    <description>Symbol: EngPrt_tiT31PT1_C | Function: EngPrt_PrtLimOvht | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante f&#252;r EngPrt_t31Flt_mp" Verify before editing.</description>
+    <description>Symbol: EngPrt_tiT31PT1_C | Function: EngPrt_PrtLimOvht | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante f&#252;r EngPrt_t31Flt_mp" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="2" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B3BD8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -3785,7 +3800,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -4680,7 +4695,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x100B">
     <title>MoFASD: Time T1 [0x180B22]</title>
-    <description>Symbol: MoFASD_tiT1_C | Function: MoFASD_Co | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filterzeitkonstante in der Ruckeld&#228;mpfer&#252;berwachung" Verify before editing.</description>
+    <description>Symbol: MoFASD_tiT1_C | Function: MoFASD_Co | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filterzeitkonstante in der Ruckeld&#228;mpfer&#252;berwachung" Verify before editing. Open question: the equation here passes the raw integer through, which for a filter time constant is almost certainly wrong. For a 16-bit parameter the A2L offers both a reciprocal conversion (16.777216 / raw) and a linear one (raw * 0.00015259254738) and the stock values do not distinguish them, so it is left unconverted rather than guessed.</description>
     <CATEGORYMEM index="0" category="3" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x180B22" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -6836,6 +6851,21 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x22D3">
+    <title>Vehicle Speed Acceleration PT1 Time [0x1F3A2C]</title>
+    <description>Symbol: VehV_tiAPT1_C | Function: VehV_VD | Confidence: verified -- PT1 filter time constant for vehicle acceleration calculation in vehicle speed processing. Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F3A2C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x22DB">
     <title>Vehicle Speed Plausibility Check Threshold [0x1F3A44]</title>
     <description>Symbol: VehV_vThresPla_C | Function: VehV_VD | Confidence: verified -- Scalar constant in km/h defining the speed threshold used for vehicle speed plausibility monitoring. Verify before editing.</description>
@@ -6878,6 +6908,21 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X*0.5">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x22D6">
+    <title>Vehicle Speed PT1 Filter Time Constant [0x1F3A38]</title>
+    <description>Symbol: VehV_tiVPT1_C | Function: VehV_VD | Confidence: verified -- Scalar constant in seconds setting the PT1 low-pass filter time constant for vehicle speed signal conditioning. Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F3A38" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -7616,6 +7661,21 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x22D5">
+    <title>Vehicle Speed: Time Veh PT1 [0x1F3A34]</title>
+    <description>Symbol: VehV_tiVehPT1_C | Function: VehV_VD | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F3A34" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x22D7">
     <title>Vehicle Speed: Torque Threshold Pla [0x1F3A3C]</title>
     <description>Symbol: VehV_trqThresPla_C | Function: VehV_VD | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
@@ -7688,6 +7748,21 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X*0.001">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x22CD">
+    <title>VehMot: Time Torque Prp PT1 [0x1F3A18]</title>
+    <description>Symbol: VehMot_tiTrqPrpPT1_C | Function: VehMot_CalcTrqDrag | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante f&#252;r Filterung Moment" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="5" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F3A18" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -11551,7 +11626,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x2598">
     <title>Main Injection Add Correction Neg High PT1 [0x1FA9AC]</title>
-    <description>Symbol: InjCrv_tiUppNegPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for negative fuel quantity gradient in the upper operating range. Bosch A2L text: "dq filter time constant neg. slope high range" Verify before editing.</description>
+    <description>Symbol: InjCrv_tiUppNegPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for negative fuel quantity gradient in the upper operating range. Bosch A2L text: "dq filter time constant neg. slope high range" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="7" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FA9AC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -11560,13 +11635,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x2594">
     <title>Main Injection Add Correction Neg Low PT1 [0x1FA99C]</title>
-    <description>Symbol: InjCrv_tiLowNegPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for negative fuel quantity gradient in the low operating range. Bosch A2L text: "dq filter time constant neg. slope low range" Verify before editing.</description>
+    <description>Symbol: InjCrv_tiLowNegPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for negative fuel quantity gradient in the low operating range. Bosch A2L text: "dq filter time constant neg. slope low range" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="7" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FA99C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -11575,13 +11650,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x2596">
     <title>Main Injection Add Correction Neg Mid PT1 [0x1FA9A4]</title>
-    <description>Symbol: InjCrv_tiMidNegPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for negative fuel quantity gradient in the medium operating range. Bosch A2L text: "dq filter time constant neg. slope medium range" Verify before editing.</description>
+    <description>Symbol: InjCrv_tiMidNegPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for negative fuel quantity gradient in the medium operating range. Bosch A2L text: "dq filter time constant neg. slope medium range" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="7" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FA9A4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -11590,7 +11665,37 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2595">
+    <title>Main Injection Add Correction Pos Low PT1 [0x1FA9A0]</title>
+    <description>Symbol: InjCrv_tiLowPosPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for positive fuel quantity gradient in the low operating range. Bosch A2L text: "dq filter time constant pos. slope low range" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FA9A0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2597">
+    <title>Main Injection Add Correction Pos Mid PT1 [0x1FA9A8]</title>
+    <description>Symbol: InjCrv_tiMidPosPT1_C | Function: InjCrv_MIAddCor | Confidence: verified -- PT1 filter time constant for positive fuel quantity gradient in the medium operating range. Bosch A2L text: "dq filter time constant pos. slope medium range" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1FA9A8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -11626,7 +11731,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1884">
     <title>Main Injection Dynamic Pressure DT1 Time Constant [0x1B87D8]</title>
-    <description>Symbol: InjCrv_dpMIDynCorDT1.T1_C | Function: InjCrv_MIAddCor | Confidence: verified -- Lag time constant for the DT1 pressure-based dynamic main injection timing correction. Verify before editing.</description>
+    <description>Symbol: InjCrv_dpMIDynCorDT1.T1_C | Function: InjCrv_MIAddCor | Confidence: verified -- Lag time constant for the DT1 pressure-based dynamic main injection timing correction. Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="7" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B87D8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -11635,7 +11740,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -19041,7 +19146,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1A82">
     <title>InjCtl: Inj Qnt DT1 T1 [0x1D3654]</title>
-    <description>Symbol: InjCtl_InjQntDT1.T1_C | Function: Injctl_qCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Filterkonstanten f&#252;r Menge/" Verify before editing.</description>
+    <description>Symbol: InjCtl_InjQntDT1.T1_C | Function: Injctl_qCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Filterkonstanten f&#252;r Menge/" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="7" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D3654" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -19050,7 +19155,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -26521,6 +26626,45 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFTABLE uniqueid="0x1F5E" flags="0x0">
+    <title>Metering Unit Control PT1 Time Constant (8x1) [0x1E50FC]</title>
+    <description>Symbol: Rail_tiMeUnCtlPT1_CUR | Function: Rail_CtlLoopParaMeUn | Confidence: verified -- Time constant curve of the PT1 low-pass filter for metering unit rail pressure control. Bosch A2L text: "Zeitkonstante des PT1-Filters (Druckregelung &#252;ber Zumesseinheit)" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 16.777216 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E50EC" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="16" mmedminorstridebits="0" />
+      <units>rpm</units>
+      <indexcount>8</indexcount>
+      <decimalpl>1</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
+      <units />
+      <indexcount>1</indexcount>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <LABEL index="0" value="0" />
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E50FC" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <units>s</units>
+      <decimalpl>4</decimalpl>
+      <outputtype>1</outputtype>
+      <MATH equation="16.777216/X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
   <XDFTABLE uniqueid="0x1FB4" flags="0x0">
     <title>Metering Unit Feedforward Flow Offset Map (8x4) [0x1E5724]</title>
     <description>Symbol: Rail_dvolPreCtlOfs_MAP | Function: Rail_PreCtlMeUn | Confidence: verified -- Feedforward volume flow offset map for rail pressure control via the metering unit. Bosch A2L text: "Offset Kennlinie des Vorsteuerwerts (Regelung &#252;ber Zumesseinheit)" Verify before editing.</description>
@@ -30211,7 +30355,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1672">
     <title>FlFltUsP: Time LP Filt PT1 [0x1B4E84]</title>
-    <description>Symbol: FlFltUsP_tiLPFiltPT1_C | Function: FlFltUsP_VD | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: FlFltUsP_tiLPFiltPT1_C | Function: FlFltUsP_VD | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="10" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1B4E84" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -30220,7 +30364,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -31319,6 +31463,51 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1BA6">
+    <title>Metering Unit: Time Flt PT1 Init [0x1D43C8]</title>
+    <description>Symbol: MeUn_tiFltPT1Init_C | Function: MeUn_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filter Zeitkonstante w&#228;hrend Initialisierungsphase des Stromreglers" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D43C8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1BA4">
+    <title>Metering Unit: Time Flt1 PT1 [0x1D43C0]</title>
+    <description>Symbol: MeUn_tiFlt1PT1_C | Function: MeUn_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filter Zeitkonstante f&#252;r Strom-Istwert" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D43C0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1BA5">
+    <title>Metering Unit: Time Flt2 PT1 [0x1D43C4]</title>
+    <description>Symbol: MeUn_tiFlt2PT1_C | Function: MeUn_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filter Zeitkonstante f&#252;r Strom-Sollwert" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D43C4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1B8A">
     <title>Metering Unit: Time Ph [0x1D434A]</title>
     <description>Symbol: MeUn_tiPh_C | Function: MeUn_DDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Kennlinie f&#252;r Periodendauer der PWM-Endstufe" Verify before editing.</description>
@@ -31471,7 +31660,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D2E">
     <title>Pressure Control Valve: Crnt Control DT1 T1 [0x1DEFA8]</title>
-    <description>Symbol: PCV_CrntCtlDT1.T1_C | Function: PCV_DDCo | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: PCV_CrntCtlDT1.T1_C | Function: PCV_DDCo | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="10" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DEFA8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -31480,7 +31669,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -32099,6 +32288,51 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1D53">
+    <title>Pressure Control Valve: Time Flt PT1 Init [0x1DF06C]</title>
+    <description>Symbol: PCV_tiFltPT1Init_C | Function: PCV_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "maximaler Strom zum Schlie&#223;en des Druckregelventils" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF06C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1D51">
+    <title>Pressure Control Valve: Time Flt1 PT1 [0x1DF064]</title>
+    <description>Symbol: PCV_tiFlt1PT1_C | Function: PCV_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filterzeitkonstante f&#252;r Strom-Istwert" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF064" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1D52">
+    <title>Pressure Control Valve: Time Flt2 PT1 [0x1DF068]</title>
+    <description>Symbol: PCV_tiFlt2PT1_C | Function: PCV_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filterzeitkonstante f&#252;r Strom-Sollwert" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF068" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D55">
     <title>Pressure Control Valve: Time No Start [0x1DF072]</title>
     <description>Symbol: PCV_tiNoStrt_C | Function: PCV_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeit f&#252;r welche die Minimum Grenze von PCV_iSet auf PCV_iSetMinNoStart_C gesetzt wird" Verify before editing.</description>
@@ -32306,6 +32540,21 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1F1E">
+    <title>Rail Pressure: Time Flt1 PT1 [0x1E4C98]</title>
+    <description>Symbol: RailP_tiFlt1PT1_C | Function: RailP_VDCo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1 Filterparameter f&#252;r steigenden Raildruck" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E4C98" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -32911,7 +33160,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x2039">
     <title>Rail: Time ZFCPT1 [0x1E98D0]</title>
-    <description>Symbol: Rail_tiZFCPT1_C | Function: Rail_ZFCLib | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Parameter f&#252;r ZFC Raildrucksollwert PT1 Filter" Verify before editing.</description>
+    <description>Symbol: Rail_tiZFCPT1_C | Function: Rail_ZFCLib | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Parameter f&#252;r ZFC Raildrucksollwert PT1 Filter" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="10" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E98D0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -32920,7 +33169,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -34834,7 +35083,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1587">
     <title>EpmCaS: Time Offset PT1 [0x1B3F50]</title>
-    <description>Symbol: EpmCaS_tiOfsPT1_C | Function: EpmCaS_OfsDiag | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante f&#252;r gefilterten Nockenwellenverdrehwinkel" Verify before editing.</description>
+    <description>Symbol: EpmCaS_tiOfsPT1_C | Function: EpmCaS_OfsDiag | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante f&#252;r gefilterten Nockenwellenverdrehwinkel" Verify before editing. Open question: the equation here passes the raw integer through, which for a filter time constant is almost certainly wrong. For a 16-bit parameter the A2L offers both a reciprocal conversion (16.777216 / raw) and a linear one (raw * 0.00015259254738) and the stock values do not distinguish them, so it is left unconverted rather than guessed.</description>
     <CATEGORYMEM index="0" category="11" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1B3F50" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -36558,7 +36807,7 @@
   </XDFTABLE>
   <XDFCONSTANT uniqueid="0x1CBA">
     <title>Boost Controller DT1 Time Constant [0x1DD1B4]</title>
-    <description>Symbol: PCR_DT1Win.T1_C | Function: PCR_Gov | Confidence: verified -- Filter time constant T1 for the boost pressure controller DT1 element. Bosch A2L text: "Parameter f&#252;r DT1-Glied/" Verify before editing.</description>
+    <description>Symbol: PCR_DT1Win.T1_C | Function: PCR_Gov | Confidence: verified -- Filter time constant T1 for the boost pressure controller DT1 element. Bosch A2L text: "Parameter f&#252;r DT1-Glied/" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="12" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DD1B4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -36567,7 +36816,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -36603,7 +36852,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1CC9">
     <title>Boost Governor Filter Time Constant [0x1DE5CC]</title>
-    <description>Symbol: PCR_DT1WinLP.T1_C | Function: PCR_GovLP | Confidence: verified -- Scalar constant in module PCR_GovLP specifying the DT1 derivative filter time constant in s for the low-pressure boost governor. Verify before editing.</description>
+    <description>Symbol: PCR_DT1WinLP.T1_C | Function: PCR_GovLP | Confidence: verified -- Scalar constant in module PCR_GovLP specifying the DT1 derivative filter time constant in s for the low-pressure boost governor. Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="12" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DE5CC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -36612,7 +36861,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -37649,7 +37898,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1CB4">
     <title>Boost Control: Dp Corr DT1 T1 [0x1DD190]</title>
-    <description>Symbol: PCR_DpCorrDT1.T1_C | Function: PCR_Gov | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: PCR_DpCorrDT1.T1_C | Function: PCR_Gov | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="12" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DD190" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -37658,7 +37907,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -38369,7 +38618,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D71">
     <title>Boost Control: Time T20 PT1 [0x1DF170]</title>
-    <description>Symbol: PCR_tiT20PT1_C | Function: PCR_DesValCalc | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: PCR_tiT20PT1_C | Function: PCR_DesValCalc | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="12" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF170" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -38378,7 +38627,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -39130,7 +39379,7 @@
   </XDFTABLE>
   <XDFCONSTANT uniqueid="0x10C0">
     <title>Airflow Mass PT1 Filter Time Constant [0x1926B8]</title>
-    <description>Symbol: AFS_tiAirMsPT1_C | Function: AFS_VDDrftComp | Confidence: verified -- Scalar constant in ms for airflow drift compensation in AFS_VDDrftComp, documented in the A2L description as the lower boost pressure threshold for enabling load-range drift compensation. Bosch A2L text: "Untere Ladedruckschwelle f&#252;r Freigabe der Driftkompensation im Lastbereich" Verify before editing.</description>
+    <description>Symbol: AFS_tiAirMsPT1_C | Function: AFS_VDDrftComp | Confidence: verified -- Scalar constant in ms for airflow drift compensation in AFS_VDDrftComp, documented in the A2L description as the lower boost pressure threshold for enabling load-range drift compensation. Bosch A2L text: "Untere Ladedruckschwelle f&#252;r Freigabe der Driftkompensation im Lastbereich" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="13" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1926B8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -39139,7 +39388,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -40361,6 +40610,21 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1EAC">
+    <title>Air: Time PT1 T1 P Intk V Us [0x1E1E5C]</title>
+    <description>Symbol: Air_tiPT1T1PIntkVUs_C | Function: PIntkVUs_DD | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1-Filterzeitkonstante zur Filterung der ADC-Spannung." Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="13" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E1E5C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -42151,7 +42415,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x11D1">
     <title>ASMod: Temperature Oxi Cat Us DT1 T1 [0x19A130]</title>
-    <description>Symbol: ASMod_tOxiCatUsDT1.T1_C | Function: ASMod_TempTrbCh | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: ASMod_tOxiCatUsDT1.T1_C | Function: ASMod_TempTrbCh | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="13" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x19A130" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -42160,7 +42424,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -42241,7 +42505,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x11F0">
     <title>ASMod: Time HP Trbn Temperature PT1 [0x19B880]</title>
-    <description>Symbol: ASMod_tiHPTrbnTempPT1_C | Function: ASMod_TwinTrbn | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: ASMod_tiHPTrbnTempPT1_C | Function: ASMod_TwinTrbn | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Open question: the equation here passes the raw integer through, which for a filter time constant is almost certainly wrong. For a 16-bit parameter the A2L offers both a reciprocal conversion (16.777216 / raw) and a linear one (raw * 0.00015259254738) and the stock values do not distinguish them, so it is left unconverted rather than guessed.</description>
     <CATEGORYMEM index="0" category="13" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x19B880" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -42254,9 +42518,39 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1180">
+    <title>ASMod: Time Rel Positive ECBPT1 [0x1948C0]</title>
+    <description>Symbol: ASMod_tiRelPosECBPT1_C | Function: ASMod_Co | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante der PT1-Filterung bei Positions&#228;nderung des Stellers f&#252;r den ARF-K&#252;hler-Bypass" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="13" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1948C0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1182">
+    <title>ASMod: Time Rel Positive VSAPT1 [0x1948E0]</title>
+    <description>Symbol: ASMod_tiRelPosVSAPT1_C | Function: ASMod_Co | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante der PT1-Filterung bei Positions&#228;nderung des Drallklappenstellers" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="13" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1948E0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x11CD">
     <title>ASMod: Time Trbn Dyn PT1 [0x19A124]</title>
-    <description>Symbol: ASMod_tiTrbnDynPT1_C | Function: ASMod_TempTrbCh | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: ASMod_tiTrbnDynPT1_C | Function: ASMod_TempTrbCh | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Open question: the equation here passes the raw integer through, which for a filter time constant is almost certainly wrong. For a 16-bit parameter the A2L offers both a reciprocal conversion (16.777216 / raw) and a linear one (raw * 0.00015259254738) and the stock values do not distinguish them, so it is left unconverted rather than guessed.</description>
     <CATEGORYMEM index="0" category="13" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x19A124" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -42271,7 +42565,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x11CF">
     <title>ASMod: Time Trbn PT1 [0x19A128]</title>
-    <description>Symbol: ASMod_tiTrbnPT1_C | Function: ASMod_TempTrbCh | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Feste Zeitkonstante PT1-Filter" Verify before editing.</description>
+    <description>Symbol: ASMod_tiTrbnPT1_C | Function: ASMod_TempTrbCh | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Feste Zeitkonstante PT1-Filter" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="13" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x19A128" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -42280,7 +42574,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -44393,6 +44687,21 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x22C7">
+    <title>VSwVlv: Time Governor DT1 [0x1F39F8]</title>
+    <description>Symbol: VSwVlv_tiGovDT1_C | Function: vswvlv_vdposgov | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante des DT1-Gliedes im PID-Regler." Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="14" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F39F8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x22C8">
     <title>VSwVlv: Time I Red Delay [0x1F39FC]</title>
     <description>Symbol: VSwVlv_tiIRedDly_C | Function: vswvlv_vdposgov | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
@@ -45614,7 +45923,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x144C">
     <title>EGR Valve (LP): Time Governor DT1 [0x1AE010]</title>
-    <description>Symbol: EGRVlvLP_tiGovDT1_C | Function: egrvlv_vdposgov | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante des DT1-Gliedes im PID-Regler." Verify before editing.</description>
+    <description>Symbol: EGRVlvLP_tiGovDT1_C | Function: egrvlv_vdposgov | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante des DT1-Gliedes im PID-Regler." Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="15" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1AE010" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -45623,7 +45932,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -48471,7 +48780,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1BC2">
     <title>Exhaust: Time PT 1 Ratio N Ox NSC Ds [0x1D4664]</title>
-    <description>Symbol: Exh_tiPT1rNOxNSCDs_C | Function: NoMCatDs_DDNOxAcq | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1-Filterzeitkonstante f&#252;r NOx-Sensor" Verify before editing.</description>
+    <description>Symbol: Exh_tiPT1rNOxNSCDs_C | Function: NoMCatDs_DDNOxAcq | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "PT1-Filterzeitkonstante f&#252;r NOx-Sensor" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D4664" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -48480,7 +48789,22 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1EC2">
+    <title>Exhaust: Time PT1 PP Flt Difference [0x1E1EE0]</title>
+    <description>Symbol: Exh_tiPT1PPFltDiff_C | Function: PPFltDiff_VD | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E1EE0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -49326,7 +49650,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1B15">
     <title>Lambda Sensor: Sens1 DT1 T1 [0x1D3A80]</title>
-    <description>Symbol: LSU_Sens1DT1.T1_C | Function: LSU_VDHtrCtl | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "D-Struktur f&#252;r Heizerregler des Sensors vor Katalysator/" Verify before editing.</description>
+    <description>Symbol: LSU_Sens1DT1.T1_C | Function: LSU_VDHtrCtl | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "D-Struktur f&#252;r Heizerregler des Sensors vor Katalysator/" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D3A80" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -49335,7 +49659,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -49506,7 +49830,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1B21">
     <title>Lambda Sensor: Sens2 DT1 T1 [0x1D3AB0]</title>
-    <description>Symbol: LSU_Sens2DT1.T1_C | Function: LSU_VDHtrCtl | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "D-Struktur f&#252;r Heizerregler des Sensors nach Katalysator/" Verify before editing.</description>
+    <description>Symbol: LSU_Sens2DT1.T1_C | Function: LSU_VDHtrCtl | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "D-Struktur f&#252;r Heizerregler des Sensors nach Katalysator/" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D3AB0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -49515,7 +49839,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -50331,7 +50655,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1AC8">
     <title>Lambda Sensor: Time O2 Clb PT1 [0x1D38E0]</title>
-    <description>Symbol: LSU_tiO2ClbPT1_C | Function: LSU_DDO2Raw | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "T1 zur Filterung des Kalibrierungswerts" Verify before editing.</description>
+    <description>Symbol: LSU_tiO2ClbPT1_C | Function: LSU_DDO2Raw | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "T1 zur Filterung des Kalibrierungswerts" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D38E0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -50340,13 +50664,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1ACA">
     <title>Lambda Sensor: Time O2 PT1 [0x1D38E8]</title>
-    <description>Symbol: LSU_tiO2PT1_C | Function: LSU_DDO2Raw | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "T1 zur Filterung des O2-Werts" Verify before editing.</description>
+    <description>Symbol: LSU_tiO2PT1_C | Function: LSU_DDO2Raw | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "T1 zur Filterung des O2-Werts" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D38E8" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -50355,7 +50679,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -50406,7 +50730,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1AD4">
     <title>Lambda Sensor: Time PT1 Flt O2 Raw [0x1D3900]</title>
-    <description>Symbol: LSU_tiPT1FltO2Raw_C | Function: LSU_DDPT1FltConstCalc | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Applizierbare Zeitkonstante der Filterung des O2-Signals" Verify before editing.</description>
+    <description>Symbol: LSU_tiPT1FltO2Raw_C | Function: LSU_DDPT1FltConstCalc | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Applizierbare Zeitkonstante der Filterung des O2-Signals" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D3900" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -50415,13 +50739,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1AD5">
     <title>Lambda Sensor: Time PT1 Flt Ri Raw [0x1D3904]</title>
-    <description>Symbol: LSU_tiPT1FltRiRaw_C | Function: LSU_DDPT1FltConstCalc | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Applizierbare Zeitkonstante der Filterung des Ri-Signals" Verify before editing.</description>
+    <description>Symbol: LSU_tiPT1FltRiRaw_C | Function: LSU_DDPT1FltConstCalc | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Applizierbare Zeitkonstante der Filterung des Ri-Signals" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294967.296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="16" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D3904" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>ms</units>
@@ -50430,7 +50754,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294967.296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -50449,6 +50773,21 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1ADF">
+    <title>Lambda Sensor: Time Ri Clb PT1 [0x1D391C]</title>
+    <description>Symbol: LSU_tiRiClbPT1_C | Function: LSU_DDRiRaw | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "T1 zur Filterung des Kalibrierungswerts" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D391C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1AA4">
     <title>Lambda Sensor: Time Ri Meas Disa [0x1D3850]</title>
     <description>Symbol: LSU_tiRiMeasDisa_C | Function: LSU_DDElecDia | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitdauer zur Ri-Messungsperrung des Lastabfalltests f&#252;r Nernst-Pin und Pin der virtuellen Masse" Verify before editing.</description>
@@ -50461,6 +50800,21 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X*0.01">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1AE1">
+    <title>Lambda Sensor: Time Ri PT1 [0x1D3924]</title>
+    <description>Symbol: LSU_tiRiPT1_C | Function: LSU_DDRiRaw | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "T1 zur Filterung des Ri-Werts" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="16" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D3924" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -52039,7 +52393,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D86">
     <title>DPF Load: DT1 Pressure T1 [0x1DF1B4]</title>
-    <description>Symbol: PFltLd_DT1Pres.T1_C | Function: PFltLd_Co | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Parameter f&#252;r Druckdifferenz DT1 Filter/" Verify before editing.</description>
+    <description>Symbol: PFltLd_DT1Pres.T1_C | Function: PFltLd_Co | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Parameter f&#252;r Druckdifferenz DT1 Filter/" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF1B4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52048,7 +52402,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -52069,7 +52423,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1DAA">
     <title>DPF Load: DT1 Sim T1 [0x1DF664]</title>
-    <description>Symbol: PFltLd_DT1Sim.T1_C | Function: PFltLd_SotSim | Confidence: verified | name auto-expanded from symbol -- Verify before editing.</description>
+    <description>Symbol: PFltLd_DT1Sim.T1_C | Function: PFltLd_SotSim | Confidence: verified | name auto-expanded from symbol -- Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF664" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52078,7 +52432,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -52759,7 +53113,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D6F">
     <title>DPF Load: Time Ash Correction Air Temperature PT1 [0x1DF168]</title>
-    <description>Symbol: PFltLd_tiAshCorAirTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Lufttemperatur" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorAirTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Lufttemperatur" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF168" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52768,13 +53122,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D70">
     <title>DPF Load: Time Ash Correction C Int Temperature PT1 [0x1DF16C]</title>
-    <description>Symbol: PFltLd_tiAshCorCIntTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante K&#252;hlmitteltemperatur" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorCIntTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante K&#252;hlmitteltemperatur" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF16C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52783,13 +53137,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D72">
     <title>DPF Load: Time Ash Correction Engine Speed PT1 [0x1DF174]</title>
-    <description>Symbol: PFltLd_tiAshCorEngSpdPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Drehzahl" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorEngSpdPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Drehzahl" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF174" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52798,13 +53152,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D73">
     <title>DPF Load: Time Ash Correction Inj Ms PT1 [0x1DF178]</title>
-    <description>Symbol: PFltLd_tiAshCorInjMsPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante aktuelle Einspritzmasse" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorInjMsPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante aktuelle Einspritzmasse" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF178" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52813,13 +53167,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D74">
     <title>DPF Load: Time Ash Correction Oxi Temperature PT1 [0x1DF17C]</title>
-    <description>Symbol: PFltLd_tiAshCorOxiTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante OxiKat-Temperatur" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorOxiTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante OxiKat-Temperatur" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF17C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52828,13 +53182,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D75">
     <title>DPF Load: Time Ash Correction Pre Temperature PT1 [0x1DF180]</title>
-    <description>Symbol: PFltLd_tiAshCorPreTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Vortemperatur Partikelfilter" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorPreTempPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Vortemperatur Partikelfilter" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF180" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52843,13 +53197,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D76">
     <title>DPF Load: Time Ash Correction Res Flw PT1 [0x1DF184]</title>
-    <description>Symbol: PFltLd_tiAshCorResFlwPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante gefilterter Stromwiderstand" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorResFlwPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante gefilterter Stromwiderstand" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF184" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52858,7 +53212,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -52879,7 +53233,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D79">
     <title>DPF Load: Time Ash Correction Veh Acc PT1 [0x1DF194]</title>
-    <description>Symbol: PFltLd_tiAshCorVehAccPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Fahrzeugbeschleunigung" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorVehAccPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Fahrzeugbeschleunigung" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF194" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52888,13 +53242,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D7A">
     <title>DPF Load: Time Ash Correction Veh Speed PT1 [0x1DF198]</title>
-    <description>Symbol: PFltLd_tiAshCorVehSpdPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Fahrzeuggeschwindigkeit" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiAshCorVehSpdPT1_C | Function: PFltLd_Ashcor | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante Fahrzeuggeschwindigkeit" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1DF198" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52903,7 +53257,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -52924,7 +53278,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D9A">
     <title>DPF Load: Time Flw Rstn Abs PT1 [0x1DF4E0]</title>
-    <description>Symbol: PFltLd_tiFlwRstnAbsPT1_C | Function: PFltLd_SotFlwRstn | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Der PT1Filter Zeit konstant f&#252;r Berechnung von PFltld_resFlwFltAbs" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiFlwRstnAbsPT1_C | Function: PFltLd_SotFlwRstn | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Der PT1Filter Zeit konstant f&#252;r Berechnung von PFltld_resFlwFltAbs" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF4E0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52933,13 +53287,13 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1D9B">
     <title>DPF Load: Time Flw Rstn Abs Rgn PT1 [0x1DF4E4]</title>
-    <description>Symbol: PFltLd_tiFlwRstnAbsRgnPT1_C | Function: PFltLd_SotFlwRstn | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstant des PT1-Filters f&#252;r den St&#246;mungswiederstand in Regenerationsbetrieb" Verify before editing.</description>
+    <description>Symbol: PFltLd_tiFlwRstnAbsRgnPT1_C | Function: PFltLd_SotFlwRstn | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstant des PT1-Filters f&#252;r den St&#246;mungswiederstand in Regenerationsbetrieb" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF4E4" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -52948,7 +53302,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -52994,6 +53348,21 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1DA2">
+    <title>DPF Load: Time Vol Flw Rgn PT1 [0x1DF534]</title>
+    <description>Symbol: PFltLd_tiVolFlwRgnPT1_C | Function: PFltLd_SotFlwRstn | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstant des PT1-Filers f&#252;r Abgasvolumenstom in Regeneration" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DF534" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -53254,7 +53623,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1E39">
     <title>DPF Regeneration: DT1 Acc Ped T1 [0x1E1044]</title>
-    <description>Symbol: PFltRgn_DT1AccPed.T1_C | Function: PFltRgn_JmpCondDet | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "D-Anteil Dynamik &#252;ber Pedalwert/" Verify before editing.</description>
+    <description>Symbol: PFltRgn_DT1AccPed.T1_C | Function: PFltRgn_JmpCondDet | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "D-Anteil Dynamik &#252;ber Pedalwert/" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="17" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E1044" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -53263,7 +53632,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -54779,6 +55148,36 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1E99">
+    <title>PFlt: Time P Flt Ovld1 PT1 [0x1E1478]</title>
+    <description>Symbol: PFlt_tiPFltOvld1PT1_C | Function: pflt_monprj | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante f&#252;r &#220;berladungserkennung" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E1478" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x1E9A">
+    <title>PFlt: Time P Flt Ovld2 PT1 [0x1E147C]</title>
+    <description>Symbol: PFlt_tiPFltOvld2PT1_C | Function: pflt_monprj | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Zeitkonstante f&#252;r &#220;berladungserkennung" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="17" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E147C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -61796,6 +62195,21 @@
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x20DD">
+    <title>Start System: Tin Flt PT1 [0x1EF7CC]</title>
+    <description>Symbol: StSys_tinFltPT1_C | Function: StSys_TrqShutOff | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "time constant for the engine speed low pass filter" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="20" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1EF7CC" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x20BD">
     <title>Start System: Torque Adj Maximum [0x1EF4B4]</title>
     <description>Symbol: StSys_trqAdjMax_C | Function: StSys_StrtBas | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "maximales Moment fuer den Startabgleich" Verify before editing.</description>
@@ -63188,7 +63602,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x13B0">
     <title>Torque Converter: Time Torque Resv PT1 [0x1AC490]</title>
-    <description>Symbol: Conv_tiTrqResvPT1_C | Function: Conv_LdCalc | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Filterzeitkonstante f&#252;r die Momentenreserve" Verify before editing.</description>
+    <description>Symbol: Conv_tiTrqResvPT1_C | Function: Conv_LdCalc | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Filterzeitkonstante f&#252;r die Momentenreserve" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
     <CATEGORYMEM index="0" category="21" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1AC490" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>s</units>
@@ -63197,7 +63611,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X">
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -63708,6 +64122,21 @@
     <unittype>0</unittype>
     <DALINK index="0" />
     <MATH equation="X*10">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x21A2">
+    <title>Transmission: Time NPT1 [0x1F0994]</title>
+    <description>Symbol: Tra_tiNPT1_C | Function: Tra_GearInfo | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Filterzeitkonstante zur Vorfilterung der Motordrehzahl f&#252;r die v/n-Berechnung" Verify before editing. Conversion corrected: this is a Bosch reciprocal time constant (physical = 4294.967296 / raw), not the raw integer the equation previously passed through. The rule comes from an independent A2L that names this conversion for 14 symbols of this kind; it is not bench-validated.</description>
+    <CATEGORYMEM index="0" category="21" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1F0994" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
