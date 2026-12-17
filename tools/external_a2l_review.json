@@ -1,0 +1,60 @@
+{
+  "SW1037550612_E70-E90_M57TU2": {
+    "source": "the EDC17CP09 R6 review package (Bogdan, 16 Dec 2026)",
+    "name": [
+      {
+        "addr": "0x1D3432",
+        "symbol": "InjVlv_tiET_MAP",
+        "cls": "A",
+        "tier": "confirmed-external",
+        "comment": "legacy non-A2L entry; the other analysis puts InjVlv_tiET_MAP on the same block"
+      }
+    ],
+    "note": [
+      {
+        "addr": "0x1B8E42",
+        "their_symbol": "InjCrv_qMI1CSC_CUR",
+        "cls": "B",
+        "comment": "That is a fuel quantity, ours is an angle, so one of the two names is on the wrong curve. This entry already carried the caveat that the order within identical copies is unconfirmed, so it is worth re-checking."
+      },
+      {
+        "addr": "0x1B8F20",
+        "their_symbol": "Rail_facAPPrSetPDynCor_CUR",
+        "cls": "B",
+        "comment": "Ours is an injection correction factor and theirs a rail pressure one. The A2L text behind our name describes a weighting factor from atmospheric pressure for the MI start-of-energizing correction, which fits the values read here."
+      }
+    ],
+    "precision": [
+      {
+        "from": "X*0.000000056843",
+        "to": "X*0.00000005684341886",
+        "note": "exact 1/17592186.044416 from the A2L COMPU_METHOD instead of the rounded value"
+      }
+    ]
+  },
+  "SW1037504982_F07_N57": {
+    "source": "the EDC17CP09 R6 review package (Bogdan, 16 Dec 2026)",
+    "name": [],
+    "note": [
+      {
+        "addr": "0x1E637C",
+        "their_symbol": "PCV_resCoil_C",
+        "cls": "A",
+        "comment": "Theirs is a coil resistance and ours an injection quantity limit for monitoring working range 3. The address sits inside the pressure control valve block, which argues for their reading, but our name comes from the reference A2L, so this needs the A2L to settle."
+      },
+      {
+        "addr": "0x1C920C",
+        "their_symbol": "InjCrv_facMIETSPhiCorStrt_CUR",
+        "cls": "B",
+        "comment": "Our entry here is only gap-aligned, the weakest placement evidence in this library, and their curve reads the same values as the M57 curve of that name, so their reading may well be the better one."
+      }
+    ],
+    "precision": [
+      {
+        "from": "X*0.000000056843",
+        "to": "X*0.00000005684341886",
+        "note": "exact 1/17592186.044416 from the A2L COMPU_METHOD instead of the rounded value"
+      }
+    ]
+  }
+}

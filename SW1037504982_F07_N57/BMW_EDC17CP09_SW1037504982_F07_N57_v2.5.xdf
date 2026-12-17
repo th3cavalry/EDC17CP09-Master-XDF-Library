@@ -1,4 +1,4 @@
-<!-- Written 12/11/2026 19:30:44 -->
+<!-- Written 12/17/2026 10:02:22 -->
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
@@ -22134,7 +22134,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x18FB" flags="0x0">
     <title>Axis - Injection: Angle MIAPS Correction (X) (8x1) [0x1C920C]</title>
-    <description>Symbol: InjCrv_phiMIAPSCor_X_AXIS | Function: InjCrv_MIEnvCor | Confidence: gap-aligned | shared axis -- Bosch A2L text: "gemeinsame X-Achse f&#252;r atmosph&#228;rendruckabh&#228;ngige Ansteuerbeginnkorrekturkennfelder f&#252;r MI" Verify before editing.</description>
+    <description>Symbol: InjCrv_phiMIAPSCor_X_AXIS | Function: InjCrv_MIEnvCor | Confidence: gap-aligned | shared axis -- Bosch A2L text: "gemeinsame X-Achse f&#252;r atmosph&#228;rendruckabh&#228;ngige Ansteuerbeginnkorrekturkennfelder f&#252;r MI" Verify before editing. Open question: the EDC17CP09 R6 review package (Bogdan, 16 Dec 2026) reads these bytes as InjCrv_facMIETSPhiCorStrt_CUR (class B) rather than the symbol above. Our entry here is only gap-aligned, the weakest placement evidence in this library, and their curve reads the same values as the M57 curve of that name, so their reading may well be the better one. Both readings are recorded; this entry keeps the symbol its own evidence supports.</description>
     <CATEGORYMEM index="0" category="7" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedelementsizebits="16" mmedmajorstridebits="-32" mmedminorstridebits="0" />
@@ -36684,7 +36684,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -36699,7 +36699,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -36714,7 +36714,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -37599,7 +37599,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -37614,7 +37614,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -37629,7 +37629,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -48642,7 +48642,7 @@
   </XDFCONSTANT>
   <XDFCONSTANT uniqueid="0x1CFB">
     <title>Boost Control: Wrk Sph3 [0x1E637C]</title>
-    <description>Symbol: PCR_WrkSph3_C | Function: PCR_Mon | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Obere Grenze der Einspritzmenge bzw. innerem Drehmoment des Arbeitsbereiches 3" Verify before editing.</description>
+    <description>Symbol: PCR_WrkSph3_C | Function: PCR_Mon | Confidence: verified | name auto-expanded from symbol -- Bosch A2L text: "Obere Grenze der Einspritzmenge bzw. innerem Drehmoment des Arbeitsbereiches 3" Verify before editing. Open question: the EDC17CP09 R6 review package (Bogdan, 16 Dec 2026) reads these bytes as PCV_resCoil_C (class A) rather than the symbol above. Theirs is a coil resistance and ours an injection quantity limit for monitoring working range 3. The address sits inside the pressure control valve block, which argues for their reading, but our name comes from the reference A2L, so this needs the A2L to settle. Both readings are recorded; this entry keeps the symbol its own evidence supports.</description>
     <CATEGORYMEM index="0" category="12" />
     <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E637C" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
     <units>mg/hub</units>
@@ -106022,6 +106022,396 @@
       <decimalpl>3</decimalpl>
       <outputtype>1</outputtype>
       <MATH equation="X*0.02197265625">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x245F" flags="0x30">
+    <title>Intake Pressure Sensor Transfer Function (Upstream) (4x1) [0x1E95CE]</title>
+    <description>Symbol: Air_pTransfPIntkVUs_CUR | Confidence: confirmed-external -- Absolute intake pressure upstream of throttle. Added from an independent A2L produced by static analysis (class A); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 157, 158, 160 | CP45 OLS 0x1907ED. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="13" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E95C6" mmedelementsizebits="16" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>4</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>mV</units>
+      <MATH equation="X*0.2">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>1</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="3" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E95CE" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>hPa</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2460" flags="0x30">
+    <title>Camshaft Segment Speed-Dependent Angle Correction Curve (6x1) [0x1C1F92]</title>
+    <description>Symbol: EpmCaS_phiNCor_CUR | Confidence: candidate-external -- Speed-dependent angle correction. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 4576 | CP45 OLS 0x1B8F9D2. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="11" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1F86" mmedelementsizebits="16" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>6</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>rpm</units>
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>1</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="3" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C1F92" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="6" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>deg CrS</units>
+      <MATH equation="X*0.02197265625">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2461" flags="0x30">
+    <title>Main Injection Start Angle Correction by Engine Temperature Curve (8x1) [0x1C921C]</title>
+    <description>Symbol: InjCrv_facMIETSPhiCorStrt_CUR | Confidence: candidate-external -- Main injection correction. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="7" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C920C" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>8</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>deg C</units>
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>1</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="3" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1C921C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X*0.0001220703125">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x2462">
+    <title>Fuel Metering Unit Current Control DT1 Time Constant [0x1D6DF0]</title>
+    <description>Symbol: MeUn_CrntCtlDT1.T1_C | Confidence: candidate-external -- Filter time constant. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5324 | CP45 OLS 0x250E645. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D6DF0" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2463">
+    <title>Pressure Control Valve Current Control DT1 Gain [0x1E634C]</title>
+    <description>Symbol: PCV_CrntCtlDT1.Kd_C | Confidence: candidate-external -- Derivative gain PCV. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5375 | CP45 OLS 0x27F717F. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E634C" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>1/1</units>
+    <decimalpl>4</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*1.52587890625e-05">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2464">
+    <title>Pressure Control Valve Current Control DT1 Time Constant [0x1E6348]</title>
+    <description>Symbol: PCV_CrntCtlDT1.T1_C | Confidence: candidate-external -- Filter time constant. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5375 | CP45 OLS 0x27F6E40. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E6348" mmedelementsizebits="32" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>s</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="4294.967296/X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2465">
+    <title>Pressure Control Valve PWM Output Level [0x1E635C]</title>
+    <description>Symbol: PCV_Pwm.stLvl_C | Confidence: candidate-external -- PWM signal level. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | CP45 OLS 0x280F754. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x02" mmedaddress="0x1E635C" mmedelementsizebits="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>-</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFCONSTANT uniqueid="0x2466">
+    <title>Pressure Control Valve PWM Period [0x1E635A]</title>
+    <description>Symbol: PCV_Pwm.tiPer_C | Confidence: confirmed-external -- PWM period. Added from an independent A2L produced by static analysis (class A); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5376, 5377 | CP45 OLS 0x280EE42. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E635A" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
+  <XDFTABLE uniqueid="0x2467" flags="0x30">
+    <title>Pressure Control Valve Duty Linearization Curve (4x1) [0x1E6388]</title>
+    <description>Symbol: PCV_rSetLin_CUR | Confidence: confirmed-external -- Duty cycle linearization. Added from an independent A2L produced by static analysis (class A); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5375, 5380 | CP45 OLS 0x281830B. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E6380" mmedelementsizebits="16" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>4</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>%</units>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>1</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="3" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1E6388" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="4" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>%</units>
+      <MATH equation="X*0.01">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2468" flags="0x30">
+    <title>Metering Unit Control Type Flow Threshold Curve (2x1) [0x1ECB9C]</title>
+    <description>Symbol: Rail_dvolMeUnCtlType_CUR | Confidence: candidate-external -- Fuel flow rate. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5237, 5238, 5240 | CP45 OLS 0x2973934. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ECB98" mmedelementsizebits="16" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>2</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>rpm</units>
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>1</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="3" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ECB9C" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="2" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>mm3/s</units>
+      <MATH equation="X*10">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x2469" flags="0x30">
+    <title>Rail Pressure Setpoint Correction by Intake Air Temperature Curve (8x1) [0x18B640]</title>
+    <description>Symbol: Rail_facSetPointATSCor_CUR | Confidence: candidate-external -- Pressure setpoint correction. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18B630" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>8</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>deg C</units>
+      <MATH equation="X*0.1-273.14">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>1</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="3" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x18B640" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X*0.0001220703125">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+  </XDFTABLE>
+  <XDFTABLE uniqueid="0x246A" flags="0x30">
+    <title>Pressure Control Valve Ramp Duration by Engine Speed Curve (8x1) [0x1ED37A]</title>
+    <description>Symbol: Rail_tiPCVRmpDur_CUR | Confidence: candidate-external -- Command ramp. Added from an independent A2L produced by static analysis (class B); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5198, 5199, 5201 | CP45 OLS 0x29ED3D8. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <XDFAXIS id="x" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ED36A" mmedelementsizebits="16" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>8</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="1" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>rpm</units>
+      <MATH equation="X*0.5">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="y" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x02" mmedelementsizebits="16" mmedcolcount="1" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <indexcount>1</indexcount>
+      <decimalpl>2</decimalpl>
+      <embedinfo type="3" />
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>-</units>
+      <MATH equation="X">
+        <VAR id="X" />
+      </MATH>
+    </XDFAXIS>
+    <XDFAXIS id="z" uniqueid="0x0">
+      <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1ED37A" mmedelementsizebits="16" mmedrowcount="1" mmedcolcount="8" mmedmajorstridebits="0" mmedminorstridebits="0" />
+      <decimalpl>3</decimalpl>
+      <min>0.000000</min>
+      <max>255.000000</max>
+      <outputtype>1</outputtype>
+      <datatype>0</datatype>
+      <unittype>0</unittype>
+      <DALINK index="0" />
+      <units>ms</units>
+      <MATH equation="X*10">
         <VAR id="X" />
       </MATH>
     </XDFAXIS>

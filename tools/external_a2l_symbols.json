@@ -1,0 +1,68 @@
+{
+  "SW1037550612_E70-E90_M57TU2": {
+    "a2l": "Martin_550612_Extended_EN.a2l",
+    "source": "EDC17CP09 R6 review package, Bogdan, 16 Dec 2026 (static analysis against P574/V8KB, Bosch P731 and CP45; no binaries redistributed)",
+    "symbols": [
+      "EpmCaS_phiNCor_CUR",
+      "InjCrv_dphiMIDyn.Pos_C",
+      "InjCrv_facMIETSPhiCorStrt_CUR",
+      "InjCrv_facPiI2APSQCor_CUR",
+      "InjCrv_tiUppPosPT1_C",
+      "MeUn_CrntCtlDT1.T1_C",
+      "MeUn_tiPerUBattHi_C",
+      "MeUn_tiPer_CUR",
+      "PCV_Pwm.stLvl_C",
+      "PCV_Pwm.tiPer_C",
+      "Rail_dvolMeUnClose_CUR",
+      "Rail_dvolMeUnCtlType_CUR",
+      "Rail_dvolMeUnOpn_CUR"
+    ],
+    "titles": {
+      "EpmCaS_phiNCor_CUR": "Camshaft Segment Speed-Dependent Angle Correction Curve",
+      "InjCrv_dphiMIDyn.Pos_C": "Main Injection Dynamic Angle Rate Limit (Positive)",
+      "InjCrv_facMIETSPhiCorStrt_CUR": "Main Injection Start Angle Correction by Engine Temperature Curve",
+      "InjCrv_facPiI2APSQCor_CUR": "Pilot Injection 2 Quantity Correction by Ambient Pressure Curve",
+      "InjCrv_tiUppPosPT1_C": "Injection Upper Position Filter Time Constant",
+      "MeUn_CrntCtlDT1.T1_C": "Fuel Metering Unit Current Control DT1 Time Constant",
+      "MeUn_tiPerUBattHi_C": "Fuel Metering Unit PWM Period at High Battery Voltage",
+      "MeUn_tiPer_CUR": "Fuel Metering Unit PWM Period by Engine Speed Curve",
+      "PCV_Pwm.stLvl_C": "Pressure Control Valve PWM Output Level",
+      "PCV_Pwm.tiPer_C": "Pressure Control Valve PWM Period",
+      "Rail_dvolMeUnClose_CUR": "Metering Unit Closing Flow Gradient by Engine Speed Curve",
+      "Rail_dvolMeUnCtlType_CUR": "Metering Unit Control Type Flow Threshold Curve",
+      "Rail_dvolMeUnOpn_CUR": "Metering Unit Opening Flow Gradient by Engine Speed Curve"
+    }
+  },
+  "SW1037504982_F07_N57": {
+    "a2l": "F07_504982_Original_Extended_EN.a2l",
+    "source": "EDC17CP09 R6 review package, Bogdan, 16 Dec 2026 (static analysis against P574/V8KB, Bosch P731 and CP45; no binaries redistributed)",
+    "symbols": [
+      "Air_pTransfPIntkVUs_CUR",
+      "EpmCaS_phiNCor_CUR",
+      "InjCrv_facMIETSPhiCorStrt_CUR",
+      "MeUn_CrntCtlDT1.T1_C",
+      "PCV_CrntCtlDT1.Kd_C",
+      "PCV_CrntCtlDT1.T1_C",
+      "PCV_Pwm.stLvl_C",
+      "PCV_Pwm.tiPer_C",
+      "PCV_rSetLin_CUR",
+      "Rail_dvolMeUnCtlType_CUR",
+      "Rail_facSetPointATSCor_CUR",
+      "Rail_tiPCVRmpDur_CUR"
+    ],
+    "titles": {
+      "EpmCaS_phiNCor_CUR": "Camshaft Segment Speed-Dependent Angle Correction Curve",
+      "InjCrv_facMIETSPhiCorStrt_CUR": "Main Injection Start Angle Correction by Engine Temperature Curve",
+      "MeUn_CrntCtlDT1.T1_C": "Fuel Metering Unit Current Control DT1 Time Constant",
+      "PCV_Pwm.stLvl_C": "Pressure Control Valve PWM Output Level",
+      "PCV_Pwm.tiPer_C": "Pressure Control Valve PWM Period",
+      "Rail_dvolMeUnCtlType_CUR": "Metering Unit Control Type Flow Threshold Curve",
+      "Air_pTransfPIntkVUs_CUR": "Intake Pressure Sensor Transfer Function (Upstream)",
+      "PCV_CrntCtlDT1.Kd_C": "Pressure Control Valve Current Control DT1 Gain",
+      "PCV_CrntCtlDT1.T1_C": "Pressure Control Valve Current Control DT1 Time Constant",
+      "PCV_rSetLin_CUR": "Pressure Control Valve Duty Linearization Curve",
+      "Rail_tiPCVRmpDur_CUR": "Pressure Control Valve Ramp Duration by Engine Speed Curve",
+      "Rail_facSetPointATSCor_CUR": "Rail Pressure Setpoint Correction by Intake Air Temperature Curve"
+    }
+  }
+}

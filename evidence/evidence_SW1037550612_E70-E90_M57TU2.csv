@@ -1268,7 +1268,7 @@ table,,Fuel correction by ATM - High Altitude #1 (9x9) [0x1B3BD8],legacy,CORE,
 table,,Fuel correction by ATM - High Altitude #2 (10x10) [0x1B3CA8],legacy,CORE,
 table,,Glow plug temperature correction - Cold Start (8x1) [0x1B5A70],legacy,CORE,
 table,,Glow plug temperature setpoint - Cold Start Load/RPM (8x8) [0x1B5BA4],legacy,CORE,
-table,,Injection duration - Piezo Injector Energizing Time (29x16) [0x1D3432],legacy,CORE,externally confirmed
+table,InjVlv_tiET_MAP,Injection duration - Piezo Injector Energizing Time (29x16) [0x1D3432],confirmed-external,CORE,externally confirmed
 table,,Injection quantity correction by IAT #1 (8x1) [0x1B4282],legacy,CORE,
 table,,Loss torque (monitoring) - Level 2 Drag Loss (8x8) [0x180EA6],legacy,CORE,
 table,,Max indexed torque for torque normalization (1x1) [0x1B3240],legacy,research,flat (single value: blank/disabled)
@@ -1342,6 +1342,13 @@ table,FMA_qAdapIni_Y_AXIS,Axis - FMA: Quantity Adap Init (Y) (8x1) [0x1B4EC4],ga
 table,,Engine Protection Torque Limiter Map 5 (9x9) [0x1B3D98],confirmed-external,CORE,externally confirmed
 table,,Boost Actuator Pilot Duty Map 12 (6x6) [0x1D8EE4],confirmed-external,CORE,externally confirmed
 table,,Boost Actuator Pilot Duty Map 13 (12x12) [0x1D90CC],confirmed-external,CORE,externally confirmed
+table,EpmCaS_phiNCor_CUR,Camshaft Segment Speed-Dependent Angle Correction Curve (6x1) [0x1B4686],candidate-external,research,tier candidate-external
+table,InjCrv_facMIETSPhiCorStrt_CUR,Main Injection Start Angle Correction by Engine Temperature Curve (8x1) [0x1BA1CC],candidate-external,research,tier candidate-external
+table,InjCrv_facPiI2APSQCor_CUR,Pilot Injection 2 Quantity Correction by Ambient Pressure Curve (8x1) [0x1C7F9E],candidate-external,research,tier candidate-external
+table,MeUn_tiPer_CUR,Fuel Metering Unit PWM Period by Engine Speed Curve (23x1) [0x1D4E44],confirmed-external,research,values 4..7 outside A2L 0.1..6.5
+table,Rail_dvolMeUnClose_CUR,Metering Unit Closing Flow Gradient by Engine Speed Curve (4x1) [0x1E5902],candidate-external,research,tier candidate-external
+table,Rail_dvolMeUnCtlType_CUR,Metering Unit Control Type Flow Threshold Curve (2x1) [0x1E5E7A],candidate-external,research,tier candidate-external; flat (single value: blank/disabled)
+table,Rail_dvolMeUnOpn_CUR,Metering Unit Opening Flow Gradient by Engine Speed Curve (4x1) [0x1E591E],candidate-external,research,tier candidate-external
 constant,APP_swtPlaChkEna_C,Accelerator Brake Plausibility Check Enable Switch [0x192B71],verified,CORE,
 constant,APP_trqBrkLow_C,Accelerator Brake Plausibility Lower Torque Threshold [0x192BA8],verified,CORE,
 constant,APP_vLim_C,Accelerator Brake Plausibility Minimum Speed Threshold [0x192BAC],verified,CORE,
@@ -5595,3 +5602,9 @@ constant,StAPmp_swtDflVal_C,StAPmp: Switch Default Value [0x1EFCD0],bracketed,re
 constant,StAPmp_trqDfl_C,StAPmp: Torque Default [0x1EFCD2],verified,CORE,
 constant,StAPmp_trqSTEMax_C,StAPmp: Torque STE Maximum [0x1EFF00],verified,CORE,
 constant,StAPmp_trqSTEMin_C,StAPmp: Torque STE Minimum [0x1EFF02],verified,CORE,
+constant,InjCrv_dphiMIDyn,Main Injection Dynamic Angle Rate Limit (Positive) [0x1B8ED4],candidate-external,research,tier candidate-external
+constant,InjCrv_tiUppPosPT1_C,Injection Upper Position Filter Time Constant [0x1FB634],candidate-external,research,tier candidate-external
+constant,MeUn_CrntCtlDT1,Fuel Metering Unit Current Control DT1 Time Constant [0x1D4DD4],candidate-external,research,tier candidate-external
+constant,MeUn_tiPerUBattHi_C,Fuel Metering Unit PWM Period at High Battery Voltage [0x1D4E12],candidate-external,research,tier candidate-external
+constant,PCV_Pwm,Pressure Control Valve PWM Output Level [0x1DFB54],candidate-external,research,tier candidate-external
+constant,PCV_Pwm,Pressure Control Valve PWM Period [0x1DFB52],confirmed-external,CORE,

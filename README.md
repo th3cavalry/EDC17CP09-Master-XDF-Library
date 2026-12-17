@@ -26,7 +26,7 @@ The repository root contains:
   - The TunerPro definition files: `..._CORE_v2.5.xdf` (**start here**), `..._v2.5.xdf` (full, regrouped) and the original `..._v2.1.xdf` (or `v1.0`) kept for reference
   - A per-version `README.md` listing compatible hardware/software IDs, covered vehicles, changelog, and the complete index of every table and constant
 
-All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`) inside the calibration region (`0x180000`–`0x1FE900`), covering **24,976 tables + 88,925 constants = 113,901 definitions in the full v2.5 edition** (CORE editions are smaller) across 21 definitions (15 E/F-series SWs + 6 unified F-series `V8T8` layouts covering all 25 PSdZData variants) (v2.1 files: `0` validator errors; see the per-tier accuracy note below).
+All XDF definitions target the **2 MB internal PFlash** (`0x000000`–`0x1FFFFF`) inside the calibration region (`0x180000`–`0x1FE900`), covering **24,990 tables + 88,936 constants = 113,926 definitions in the full v2.5 edition** (CORE editions are smaller) across 21 definitions (15 E/F-series SWs + 6 unified F-series `V8T8` layouts covering all 25 PSdZData variants) (v2.1 files: `0` validator errors; see the per-tier accuracy note below).
 
 ## Available Definitions (`v2.5`; counts are the full edition, CORE counts in each folder's README)
 
@@ -67,14 +67,14 @@ Definitions (tables / constants) in every XDF. CORE = passes the stock-bin check
 | [SW1037504249_E90_N57](./SW1037504249_E90_N57/) | 527 | 3,559 | 1,119 | 4,217 | 1,076 | 4,217 |
 | [SW1037504251_E90_N57](./SW1037504251_E90_N57/) | 527 | 3,559 | 1,119 | 4,217 | 1,076 | 4,217 |
 | [SW1037504257_E90_N57](./SW1037504257_E90_N57/) | 522 | 3,616 | 1,136 | 4,280 | 1,099 | 4,280 |
-| [SW1037504982_F07_N57](./SW1037504982_F07_N57/) | 473 | 3,430 | 1,099 | 4,116 | 1,076 | 4,116 |
+| [SW1037504982_F07_N57](./SW1037504982_F07_N57/) | 474 | 3,431 | 1,106 | 4,121 | 1,076 | 4,116 |
 | [SW1037513589_E70_M57TU2](./SW1037513589_E70_M57TU2/) | 638 | 3,629 | 1,336 | 4,363 | 1,331 | 4,363 |
 | [SW1037513590_E70_M57TU2](./SW1037513590_E70_M57TU2/) | 641 | 3,719 | 1,376 | 4,453 | 1,372 | 4,453 |
 | [SW1037514074_F07_N57](./SW1037514074_F07_N57/) | 492 | 3,433 | 1,106 | 4,135 | 1,074 | 4,135 |
 | [SW1037516282_E70-E90_M57TU2](./SW1037516282_E70-E90_M57TU2/) | 640 | 3,595 | 1,343 | 4,313 | 1,338 | 4,313 |
 | [SW1037523267_E70_M57TU2](./SW1037523267_E70_M57TU2/) | 650 | 3,561 | 1,328 | 4,254 | 1,323 | 4,254 |
 | [SW1037550611_E70_M57TU2](./SW1037550611_E70_M57TU2/) | 628 | 3,456 | 1,326 | 4,278 | 1,323 | 4,278 |
-| [SW1037550612_E70-E90_M57TU2](./SW1037550612_E70-E90_M57TU2/) | 654 | 3,561 | 1,343 | 4,253 | 1,338 | 4,253 |
+| [SW1037550612_E70-E90_M57TU2](./SW1037550612_E70-E90_M57TU2/) | 654 | 3,562 | 1,350 | 4,259 | 1,338 | 4,253 |
 | [V8T8_SWFL0000063E_F01_N57OL_EU5](./V8T8_SWFL0000063E_F01_N57OL_EU5/) | 491 | 3,430 | 1,097 | 4,120 | 1,059 | 4,120 |
 | [V8T8_SWFL00000640_F01_N57OL_EU3](./V8T8_SWFL00000640_F01_N57OL_EU3/) | 476 | 3,421 | 1,097 | 4,109 | 1,060 | 4,109 |
 | [V8T8_SWFL00000642_F01_N57TL](./V8T8_SWFL00000642_F01_N57TL/) | 448 | 3,365 | 1,068 | 4,062 | 1,065 | 4,062 |

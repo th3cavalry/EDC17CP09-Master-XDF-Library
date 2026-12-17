@@ -1098,6 +1098,13 @@ table,,Rail Pressure Target Map 4 (16x15) [0x1EE6CE],confirmed-sibling,CORE,exte
 table,,Rail Pressure Target Map 6 (16x16) [0x1EEFE0],confirmed-sibling,CORE,externally confirmed
 table,,Torque Limit by Exhaust Temperature Map (8x12) [0x1C0DB8],confirmed-sibling,CORE,externally confirmed
 table,,Main Injection Timing Map (16x16) [0x1C89E4],confirmed-sibling,CORE,externally confirmed
+table,Air_pTransfPIntkVUs_CUR,Intake Pressure Sensor Transfer Function (Upstream) (4x1) [0x1E95CE],confirmed-external,research,values 63..4438 outside A2L 0..3500
+table,EpmCaS_phiNCor_CUR,Camshaft Segment Speed-Dependent Angle Correction Curve (6x1) [0x1C1F92],candidate-external,research,tier candidate-external
+table,InjCrv_facMIETSPhiCorStrt_CUR,Main Injection Start Angle Correction by Engine Temperature Curve (8x1) [0x1C921C],candidate-external,research,tier candidate-external
+table,PCV_rSetLin_CUR,Pressure Control Valve Duty Linearization Curve (4x1) [0x1E6388],confirmed-external,CORE,
+table,Rail_dvolMeUnCtlType_CUR,Metering Unit Control Type Flow Threshold Curve (2x1) [0x1ECB9C],candidate-external,research,tier candidate-external; flat (single value: blank/disabled)
+table,Rail_facSetPointATSCor_CUR,Rail Pressure Setpoint Correction by Intake Air Temperature Curve (8x1) [0x18B640],candidate-external,research,tier candidate-external
+table,Rail_tiPCVRmpDur_CUR,Pressure Control Valve Ramp Duration by Engine Speed Curve (8x1) [0x1ED37A],candidate-external,research,tier candidate-external
 constant,APP_swtPlaChkEna_C,Accelerator Brake Plausibility Check Enable Switch [0x19EEB9],verified,CORE,
 constant,APP_PlaBrkDetDeb,Accelerator Brake Plausibility High-to-Low Debounce Time [0x19EEE0],verified,CORE,
 constant,APP_trqBrkLow_C,Accelerator Brake Plausibility Lower Torque Threshold [0x19EEF4],verified,CORE,
@@ -5214,3 +5221,8 @@ constant,StAPmp_swtDflVal_C,StAPmp: Switch Default Value [0x1F4BE8],bracketed,re
 constant,StAPmp_trqDfl_C,StAPmp: Torque Default [0x1F4BEA],bracketed,research,tier bracketed
 constant,StAPmp_trqSTEMax_C,StAPmp: Torque STE Maximum [0x1F4BEC],verified,CORE,
 constant,StAPmp_trqSTEMin_C,StAPmp: Torque STE Minimum [0x1F4BEE],verified,CORE,
+constant,MeUn_CrntCtlDT1,Fuel Metering Unit Current Control DT1 Time Constant [0x1D6DF0],candidate-external,research,tier candidate-external
+constant,PCV_CrntCtlDT1,Pressure Control Valve Current Control DT1 Gain [0x1E634C],candidate-external,research,tier candidate-external
+constant,PCV_CrntCtlDT1,Pressure Control Valve Current Control DT1 Time Constant [0x1E6348],candidate-external,research,tier candidate-external
+constant,PCV_Pwm,Pressure Control Valve PWM Output Level [0x1E635C],candidate-external,research,tier candidate-external
+constant,PCV_Pwm,Pressure Control Valve PWM Period [0x1E635A],confirmed-external,CORE,

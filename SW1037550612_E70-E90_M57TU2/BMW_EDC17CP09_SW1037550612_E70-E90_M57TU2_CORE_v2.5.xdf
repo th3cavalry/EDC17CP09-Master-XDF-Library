@@ -1,9 +1,9 @@
-<!-- Written 12/11/2026 19:30:47 -->
+<!-- Written 12/17/2026 10:02:44 -->
 <XDFFORMAT version="1.70">
   <XDFHEADER>
     <flags>0x1</flags>
     <deftitle>BMW EDC17CP09 SW 1037550612 (E70-E90 M57TU2) CORE v2.5</deftitle>
-    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550612 (33/1/EDC17_CP09/11/P_613//V7TN///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 4215 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
+    <description>v2.5 calibration-only XDF (2MB internal PFlash, 0x180000-0x1FE900) for Bosch EDC17CP09 SW 1037550612 (33/1/EDC17_CP09/11/P_613//V7TN///). Generated with edc17_locator (TriCore A9 code tracing + DP struct alignment from Bosch A2L reference) plus non-overlapping verified non-A2L tables. This repository is a work in progress. We assume no liability for any damage to your ECU, engine, or vehicle. Use at your own risk and verify all addresses, axes, scaling, and checksums against your own flash read before flashing. We will not help with any tuning or emissions removal. Folders, titles and descriptions reorganised by tools/regroup_xdf.py; addresses, axes and scaling are unchanged. CORE edition: only the 4216 entries that pass checks against the stock calibration (verified placement, plausible values, not blank, axes in order). The full list is in the RESEARCH file.</description>
     <author>th3cavalry</author>
     <BASEOFFSET offset="0" subtract="0" />
     <DEFAULTS datasizeinbits="16" sigdigits="2" outputtype="1" signed="0" lsbfirst="1" float="0" />
@@ -30796,7 +30796,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -30811,7 +30811,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -30826,7 +30826,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -31591,7 +31591,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -31606,7 +31606,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -31621,7 +31621,7 @@
     <datatype>0</datatype>
     <unittype>0</unittype>
     <DALINK index="0" />
-    <MATH equation="X*0.000000056843">
+    <MATH equation="X*0.00000005684341886">
       <VAR id="X" />
     </MATH>
   </XDFCONSTANT>
@@ -77967,7 +77967,7 @@
   </XDFTABLE>
   <XDFTABLE uniqueid="0x2528" flags="0x0">
     <title>Injection duration - Piezo Injector Energizing Time (29x16) [0x1D3432]</title>
-    <description>Master injector opening duration (us) by rail pressure (bar) and fuel volume (mm3/inj). [Non-A2L legacy entry; verify against stock read before editing.]</description>
+    <description>Symbol: InjVlv_tiET_MAP | Confidence: confirmed-external -- Master injector opening duration (us) by rail pressure (bar) and fuel volume (mm3/inj). [Non-A2L legacy entry; verify against stock read before editing.] Bosch symbol supplied by the EDC17CP09 R6 review package (Bogdan, 16 Dec 2026), which places InjVlv_tiET_MAP on exactly these bytes (class A); the placement itself was already in this library.</description>
     <CATEGORYMEM index="0" category="29" />
     <XDFAXIS id="x" uniqueid="0x0">
       <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1D33F8" mmedelementsizebits="16" mmedcolcount="29" mmedmajorstridebits="16" mmedminorstridebits="0" />
@@ -80989,4 +80989,19 @@
       </MATH>
     </XDFAXIS>
   </XDFTABLE>
+  <XDFCONSTANT uniqueid="0x25E8">
+    <title>Pressure Control Valve PWM Period [0x1DFB52]</title>
+    <description>Symbol: PCV_Pwm.tiPer_C | Confidence: confirmed-external -- PWM period. Added from an independent A2L produced by static analysis (class A); placement and scaling are from that analysis, not from a bench measurement. Source evidence: R5 evidence. Class retained from R4 | P731 p. 5376, 5377 | CP45 OLS 0x280EE42. Verify before editing.</description>
+    <CATEGORYMEM index="0" category="10" />
+    <EMBEDDEDDATA mmedtypeflags="0x03" mmedaddress="0x1DFB52" mmedelementsizebits="16" mmedmajorstridebits="0" mmedminorstridebits="0" />
+    <units>ms</units>
+    <decimalpl>3</decimalpl>
+    <outputtype>1</outputtype>
+    <datatype>0</datatype>
+    <unittype>0</unittype>
+    <DALINK index="0" />
+    <MATH equation="X*0.1">
+      <VAR id="X" />
+    </MATH>
+  </XDFCONSTANT>
 </XDFFORMAT>
